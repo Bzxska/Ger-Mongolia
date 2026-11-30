@@ -1,20 +1,21 @@
-import type { PageId } from '../types';
+import { UI_COPY } from '../i18n/translations';
+import type { Language, PageId } from '../types';
 
 interface FooterProps {
+  lang: Language;
+  onChangeLang: (lang: Language) => void;
   onNavigate: (page: PageId) => void;
   onOpenSubmitPitch: () => void;
 }
 
-const FOOTER_PAGES: { id: PageId; label: string }[] = [
-  { id: 'home', label: 'Home Overview' },
-  { id: 'programs', label: 'Educational Pillars' },
-  { id: 'tournament', label: 'Ger Foundry Tournament' },
-  { id: 'projects', label: 'Cohort Pitch Directory' },
-  { id: 'events', label: 'Speaker Series & Labs' },
-  { id: 'impact', label: 'Community Impact & Mentors' },
-];
+export function Footer({
+  lang,
+  onChangeLang,
+  onNavigate,
+  onOpenSubmitPitch,
+}: FooterProps) {
+  const t = UI_COPY[lang];
 
-export function Footer({ onNavigate, onOpenSubmitPitch }: FooterProps) {
   return (
     <footer className="bg-slate-950 text-slate-300 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
@@ -25,18 +26,46 @@ export function Footer({ onNavigate, onOpenSubmitPitch }: FooterProps) {
               onClick={() => onNavigate('home')}
               className="font-serif text-xl font-medium text-white hover:text-slate-200 transition-colors cursor-pointer"
             >
-              Ger Mongolia
+              {t.brand}
             </button>
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
-              Non-governmental youth education and venture organization headquartered on
-              Peace Avenue, Sukhbaatar District, Ulaanbaatar, Mongolia.
+              {t.footer.description}
             </p>
+            <div className="pt-2 flex items-center gap-3 text-xs">
+              <button
+                type="button"
+                onClick={() => onChangeLang('en')}
+                className={`cursor-pointer transition-colors ${
+                  lang === 'en'
+                    ? 'text-white font-semibold underline underline-offset-4'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                English
+              </button>
+              <span className="text-slate-600" aria-hidden="true">
+                /
+              </span>
+              <button
+                type="button"
+                onClick={() => onChangeLang('mn')}
+                className={`cursor-pointer transition-colors ${
+                  lang === 'mn'
+                    ? 'text-white font-semibold underline underline-offset-4'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Монгол
+              </button>
+            </div>
           </div>
 
           <div className="md:col-span-4 space-y-2.5">
-            <p className="text-xs font-semibold text-slate-400">Pages</p>
+            <p className="text-xs font-semibold text-slate-400">
+              {t.footer.pagesHeading}
+            </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4 text-sm">
-              {FOOTER_PAGES.map((item) => (
+              {t.footer.pages.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
@@ -54,24 +83,25 @@ export function Footer({ onNavigate, onOpenSubmitPitch }: FooterProps) {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <p className="text-xs font-semibold text-slate-400">Cohort 05 Cycle</p>
+            <p className="text-xs font-semibold text-slate-400">
+              {t.footer.cohortHeading}
+            </p>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Applications are open for high-school and university student teams across
-              all 21 Mongolian aimags.
+              {t.footer.cohortBody}
             </p>
             <button
               type="button"
               onClick={onOpenSubmitPitch}
               className="px-4 py-2 text-sm font-medium text-slate-950 bg-white hover:bg-slate-200 rounded-md transition-colors cursor-pointer"
             >
-              Submit a Pitch
+              {t.submitPitchCta}
             </button>
           </div>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 Ger Mongolia NGO · Registered Non-Profit Youth Organization</p>
-          <p>Ulaanbaatar · Darkhan · Erdenet</p>
+          <p>{t.footer.copyright}</p>
+          <p>{t.footer.cities}</p>
         </div>
       </div>
     </footer>

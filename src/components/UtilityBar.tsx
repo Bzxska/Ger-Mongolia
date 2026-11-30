@@ -1,0 +1,111 @@
+import { Globe, LogIn, LogOut, ShieldCheck } from 'lucide-react';
+import { UI_COPY } from '../i18n/translations';
+import type { AuthUserSummary, Language } from '../types';
+
+interface UtilityBarProps {
+  lang: Language;
+  onChangeLang: (lang: Language) => void;
+  user: AuthUserSummary | null;
+  authLoading: boolean;
+  isAdmin: boolean;
+  onSignIn: () => void;
+  onSignOut: () => void;
+  onOpenOrganizerReview: () => void;
+}
+
+export function UtilityBar({
+  lang,
+  onChangeLang,
+  user,
+  authLoading,
+  isAdmin,
+  onSignIn,
+  onSignOut,
+  onOpenOrganizerReview,
+}: UtilityBarProps) {
+  const t = UI_COPY[lang].utility;
+
+  return (
+    <div className="bg-slate-50 border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+        {/* Bilingual Switcher */}
+        <div className="flex items-center gap-2">
+          <Globe className="w-3.5 h-3.5 text-slate-500 shrink-0" aria-hidden="true" />
+          <div
+            role="group"
+            aria-label={t.languageLabel}
+            className="inline-flex items-center rounded-md border border-slate-300 bg-white overflow-hidden"
+          >
+            <button
+              type="button"
+              onClick={() => onChangeLang('en')}
+              aria-pressed={lang === 'en'}
+              data-testid="lang-en"
+              className={`px-2.5 py-1 font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                lang === 'en'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:text-slate-950'
+              }`}
+            >
+              English
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeLang('mn')}
+              aria-pressed={lang === 'mn'}
+              data-testid="lang-mn"
+              className={`px-2.5 py-1 font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer border-l border-slate-200 ${
+                lang === 'mn'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:text-slate-950'
+              }`}
+            >
+              Монгол
+            </button>
+          </div>
+        </div>
+
+        {/* Account & Organizer Review Controls */}
+        <div className="flex items-center gap-3 flex-wrap">
+          {user ? (
+            <>
+              <span className="text-slate-700 font-medium truncate max-w-[200px]">
+                {user.displayName || user.email}
+              </span>
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={onOpenOrganizerReview}
+                  data-testid="open-organizer-review"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 font-semibold text-blue-800 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{t.organizerPanel}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="inline-flex items-center gap-1 text-slate-600 hover:text-slate-950 font-medium whitespace-nowrap shrink-0 cursor-pointer py-1"
+              >
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{t.signOut}</span>
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              disabled={authLoading}
+              onClick={onSignIn}
+              data-testid="google-signin-btn"
+              className="inline-flex items-center gap-1.5 px-3 py-1 font-medium text-slate-800 bg-white border border-slate-300 hover:border-slate-900 disabled:opacity-60 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{authLoading ? t.signingIn : t.signIn}</span>
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

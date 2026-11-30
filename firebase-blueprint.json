@@ -1,0 +1,352 @@
+{
+  "entities": {
+    "Pitch": {
+      "title": "Pitch",
+      "description": "Public student venture tournament pitch entry (no PII).",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Project or venture name."
+        },
+        "founder": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Founder or team lead display name."
+        },
+        "institution": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "School, university, or studio name."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "City or aimag in Mongolia."
+        },
+        "track": {
+          "type": "string",
+          "enum": ["Education", "Business", "Engineering", "Software", "Social Impact"],
+          "description": "Primary tournament track."
+        },
+        "cohort": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 60,
+          "description": "Cohort cycle label."
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["Idea & Prototype", "Running Pilot", "Active Organization"],
+          "description": "Current operational stage."
+        },
+        "conventionalApproach": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 600,
+          "description": "How the field typically operates today."
+        },
+        "reimaginedApproach": {
+          "type": "string",
+          "minLength": 25,
+          "maxLength": 800,
+          "description": "How this student project approaches content, style, or delivery differently."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 800,
+          "description": "Concise executive summary."
+        },
+        "grantStatus": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Current grant or review label."
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": ["submitted", "finalist", "awarded", "archived"],
+          "description": "Organizer review workflow state."
+        },
+        "endorsementCount": {
+          "type": "integer",
+          "description": "Synchronized count of community endorsements."
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the submitting student."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "founder",
+        "institution",
+        "city",
+        "track",
+        "cohort",
+        "stage",
+        "conventionalApproach",
+        "reimaginedApproach",
+        "summary",
+        "grantStatus",
+        "reviewStatus",
+        "endorsementCount",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PitchEndorsement": {
+      "title": "PitchEndorsement",
+      "description": "Per-user endorsement record under a pitch.",
+      "type": "object",
+      "properties": {
+        "pitchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["pitchId", "userId", "createdAt"]
+    },
+    "PitchContact": {
+      "title": "PitchContact",
+      "description": "Isolated applicant contact PII linked to a pitch.",
+      "type": "object",
+      "properties": {
+        "pitchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["pitchId", "authorUid", "email", "createdAt"]
+    },
+    "EventStat": {
+      "title": "EventStat",
+      "description": "Public live seat counter for a scheduled event.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "capacity": {
+          "type": "integer"
+        },
+        "seatsTaken": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["eventId", "capacity", "seatsTaken", "updatedAt"]
+    },
+    "EventRsvp": {
+      "title": "EventRsvp",
+      "description": "Private attendee RSVP registration record containing PII.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "schoolOrOrg": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Student", "Educator", "Founder / Mentor", "Community Guest"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["eventId", "userId", "fullName", "email", "schoolOrOrg", "role", "createdAt"]
+    },
+    "MentorApplication": {
+      "title": "MentorApplication",
+      "description": "Private mentor/speaker volunteer application containing PII.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "expertise": {
+          "type": "string",
+          "enum": ["Education", "Business", "Engineering", "Software", "Social Impact"]
+        },
+        "contributionType": {
+          "type": "string",
+          "enum": ["Speaker Series", "Tournament Judge", "Weekly Office Hours"]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "declined"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "email",
+        "organization",
+        "expertise",
+        "contributionType",
+        "note",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted organizer admin membership record.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["organizer"]
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/pitches/{pitchId}": {
+      "schema": { "$ref": "#/entities/Pitch" },
+      "description": "Public student tournament pitches with synchronized endorsement counts and review states."
+    },
+    "/pitches/{pitchId}/endorsements/{userId}": {
+      "schema": { "$ref": "#/entities/PitchEndorsement" },
+      "description": "Atomic per-user endorsement records gated by parent pitch existence."
+    },
+    "/pitchContacts/{pitchId}": {
+      "schema": { "$ref": "#/entities/PitchContact" },
+      "description": "Isolated applicant email addresses readable only by the pitch owner or verified organizers."
+    },
+    "/eventStats/{eventId}": {
+      "schema": { "$ref": "#/entities/EventStat" },
+      "description": "Public live seat capacity counters for scheduled Ger Mongolia events."
+    },
+    "/eventRsvps/{rsvpId}": {
+      "schema": { "$ref": "#/entities/EventRsvp" },
+      "description": "Private attendee seat reservations keyed by {eventId}_{uid}."
+    },
+    "/mentorApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/MentorApplication" },
+      "description": "Private mentor and speaker applications readable only by the applicant or verified organizers."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted organizer admin roster."
+    }
+  }
+}

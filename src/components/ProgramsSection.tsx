@@ -1,29 +1,37 @@
 import { ArrowUpRight } from 'lucide-react';
-import { PROGRAM_PILLARS } from '../data/seedData';
-import type { Track } from '../types';
+import {
+  getLocalizedPillars,
+  getTrackLabel,
+  UI_COPY,
+} from '../i18n/translations';
+import type { Language, Track } from '../types';
 import { ResilientImage } from './ResilientImage';
 
 interface ProgramsSectionProps {
+  lang: Language;
   onSelectTrackProjects: (track: Track) => void;
 }
 
-export function ProgramsSection({ onSelectTrackProjects }: ProgramsSectionProps) {
-  const [business, engineering, software, socialImpact] = PROGRAM_PILLARS;
+export function ProgramsSection({
+  lang,
+  onSelectTrackProjects,
+}: ProgramsSectionProps) {
+  const t = UI_COPY[lang].programs;
+  const [business, engineering, software, socialImpact] =
+    getLocalizedPillars(lang);
 
   return (
     <section id="programs" className="bg-slate-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
         <div className="max-w-3xl">
           <p className="text-xs font-medium tracking-wide text-blue-700">
-            Educational Pillars · Open Admission Programs
+            {t.eyebrow}
           </p>
           <h1 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-slate-950">
-            Four disciplines built around practical work, not passive lectures.
+            {t.heading}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Every Ger Mongolia workshop, speaker series, and weekend lab pairs students
-            with practicing engineers, founders, and educators so theory turns into shipped
-            projects.
+            {t.body}
           </p>
         </div>
 
@@ -35,18 +43,24 @@ export function ProgramsSection({ onSelectTrackProjects }: ProgramsSectionProps)
               <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                   <p className="font-mono text-xs text-slate-500 tabular-nums">
-                    {business.index} · {business.track}
+                    {business.index} · {getTrackLabel(business.track, lang)}
                   </p>
-                  <h3 className="mt-2 font-serif text-2xl font-medium text-slate-950">
+                  <h2 className="mt-2 font-serif text-2xl font-medium text-slate-950">
                     {business.title}
-                  </h3>
+                  </h2>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {business.summary}
                   </p>
                   <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4">
                     {business.deliverables.map((item) => (
-                      <li key={item} className="text-sm text-slate-700 flex items-start gap-2.5">
-                        <span className="text-slate-400 select-none" aria-hidden="true">
+                      <li
+                        key={item}
+                        className="text-sm text-slate-700 flex items-start gap-2.5"
+                      >
+                        <span
+                          className="text-slate-400 select-none"
+                          aria-hidden="true"
+                        >
                           —
                         </span>
                         <span>{item}</span>
@@ -55,13 +69,15 @@ export function ProgramsSection({ onSelectTrackProjects }: ProgramsSectionProps)
                   </ul>
                 </div>
                 <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-                  <span className="text-xs text-slate-500">{business.annualCadence}</span>
+                  <span className="text-xs text-slate-500">
+                    {business.annualCadence}
+                  </span>
                   <button
                     type="button"
                     onClick={() => onSelectTrackProjects('Business')}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    See Business Projects
+                    {t.seeProjectsByTrack.Business}
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>
@@ -94,18 +110,24 @@ export function ProgramsSection({ onSelectTrackProjects }: ProgramsSectionProps)
             <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
               <div>
                 <p className="font-mono text-xs text-slate-500 tabular-nums">
-                  {engineering.index} · {engineering.track}
+                  {engineering.index} · {getTrackLabel(engineering.track, lang)}
                 </p>
-                <h3 className="mt-2 font-serif text-2xl font-medium text-slate-950">
+                <h2 className="mt-2 font-serif text-2xl font-medium text-slate-950">
                   {engineering.title}
-                </h3>
+                </h2>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
                   {engineering.summary}
                 </p>
                 <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3.5">
                   {engineering.deliverables.map((item) => (
-                    <li key={item} className="text-sm text-slate-700 flex items-start gap-2.5">
-                      <span className="text-slate-400 select-none" aria-hidden="true">
+                    <li
+                      key={item}
+                      className="text-sm text-slate-700 flex items-start gap-2.5"
+                    >
+                      <span
+                        className="text-slate-400 select-none"
+                        aria-hidden="true"
+                      >
                         —
                       </span>
                       <span>{item}</span>
@@ -114,13 +136,15 @@ export function ProgramsSection({ onSelectTrackProjects }: ProgramsSectionProps)
                 </ul>
               </div>
               <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-                <span className="text-xs text-slate-500">{engineering.annualCadence}</span>
+                <span className="text-xs text-slate-500">
+                  {engineering.annualCadence}
+                </span>
                 <button
                   type="button"
                   onClick={() => onSelectTrackProjects('Engineering')}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  See Engineering Projects
+                  {t.seeProjectsByTrack.Engineering}
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -131,11 +155,11 @@ export function ProgramsSection({ onSelectTrackProjects }: ProgramsSectionProps)
           <article className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <p className="font-mono text-xs text-slate-500 tabular-nums">
-                {software.index} · {software.track}
+                {software.index} · {getTrackLabel(software.track, lang)}
               </p>
-              <h3 className="mt-2 font-serif text-2xl font-medium text-slate-950">
+              <h2 className="mt-2 font-serif text-2xl font-medium text-slate-950">
                 {software.title}
-              </h3>
+              </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 {software.summary}
               </p>
@@ -148,13 +172,15 @@ export function ProgramsSection({ onSelectTrackProjects }: ProgramsSectionProps)
               </ul>
             </div>
             <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-              <span className="text-xs text-slate-500">{software.annualCadence}</span>
+              <span className="text-xs text-slate-500">
+                {software.annualCadence}
+              </span>
               <button
                 type="button"
                 onClick={() => onSelectTrackProjects('Software')}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                See Software Projects
+                {t.seeProjectsByTrack.Software}
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -164,11 +190,11 @@ export function ProgramsSection({ onSelectTrackProjects }: ProgramsSectionProps)
           <article className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <p className="font-mono text-xs text-slate-500 tabular-nums">
-                {socialImpact.index} · {socialImpact.track}
+                {socialImpact.index} · {getTrackLabel(socialImpact.track, lang)}
               </p>
-              <h3 className="mt-2 font-serif text-2xl font-medium text-slate-950">
+              <h2 className="mt-2 font-serif text-2xl font-medium text-slate-950">
                 {socialImpact.title}
-              </h3>
+              </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 {socialImpact.summary}
               </p>
@@ -181,13 +207,15 @@ export function ProgramsSection({ onSelectTrackProjects }: ProgramsSectionProps)
               </ul>
             </div>
             <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-              <span className="text-xs text-slate-500">{socialImpact.annualCadence}</span>
+              <span className="text-xs text-slate-500">
+                {socialImpact.annualCadence}
+              </span>
               <button
                 type="button"
                 onClick={() => onSelectTrackProjects('Social Impact')}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                See Impact Projects
+                {t.seeProjectsByTrack['Social Impact']}
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>

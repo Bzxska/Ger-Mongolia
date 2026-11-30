@@ -1,9 +1,14 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { TOURNAMENT_STAGES } from '../data/seedData';
-import type { TournamentProject } from '../types';
+import {
+  getLocalizedTournamentStages,
+  getTrackLabel,
+  UI_COPY,
+} from '../i18n/translations';
+import type { Language, TournamentProject } from '../types';
 import { ResilientImage } from './ResilientImage';
 
 interface TournamentSectionProps {
+  lang: Language;
   featuredProject: TournamentProject | null;
   totalProjectCount: number;
   onInspectProject: (project: TournamentProject) => void;
@@ -12,12 +17,16 @@ interface TournamentSectionProps {
 }
 
 export function TournamentSection({
+  lang,
   featuredProject,
   totalProjectCount,
   onInspectProject,
   onOpenProjectsPage,
   onOpenSubmitPitch,
 }: TournamentSectionProps) {
+  const t = UI_COPY[lang].tournament;
+  const stages = getLocalizedTournamentStages(lang);
+
   return (
     <section id="tournament" className="bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
@@ -25,16 +34,13 @@ export function TournamentSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">
             <p className="text-xs font-medium tracking-wide text-blue-700">
-              Flagship Venture Tournament · Y-Combinator-Style Student Cohorts
+              {t.eyebrow}
             </p>
             <h1 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-slate-950">
-              Ger Foundry: Pitch an existing problem, reimagined from first principles.
+              {t.heading}
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Students do not need to invent an unfamiliar industry to enter. Some of our
-              strongest finalists take an everyday institution—like an education center,
-              rural supply co-op, or civic tool—and completely rethink its content,
-              teaching style, or delivery economics.
+              {t.body}
             </p>
           </div>
           <button
@@ -42,13 +48,13 @@ export function TournamentSection({
             onClick={onOpenSubmitPitch}
             className="self-start lg:self-end px-5 py-3 text-sm font-semibold text-white bg-slate-950 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Submit Your Cohort 05 Pitch
+            {t.cta}
           </button>
         </div>
 
         {/* 3-Stage Tournament Cadence */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-b border-slate-200 py-8">
-          {TOURNAMENT_STAGES.map((stage) => (
+          {stages.map((stage) => (
             <div key={stage.step} className="space-y-2">
               <div className="flex items-center gap-2 text-xs text-slate-500 font-mono tabular-nums">
                 <span className="text-slate-900 font-medium">{stage.step}</span>
@@ -73,7 +79,7 @@ export function TournamentSection({
                 {featuredProject.image && (
                   <ResilientImage
                     src={featuredProject.image}
-                    alt="Small Socratic learning pod inside Nomad Studio Learning Lab in Ulaanbaatar"
+                    alt={featuredProject.imageCaption || featuredProject.title}
                     fallbackTitle={featuredProject.title}
                     className="w-full h-full object-cover flex-1"
                   />
@@ -84,10 +90,10 @@ export function TournamentSection({
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                     <span className="font-semibold text-blue-700">
-                      Featured Tournament Case Study
+                      {t.featuredLabel}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span>{featuredProject.track}</span>
+                    <span>{getTrackLabel(featuredProject.track, lang)}</span>
                     <span aria-hidden="true">·</span>
                     <span>{featuredProject.cohort}</span>
                   </div>
@@ -96,14 +102,15 @@ export function TournamentSection({
                     {featuredProject.title}
                   </h2>
                   <p className="mt-1 text-sm text-slate-600">
-                    Founded by {featuredProject.founder} · {featuredProject.institution}
+                    {t.foundedBy} {featuredProject.founder} ·{' '}
+                    {featuredProject.institution}
                   </p>
 
                   {/* Explicit Conventional vs Reimagined contrast */}
                   <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-slate-200">
                     <div>
                       <p className="text-xs font-semibold text-slate-500">
-                        The Conventional Education Center
+                        {t.conventionalLabel}
                       </p>
                       <p className="mt-2 text-sm leading-relaxed text-slate-600">
                         {featuredProject.conventionalApproach}
@@ -111,7 +118,7 @@ export function TournamentSection({
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-blue-800">
-                        The Reimagined Approach
+                        {t.reimaginedLabel}
                       </p>
                       <p className="mt-2 text-sm leading-relaxed text-slate-900">
                         {featuredProject.reimaginedApproach}
@@ -137,7 +144,7 @@ export function TournamentSection({
                     onClick={() => onInspectProject(featuredProject)}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-900 bg-white border border-slate-300 hover:border-slate-900 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Read Full Pitch Brief
+                    {t.readBrief}
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -150,18 +157,16 @@ export function TournamentSection({
         <div className="mt-10 pt-8 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="font-serif text-xl font-medium text-slate-950">
-              Explore all {totalProjectCount} cohort finalists and live student pitches
+              {t.exploreAll(totalProjectCount)}
             </p>
-            <p className="mt-1 text-sm text-slate-600">
-              Filter by Education, Business, Engineering, Software, or Social Impact and endorse student teams.
-            </p>
+            <p className="mt-1 text-sm text-slate-600">{t.exploreAllSub}</p>
           </div>
           <button
             type="button"
             onClick={onOpenProjectsPage}
             className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Open Pitch Directory
+            {t.openDirectory}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>

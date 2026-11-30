@@ -1,3 +1,5 @@
+export type Language = 'en' | 'mn';
+
 export type PageId =
   | 'home'
   | 'programs'
@@ -20,6 +22,14 @@ export type ProjectStage =
   | 'Running Pilot'
   | 'Active Organization';
 
+export type PitchReviewStatus =
+  | 'submitted'
+  | 'finalist'
+  | 'awarded'
+  | 'archived';
+
+export type MentorStatus = 'pending' | 'approved' | 'declined';
+
 export interface TournamentProject {
   id: string;
   title: string;
@@ -41,6 +51,10 @@ export interface TournamentProject {
   featured?: boolean;
   image?: string;
   imageCaption?: string;
+  source?: 'seed' | 'firestore';
+  authorUid?: string;
+  reviewStatus?: PitchReviewStatus;
+  createdAtMs?: number;
 }
 
 export type EventCategory =
@@ -64,6 +78,7 @@ export interface GerEvent {
   capacity: number;
   seatsTaken: number;
   track: Track;
+  hasLiveStat?: boolean;
 }
 
 export interface ProgramPillar {
@@ -113,4 +128,48 @@ export interface MentorApplicationInput {
   expertise: Track;
   contributionType: 'Speaker Series' | 'Tournament Judge' | 'Weekly Office Hours';
   note: string;
+}
+
+export interface LiveEventStat {
+  eventId: string;
+  capacity: number;
+  seatsTaken: number;
+}
+
+export interface LivePitchContact {
+  pitchId: string;
+  authorUid: string;
+  email: string;
+}
+
+export interface LiveEventRsvp {
+  id: string;
+  eventId: string;
+  userId: string;
+  fullName: string;
+  email: string;
+  schoolOrOrg: string;
+  role: RsvpInput['role'];
+  createdAtMs: number;
+}
+
+export interface LiveMentorApplication {
+  id: string;
+  userId: string;
+  fullName: string;
+  email: string;
+  organization: string;
+  expertise: Track;
+  contributionType: MentorApplicationInput['contributionType'];
+  note: string;
+  status: MentorStatus;
+  createdAtMs: number;
+}
+
+export interface AuthUserSummary {
+  uid: string;
+  displayName: string;
+  email: string;
+  emailVerified: boolean;
+  photoURL: string | null;
 }

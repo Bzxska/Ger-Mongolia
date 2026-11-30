@@ -1,27 +1,31 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import type { PageId } from '../types';
+import { UI_COPY } from '../i18n/translations';
+import type { Language, PageId } from '../types';
 
 interface HeaderProps {
+  lang: Language;
   activePage: PageId;
   onNavigate: (page: PageId) => void;
   onOpenSubmitPitch: () => void;
 }
 
-const NAV_PAGES: { id: PageId; label: string }[] = [
-  { id: 'programs', label: 'Programs' },
-  { id: 'tournament', label: 'Tournament' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'events', label: 'Events' },
-  { id: 'impact', label: 'Impact' },
+const NAV_PAGE_IDS: PageId[] = [
+  'programs',
+  'tournament',
+  'projects',
+  'events',
+  'impact',
 ];
 
 export function Header({
+  lang,
   activePage,
   onNavigate,
   onOpenSubmitPitch,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const t = UI_COPY[lang];
 
   function handleNavClick(page: PageId) {
     setMobileMenuOpen(false);
@@ -41,7 +45,7 @@ export function Header({
           aria-current={activePage === 'home' ? 'page' : undefined}
           className="font-serif text-xl font-semibold tracking-tight text-slate-900 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
         >
-          Ger Mongolia
+          {t.brand}
         </a>
 
         {/* Zone 2: 5 concise single-line page links */}
@@ -49,15 +53,15 @@ export function Header({
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium"
         >
-          {NAV_PAGES.map((item) => {
-            const isActive = activePage === item.id;
+          {NAV_PAGE_IDS.map((pageId) => {
+            const isActive = activePage === pageId;
             return (
               <a
-                key={item.id}
-                href={`#${item.id}`}
+                key={pageId}
+                href={`#${pageId}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavClick(item.id);
+                  handleNavClick(pageId);
                 }}
                 aria-current={isActive ? 'page' : undefined}
                 className={`transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b-2 ${
@@ -66,7 +70,7 @@ export function Header({
                     : 'text-slate-600 border-transparent hover:text-slate-950 hover:border-slate-300'
                 }`}
               >
-                {item.label}
+                {t.nav[pageId]}
               </a>
             );
           })}
@@ -79,17 +83,21 @@ export function Header({
             onClick={onOpenSubmitPitch}
             className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Submit a Pitch
+            {t.submitPitchCta}
           </button>
 
           <button
             type="button"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileMenuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
       </div>
@@ -108,27 +116,31 @@ export function Header({
             }}
             aria-current={activePage === 'home' ? 'page' : undefined}
             className={`block py-2.5 text-base font-medium ${
-              activePage === 'home' ? 'text-blue-700 font-semibold' : 'text-slate-700 hover:text-slate-900'
+              activePage === 'home'
+                ? 'text-blue-700 font-semibold'
+                : 'text-slate-700 hover:text-slate-900'
             }`}
           >
-            Home
+            {t.nav.home}
           </a>
-          {NAV_PAGES.map((item) => {
-            const isActive = activePage === item.id;
+          {NAV_PAGE_IDS.map((pageId) => {
+            const isActive = activePage === pageId;
             return (
               <a
-                key={item.id}
-                href={`#${item.id}`}
+                key={pageId}
+                href={`#${pageId}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavClick(item.id);
+                  handleNavClick(pageId);
                 }}
                 aria-current={isActive ? 'page' : undefined}
                 className={`block py-2.5 text-base font-medium ${
-                  isActive ? 'text-blue-700 font-semibold' : 'text-slate-700 hover:text-slate-900'
+                  isActive
+                    ? 'text-blue-700 font-semibold'
+                    : 'text-slate-700 hover:text-slate-900'
                 }`}
               >
-                {item.label}
+                {t.nav[pageId]}
               </a>
             );
           })}
@@ -141,7 +153,7 @@ export function Header({
               }}
               className="w-full py-2.5 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer"
             >
-              Submit a Pitch
+              {t.submitPitchCta}
             </button>
           </div>
         </nav>

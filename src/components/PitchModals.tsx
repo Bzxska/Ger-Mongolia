@@ -1,7 +1,15 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ThumbsUp, X } from 'lucide-react';
+import { LogIn, ThumbsUp, X } from 'lucide-react';
+import {
+  getEventCategoryLabel,
+  getStageLabel,
+  getTrackLabel,
+  UI_COPY,
+} from '../i18n/translations';
 import type {
+  AuthUserSummary,
   GerEvent,
+  Language,
   PitchSubmissionInput,
   ProjectStage,
   RsvpInput,
@@ -29,19 +37,30 @@ const STAGE_OPTIONS: ProjectStage[] = [
   'Active Organization',
 ];
 
+const RSVP_ROLES: RsvpInput['role'][] = [
+  'Student',
+  'Educator',
+  'Founder / Mentor',
+  'Community Guest',
+];
+
 interface ProjectDetailModalProps {
+  lang: Language;
   project: TournamentProject | null;
   isEndorsed: boolean;
   onClose: () => void;
-  onToggleEndorse: (projectId: string) => void;
+  onToggleEndorse: (project: TournamentProject) => void;
 }
 
 export function ProjectDetailModal({
+  lang,
   project,
   isEndorsed,
   onClose,
   onToggleEndorse,
 }: ProjectDetailModalProps) {
+  const t = UI_COPY[lang];
+
   useEffect(() => {
     if (!project) return;
     function onKeyDown(e: KeyboardEvent) {
@@ -66,16 +85,18 @@ export function ProjectDetailModal({
       <div className="bg-white border border-slate-200 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl">
         <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
           <div className="text-xs text-slate-500">
-            <span className="font-semibold text-blue-700">{project.track}</span>
+            <span className="font-semibold text-blue-700">
+              {getTrackLabel(project.track, lang)}
+            </span>
             <span aria-hidden="true"> · </span>
             <span>{project.cohort}</span>
             <span aria-hidden="true"> · </span>
-            <span>{project.stage}</span>
+            <span>{getStageLabel(project.stage, lang)}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close pitch brief"
+            aria-label={t.modals.closeBrief}
             className="w-9 h-9 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-slate-950 hover:bg-slate-100 cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -113,12 +134,14 @@ export function ProjectDetailModal({
             </figure>
           )}
 
-          <p className="text-sm leading-relaxed text-slate-700">{project.summary}</p>
+          <p className="text-sm leading-relaxed text-slate-700">
+            {project.summary}
+          </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-5 border-t border-slate-200">
             <div>
               <h3 className="text-xs font-semibold text-slate-500">
-                Conventional Approach
+                {t.modals.conventionalApproach}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 {project.conventionalApproach}
@@ -126,7 +149,7 @@ export function ProjectDetailModal({
             </div>
             <div>
               <h3 className="text-xs font-semibold text-blue-800">
-                Reimagined Content & Style
+                {t.modals.reimaginedApproach}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-900">
                 {project.reimaginedApproach}
@@ -147,12 +170,15 @@ export function ProjectDetailModal({
 
           <div className="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
             <p className="text-xs text-slate-500">
-              Status: <span className="font-medium text-slate-900">{project.grantStatus}</span>
+              {t.modals.status}{' '}
+              <span className="font-medium text-slate-900">
+                {project.grantStatus}
+              </span>
             </p>
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => onToggleEndorse(project.id)}
+                onClick={() => onToggleEndorse(project)}
                 aria-pressed={isEndorsed}
                 className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-md border transition-colors cursor-pointer tabular-nums ${
                   isEndorsed
@@ -161,7 +187,9 @@ export function ProjectDetailModal({
                 }`}
               >
                 <ThumbsUp className="w-4 h-4" aria-hidden="true" />
-                <span>{isEndorsed ? 'Endorsed' : 'Endorse Project'}</span>
+                <span>
+                  {isEndorsed ? t.modals.endorsed : t.modals.endorseProject}
+                </span>
                 <span className="font-mono">{project.endorsements}</span>
               </button>
               <button
@@ -169,7 +197,7 @@ export function ProjectDetailModal({
                 onClick={onClose}
                 className="px-4 py-2 text-sm font-medium text-white bg-slate-950 hover:bg-slate-800 rounded-md transition-colors cursor-pointer"
               >
-                Done
+                {t.modals.done}
               </button>
             </div>
           </div>
@@ -181,8 +209,11 @@ export function ProjectDetailModal({
 
 interface SubmitPitchModalProps {
   open: boolean;
+  lang: Language;
+  user: AuthUserSummary | null;
+  onSignIn: () => Promise<void>;
   onClose: () => void;
-  onSubmitPitch: (input: PitchSubmissionInput) => void;
+  onSubmitPitch: (input: PitchSubmissionInput) => Promise<void>;
 }
 
 const EMPTY_PITCH_FORM: PitchSubmissionInput = {
@@ -199,6 +230,9 @@ const EMPTY_PITCH_FORM: PitchSubmissionInput = {
 
 export function SubmitPitchModal({
   open,
+  lang,
+  user,
+  onSignIn,
   onClose,
   onSubmitPitch,
 }: SubmitPitchModalProps) {
@@ -206,6 +240,19 @@ export function SubmitPitchModal({
   const [errors, setErrors] = useState<
     Partial<Record<keyof PitchSubmissionInput, string>>
   >({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const t = UI_COPY[lang];
+
+  useEffect(() => {
+    if (!open || !user) return;
+    setForm((prev) => ({
+      ...prev,
+      founder: prev.founder || user.displayName || '',
+      email: prev.email || user.email || '',
+    }));
+  }, [open, user]);
 
   useEffect(() => {
     if (!open) return;
@@ -218,18 +265,34 @@ export function SubmitPitchModal({
 
   if (!open) return null;
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const validation = validatePitchSubmission(form);
+    setSubmitError(null);
+    const validation = validatePitchSubmission(form, lang);
     if (!validation.valid) {
       setErrors(validation.errors);
       return;
     }
+    if (!user) {
+      setSubmitError(t.modals.signInRequiredPitch);
+      return;
+    }
 
-    onSubmitPitch(form);
-    setForm(EMPTY_PITCH_FORM);
     setErrors({});
-    onClose();
+    setSubmitting(true);
+    try {
+      await onSubmitPitch(form);
+      setForm({
+        ...EMPTY_PITCH_FORM,
+        founder: user.displayName || '',
+        email: user.email || '',
+      });
+      onClose();
+    } catch {
+      setSubmitError(t.errorBoundary.body);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -246,31 +309,51 @@ export function SubmitPitchModal({
         <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
           <div>
             <p className="text-xs text-blue-700 font-semibold">
-              Ger Foundry · Cohort 05 Application
+              {t.modals.pitchEyebrow}
             </p>
             <h2
               id="submit-pitch-title"
               className="font-serif text-xl sm:text-2xl font-medium text-slate-950"
             >
-              Submit Your Student Pitch
+              {t.modals.pitchHeading}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close pitch application form"
+            aria-label={t.modals.cancel}
             className="w-9 h-9 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-slate-950 hover:bg-slate-100 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="p-6 sm:p-8 space-y-5">
-          <p className="text-sm text-slate-600">
-            Tell us about your project or student organization—especially how your
-            content, pedagogy, engineering, or delivery style breaks away from the
-            conventional approach.
-          </p>
+        <form
+          onSubmit={(e) => void handleSubmit(e)}
+          noValidate
+          className="p-6 sm:p-8 space-y-5"
+        >
+          <p className="text-sm text-slate-600">{t.modals.pitchIntro}</p>
+
+          {!user && (
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs text-slate-700">
+                {t.modals.signInRequiredPitch}
+              </p>
+              <button
+                type="button"
+                onClick={() => void onSignIn()}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{t.utility.signIn}</span>
+              </button>
+            </div>
+          )}
+
+          {submitError && (
+            <p className="text-xs text-red-700 font-medium">{submitError}</p>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -278,7 +361,7 @@ export function SubmitPitchModal({
                 htmlFor="pitch-title"
                 className="block text-xs font-medium text-slate-700 mb-1.5"
               >
-                Project or Venture Name
+                {t.modals.projectTitle}
               </label>
               <input
                 id="pitch-title"
@@ -287,7 +370,7 @@ export function SubmitPitchModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, title: e.target.value }))
                 }
-                placeholder="e.g. Steppe Socratic Math Center"
+                placeholder={t.modals.projectTitlePlaceholder}
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
               />
               {errors.title && (
@@ -300,7 +383,7 @@ export function SubmitPitchModal({
                 htmlFor="pitch-founder"
                 className="block text-xs font-medium text-slate-700 mb-1.5"
               >
-                Founder or Team Lead
+                {t.modals.founder}
               </label>
               <input
                 id="pitch-founder"
@@ -309,7 +392,7 @@ export function SubmitPitchModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, founder: e.target.value }))
                 }
-                placeholder="e.g. Temuulen Batbold"
+                placeholder={t.modals.founderPlaceholder}
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
               />
               {errors.founder && (
@@ -324,7 +407,7 @@ export function SubmitPitchModal({
                 htmlFor="pitch-institution"
                 className="block text-xs font-medium text-slate-700 mb-1.5"
               >
-                School or University
+                {t.modals.institution}
               </label>
               <input
                 id="pitch-institution"
@@ -333,7 +416,7 @@ export function SubmitPitchModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, institution: e.target.value }))
                 }
-                placeholder="e.g. National University of Mongolia"
+                placeholder={t.modals.institutionPlaceholder}
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
               />
               {errors.institution && (
@@ -346,7 +429,7 @@ export function SubmitPitchModal({
                 htmlFor="pitch-city"
                 className="block text-xs font-medium text-slate-700 mb-1.5"
               >
-                City or Aimag
+                {t.modals.city}
               </label>
               <input
                 id="pitch-city"
@@ -355,7 +438,7 @@ export function SubmitPitchModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, city: e.target.value }))
                 }
-                placeholder="Ulaanbaatar, Darkhan, Erdenet..."
+                placeholder={t.modals.cityPlaceholder}
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
               />
               {errors.city && (
@@ -370,7 +453,7 @@ export function SubmitPitchModal({
                 htmlFor="pitch-track"
                 className="block text-xs font-medium text-slate-700 mb-1.5"
               >
-                Tournament Track
+                {t.modals.track}
               </label>
               <select
                 id="pitch-track"
@@ -380,9 +463,9 @@ export function SubmitPitchModal({
                 }
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md bg-white text-slate-900"
               >
-                {TRACK_OPTIONS.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
+                {TRACK_OPTIONS.map((track) => (
+                  <option key={track} value={track}>
+                    {getTrackLabel(track, lang)}
                   </option>
                 ))}
               </select>
@@ -393,7 +476,7 @@ export function SubmitPitchModal({
                 htmlFor="pitch-stage"
                 className="block text-xs font-medium text-slate-700 mb-1.5"
               >
-                Current Stage
+                {t.modals.stage}
               </label>
               <select
                 id="pitch-stage"
@@ -406,9 +489,9 @@ export function SubmitPitchModal({
                 }
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md bg-white text-slate-900"
               >
-                {STAGE_OPTIONS.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
+                {STAGE_OPTIONS.map((stage) => (
+                  <option key={stage} value={stage}>
+                    {getStageLabel(stage, lang)}
                   </option>
                 ))}
               </select>
@@ -419,7 +502,7 @@ export function SubmitPitchModal({
                 htmlFor="pitch-email"
                 className="block text-xs font-medium text-slate-700 mb-1.5"
               >
-                Contact Email
+                {t.modals.contactEmail}
               </label>
               <input
                 id="pitch-email"
@@ -428,7 +511,7 @@ export function SubmitPitchModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, email: e.target.value }))
                 }
-                placeholder="you@school.edu.mn"
+                placeholder={t.modals.contactEmailPlaceholder}
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
               />
               {errors.email && (
@@ -442,7 +525,7 @@ export function SubmitPitchModal({
               htmlFor="pitch-conventional"
               className="block text-xs font-medium text-slate-700 mb-1.5"
             >
-              How is this typically done today? (Conventional Approach)
+              {t.modals.conventionalQuestion}
             </label>
             <textarea
               id="pitch-conventional"
@@ -454,7 +537,7 @@ export function SubmitPitchModal({
                   conventionalApproach: e.target.value,
                 }))
               }
-              placeholder="e.g. Most local centers rely on large lecture classes and rote test worksheets..."
+              placeholder={t.modals.conventionalPlaceholder}
               className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
             />
             {errors.conventionalApproach && (
@@ -469,7 +552,7 @@ export function SubmitPitchModal({
               htmlFor="pitch-reimagined"
               className="block text-xs font-medium text-slate-700 mb-1.5"
             >
-              How are you approaching it differently? (Content, Style, or Delivery)
+              {t.modals.reimaginedQuestion}
             </label>
             <textarea
               id="pitch-reimagined"
@@ -481,7 +564,7 @@ export function SubmitPitchModal({
                   reimaginedApproach: e.target.value,
                 }))
               }
-              placeholder="e.g. We teach in 6-student Socratic project pods where learners build working software and mentor younger peers..."
+              placeholder={t.modals.reimaginedPlaceholder}
               className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
             />
             {errors.reimaginedApproach && (
@@ -491,19 +574,22 @@ export function SubmitPitchModal({
             )}
           </div>
 
+          <p className="text-xs text-slate-500">{t.modals.privacyNote}</p>
+
           <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
               className="px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:border-slate-900 rounded-md transition-colors cursor-pointer"
             >
-              Cancel
+              {t.modals.cancel}
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer"
+              disabled={submitting}
+              className="px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-md transition-colors cursor-pointer"
             >
-              Publish Pitch to Directory
+              {submitting ? t.modals.publishing : t.modals.publishPitch}
             </button>
           </div>
         </form>
@@ -514,8 +600,11 @@ export function SubmitPitchModal({
 
 interface EventRsvpModalProps {
   event: GerEvent | null;
+  lang: Language;
+  user: AuthUserSummary | null;
+  onSignIn: () => Promise<void>;
   onClose: () => void;
-  onConfirmRsvp: (eventId: string, input: RsvpInput) => void;
+  onConfirmRsvp: (event: GerEvent, input: RsvpInput) => Promise<void>;
 }
 
 const EMPTY_RSVP_FORM: RsvpInput = {
@@ -527,6 +616,9 @@ const EMPTY_RSVP_FORM: RsvpInput = {
 
 export function EventRsvpModal({
   event,
+  lang,
+  user,
+  onSignIn,
   onClose,
   onConfirmRsvp,
 }: EventRsvpModalProps) {
@@ -534,6 +626,19 @@ export function EventRsvpModal({
   const [errors, setErrors] = useState<
     Partial<Record<keyof RsvpInput | 'capacity', string>>
   >({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const t = UI_COPY[lang];
+
+  useEffect(() => {
+    if (!event || !user) return;
+    setForm((prev) => ({
+      ...prev,
+      fullName: prev.fullName || user.displayName || '',
+      email: prev.email || user.email || '',
+    }));
+  }, [event, user]);
 
   useEffect(() => {
     if (!event) return;
@@ -548,19 +653,35 @@ export function EventRsvpModal({
 
   const remainingSeats = getRemainingSeats(event, false);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!event) return;
-    const validation = validateRsvp(form, remainingSeats);
+    setSubmitError(null);
+    const validation = validateRsvp(form, remainingSeats, lang);
     if (!validation.valid) {
       setErrors(validation.errors);
       return;
     }
+    if (!user) {
+      setSubmitError(t.modals.signInRequiredRsvp);
+      return;
+    }
 
-    onConfirmRsvp(event.id, form);
-    setForm(EMPTY_RSVP_FORM);
     setErrors({});
-    onClose();
+    setSubmitting(true);
+    try {
+      await onConfirmRsvp(event, form);
+      setForm({
+        ...EMPTY_RSVP_FORM,
+        fullName: user.displayName || '',
+        email: user.email || '',
+      });
+      onClose();
+    } catch {
+      setSubmitError(t.errorBoundary.body);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -577,32 +698,57 @@ export function EventRsvpModal({
         <div className="border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold text-blue-700">
-              {event.category} · {event.dateLabel}
+              {getEventCategoryLabel(event.category, lang)} · {event.dateLabel}
             </p>
             <h2
               id="rsvp-modal-title"
               className="font-serif text-xl font-medium text-slate-950 mt-0.5"
             >
-              Reserve Your Seat
+              {t.modals.rsvpHeading}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close reservation modal"
+            aria-label={t.modals.cancel}
             className="w-9 h-9 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-slate-950 hover:bg-slate-100 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="p-6 space-y-4">
+        <form
+          onSubmit={(e) => void handleSubmit(e)}
+          noValidate
+          className="p-6 space-y-4"
+        >
           <div className="pb-3 border-b border-slate-100">
             <p className="text-sm font-semibold text-slate-900">{event.title}</p>
             <p className="text-xs text-slate-500 mt-1 tabular-nums">
-              {event.venue}, {event.city} · {remainingSeats} seats remaining
+              {event.venue}, {event.city} ·{' '}
+              {t.modals.seatsRemaining(remainingSeats)}
             </p>
           </div>
+
+          {!user && (
+            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs text-slate-700">
+                {t.modals.signInRequiredRsvp}
+              </p>
+              <button
+                type="button"
+                onClick={() => void onSignIn()}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{t.utility.signIn}</span>
+              </button>
+            </div>
+          )}
+
+          {submitError && (
+            <p className="text-xs text-red-700 font-medium">{submitError}</p>
+          )}
 
           {errors.capacity && (
             <p className="text-xs text-red-700 font-medium">{errors.capacity}</p>
@@ -613,7 +759,7 @@ export function EventRsvpModal({
               htmlFor="rsvp-name"
               className="block text-xs font-medium text-slate-700 mb-1.5"
             >
-              Full Name
+              {t.impact.fullName}
             </label>
             <input
               id="rsvp-name"
@@ -622,7 +768,7 @@ export function EventRsvpModal({
               onChange={(e) =>
                 setForm((prev) => ({ ...prev, fullName: e.target.value }))
               }
-              placeholder="e.g. Khulan Ganbaatar"
+              placeholder={t.impact.fullNamePlaceholder}
               className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
             />
             {errors.fullName && (
@@ -635,7 +781,7 @@ export function EventRsvpModal({
               htmlFor="rsvp-email"
               className="block text-xs font-medium text-slate-700 mb-1.5"
             >
-              Email Address
+              {t.impact.email}
             </label>
             <input
               id="rsvp-email"
@@ -644,7 +790,7 @@ export function EventRsvpModal({
               onChange={(e) =>
                 setForm((prev) => ({ ...prev, email: e.target.value }))
               }
-              placeholder="khulan@student.mn"
+              placeholder={t.impact.emailPlaceholder}
               className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
             />
             {errors.email && (
@@ -658,7 +804,7 @@ export function EventRsvpModal({
                 htmlFor="rsvp-school"
                 className="block text-xs font-medium text-slate-700 mb-1.5"
               >
-                School or Organization
+                {t.modals.schoolOrOrg}
               </label>
               <input
                 id="rsvp-school"
@@ -667,7 +813,7 @@ export function EventRsvpModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, schoolOrOrg: e.target.value }))
                 }
-                placeholder="e.g. MUST / School No. 1"
+                placeholder={t.modals.schoolPlaceholder}
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
               />
               {errors.schoolOrOrg && (
@@ -680,7 +826,7 @@ export function EventRsvpModal({
                 htmlFor="rsvp-role"
                 className="block text-xs font-medium text-slate-700 mb-1.5"
               >
-                Attendee Role
+                {t.modals.attendeeRole}
               </label>
               <select
                 id="rsvp-role"
@@ -693,13 +839,16 @@ export function EventRsvpModal({
                 }
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md bg-white text-slate-900"
               >
-                <option value="Student">Student</option>
-                <option value="Educator">Educator</option>
-                <option value="Founder / Mentor">Founder / Mentor</option>
-                <option value="Community Guest">Community Guest</option>
+                {RSVP_ROLES.map((role) => (
+                  <option key={role} value={role}>
+                    {t.rsvpRoles[role]}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
+
+          <p className="text-xs text-slate-500">{t.modals.privacyNote}</p>
 
           <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-3">
             <button
@@ -707,13 +856,14 @@ export function EventRsvpModal({
               onClick={onClose}
               className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:border-slate-900 rounded-md transition-colors cursor-pointer"
             >
-              Cancel
+              {t.modals.cancel}
             </button>
             <button
               type="submit"
-              className="px-5 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer"
+              disabled={submitting}
+              className="px-5 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-md transition-colors cursor-pointer"
             >
-              Confirm Seat
+              {submitting ? t.modals.confirming : t.modals.confirmSeat}
             </button>
           </div>
         </form>

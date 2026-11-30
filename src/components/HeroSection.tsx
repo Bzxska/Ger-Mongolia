@@ -1,62 +1,27 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { ASSET_PATHS, IMPACT_METRICS } from '../data/seedData';
-import type { PageId } from '../types';
+import { ASSET_PATHS } from '../data/seedData';
+import { getLocalizedMetrics, UI_COPY } from '../i18n/translations';
+import type { Language, PageId } from '../types';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
+  lang: Language;
   projectCount: number;
   eventCount: number;
   onNavigate: (page: PageId) => void;
   onOpenSubmitPitch: () => void;
 }
 
-const HOME_DESTINATIONS: {
-  id: PageId;
-  index: string;
-  title: string;
-  description: string;
-  cta: string;
-}[] = [
-  {
-    id: 'programs',
-    index: '01',
-    title: 'Educational Pillars',
-    description:
-      'Hands-on tracks in Business, Engineering, Software, and Social Impact mentored by local operators.',
-    cta: 'Explore Programs',
-  },
-  {
-    id: 'tournament',
-    index: '02',
-    title: 'Ger Foundry Tournament',
-    description:
-      'Our Y-Combinator-style 11-week cohort where students pitch reimagined ventures—including Nomad Studio Learning Lab.',
-    cta: 'View Tournament Format',
-  },
-  {
-    id: 'projects',
-    index: '03',
-    title: 'Cohort Pitch Directory',
-    description:
-      'Browse student-led ideas and operating organizations by track, inspect pitch briefs, and endorse finalists.',
-    cta: 'Browse Student Pitches',
-  },
-  {
-    id: 'events',
-    index: '04',
-    title: 'Speaker Series & Labs',
-    description:
-      'Reserve free youth seats for upcoming Ulaanbaatar and Darkhan fireside talks, weekend labs, and Demo Day.',
-    cta: 'See Event Schedule',
-  },
-];
-
 export function HeroSection({
+  lang,
   projectCount,
   eventCount,
   onNavigate,
   onOpenSubmitPitch,
 }: HeroSectionProps) {
+  const t = UI_COPY[lang].hero;
+  const metrics = getLocalizedMetrics(lang);
+
   return (
     <section id="top" className="bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-16">
@@ -65,16 +30,13 @@ export function HeroSection({
           <div className="lg:col-span-5 flex flex-col justify-between py-1">
             <div>
               <p className="text-xs font-medium tracking-wide text-slate-500 mb-4">
-                Ulaanbaatar, Mongolia · Youth Education & Venture NGO
+                {t.eyebrow}
               </p>
               <h1 className="font-serif text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.08] font-medium tracking-tight text-slate-950">
-                Where Mongolia’s next generation builds ideas that last.
+                {t.headline}
               </h1>
               <p className="mt-5 text-base leading-relaxed text-slate-600 max-w-xl">
-                Ger Mongolia runs open speaker series, engineering and software labs, and
-                social impact competitions for students across Mongolia—anchored by Ger
-                Foundry, our Y-Combinator-style tournament where student teams pitch and
-                test reimagined ventures from education centers to clean hardware.
+                {t.body}
               </p>
             </div>
 
@@ -84,7 +46,7 @@ export function HeroSection({
                 onClick={onOpenSubmitPitch}
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Enter the 2026 Tournament
+                {t.primaryCta}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
               <button
@@ -92,7 +54,7 @@ export function HeroSection({
                 onClick={() => onNavigate('events')}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0 py-2 cursor-pointer"
               >
-                View Upcoming Events ({eventCount})
+                {t.secondaryCta(eventCount)}
               </button>
             </div>
           </div>
@@ -102,20 +64,18 @@ export function HeroSection({
             <div className="relative overflow-hidden rounded-lg border border-slate-200 bg-slate-100 flex-1 min-h-[280px] sm:min-h-[340px]">
               <ResilientImage
                 src={ASSET_PATHS.heroFoundry}
-                alt="Young Mongolian university founders and engineers collaborating around laptops, architectural diagrams, and hardware prototypes in a sunlit Ulaanbaatar innovation hall"
+                alt={t.photoCaption}
                 fallbackTitle="Ger Foundry Innovation Hall, Ulaanbaatar"
                 className="w-full h-full object-cover lg:h-full"
               />
             </div>
-            <p className="mt-2.5 text-xs text-slate-500">
-              Cohort 04 student founders preparing prototypes during weekly office hours at Ger Innovation Hall, Ulaanbaatar.
-            </p>
+            <p className="mt-2.5 text-xs text-slate-500">{t.photoCaption}</p>
           </div>
         </div>
 
         {/* Full-width 4-column tabular proof strip below the split */}
         <div className="mt-10 pt-8 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {IMPACT_METRICS.map((metric) => (
+          {metrics.map((metric) => (
             <div key={metric.label} className="space-y-1">
               <p className="font-mono text-2xl sm:text-3xl font-medium tracking-tight text-slate-950 tabular-nums">
                 {metric.value}
@@ -131,19 +91,19 @@ export function HeroSection({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
             <div>
               <p className="text-xs font-medium tracking-wide text-slate-500">
-                Explore Ger Mongolia
+                {t.exploreEyebrow}
               </p>
               <h2 className="mt-1 font-serif text-2xl font-medium text-slate-950">
-                Jump directly into programs, pitches, or upcoming events.
+                {t.exploreHeading}
               </h2>
             </div>
             <p className="text-xs text-slate-500 tabular-nums">
-              {projectCount} active student pitches · {eventCount} open events
+              {t.directorySummary(projectCount, eventCount)}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {HOME_DESTINATIONS.map((dest) => (
+            {t.destinations.map((dest) => (
               <button
                 key={dest.id}
                 type="button"

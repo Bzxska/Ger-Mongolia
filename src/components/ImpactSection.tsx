@@ -1,12 +1,24 @@
-import { useState, type FormEvent } from 'react';
-import { Check } from 'lucide-react';
-import { TESTIMONIALS } from '../data/seedData';
-import type { MentorApplicationInput, Track } from '../types';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Check, LogIn } from 'lucide-react';
+import {
+  getLocalizedTestimonials,
+  getTrackLabel,
+  UI_COPY,
+} from '../i18n/translations';
+import type {
+  AuthUserSummary,
+  Language,
+  MentorApplicationInput,
+  Track,
+} from '../types';
 import { validateMentorApplication } from '../utils/gerLogic';
 
 interface ImpactSectionProps {
+  lang: Language;
+  user: AuthUserSummary | null;
   mentorSubmissionCount: number;
-  onMentorSubmitted: (input: MentorApplicationInput) => void;
+  onSignIn: () => Promise<void>;
+  onMentorSubmitted: (input: MentorApplicationInput) => Promise<void>;
 }
 
 const TRACK_OPTIONS: Track[] = [
@@ -15,6 +27,12 @@ const TRACK_OPTIONS: Track[] = [
   'Engineering',
   'Software',
   'Social Impact',
+];
+
+const CONTRIBUTION_OPTIONS: MentorApplicationInput['contributionType'][] = [
+  'Weekly Office Hours',
+  'Speaker Series',
+  'Tournament Judge',
 ];
 
 const INITIAL_MENTOR_FORM: MentorApplicationInput = {
@@ -27,27 +45,60 @@ const INITIAL_MENTOR_FORM: MentorApplicationInput = {
 };
 
 export function ImpactSection({
+  lang,
+  user,
   mentorSubmissionCount,
+  onSignIn,
   onMentorSubmitted,
 }: ImpactSectionProps) {
   const [form, setForm] = useState<MentorApplicationInput>(INITIAL_MENTOR_FORM);
   const [errors, setErrors] = useState<
     Partial<Record<keyof MentorApplicationInput, string>>
   >({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedName, setSubmittedName] = useState<string | null>(null);
 
-  function handleSubmit(e: FormEvent) {
+  const t = UI_COPY[lang];
+  const testimonials = getLocalizedTestimonials(lang);
+
+  useEffect(() => {
+    if (!user) return;
+    setForm((prev) => ({
+      ...prev,
+      fullName: prev.fullName || user.displayName || '',
+      email: prev.email || user.email || '',
+    }));
+  }, [user]);
+
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const validation = validateMentorApplication(form);
+    setSubmitError(null);
+    const validation = validateMentorApplication(form, lang);
     if (!validation.valid) {
       setErrors(validation.errors);
       return;
     }
+    if (!user) {
+      setSubmitError(t.impact.signInToApply);
+      return;
+    }
 
     setErrors({});
-    onMentorSubmitted(form);
-    setSubmittedName(form.fullName.trim());
-    setForm(INITIAL_MENTOR_FORM);
+    setSubmitting(true);
+    try {
+      await onMentorSubmitted(form);
+      setSubmittedName(form.fullName.trim());
+      setForm({
+        ...INITIAL_MENTOR_FORM,
+        fullName: user.displayName || '',
+        email: user.email || '',
+      });
+    } catch {
+      setSubmitError(t.errorBoundary.body);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -55,16 +106,16 @@ export function ImpactSection({
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
         <div className="max-w-3xl">
           <p className="text-xs font-medium tracking-wide text-blue-700">
-            Community Outcomes · Founders & Mentors
+            {t.impact.eyebrow}
           </p>
           <h1 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-slate-950">
-            Built with Mongolian founders, engineers, and educators who stay involved.
+            {t.impact.heading}
           </h1>
         </div>
 
         {/* Attributable Testimonials with concrete outcomes */}
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((item) => (
+          {testimonials.map((item) => (
             <figure
               key={item.id}
               className="bg-slate-50 border border-slate-200 rounded-lg p-7 flex flex-col justify-between"
@@ -81,7 +132,7 @@ export function ImpactSection({
                   {item.role} · {item.organization}
                 </p>
                 <p className="pt-2 text-xs font-medium text-blue-800">
-                  Outcome: {item.outcome}
+                  {t.impact.outcomeLabel} {item.outcome}
                 </p>
               </figcaption>
             </figure>
@@ -92,26 +143,27 @@ export function ImpactSection({
         <div className="mt-16 pt-14 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-4">
             <p className="text-xs font-medium tracking-wide text-blue-700">
-              Join the Mentor & Speaker Network
+              {t.impact.mentorEyebrow}
             </p>
-            <h3 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950">
-              Speak at a session, judge Demo Day, or advise a student cohort.
-            </h3>
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950">
+              {t.impact.mentorHeading}
+            </h2>
             <p className="text-sm leading-relaxed text-slate-600">
-              Ger Mongolia is an independent non-profit supported by local engineers,
-              university alumni, and diaspora professionals. We ask mentors for concrete,
-              practical time: one speaker talk, a Saturday lab, or one hour a week of
-              cohort office hours.
+              {t.impact.mentorBody}
             </p>
             <dl className="pt-4 border-t border-slate-200 grid grid-cols-2 gap-6">
               <div>
-                <dt className="text-xs text-slate-500">Active Mentors</dt>
+                <dt className="text-xs text-slate-500">
+                  {t.impact.activeMentors}
+                </dt>
                 <dd className="mt-1 font-mono text-2xl font-medium text-slate-950 tabular-nums">
                   {42 + mentorSubmissionCount}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Partner Aimags</dt>
+                <dt className="text-xs text-slate-500">
+                  {t.impact.partnerAimags}
+                </dt>
                 <dd className="mt-1 font-mono text-2xl font-medium text-slate-950 tabular-nums">
                   6
                 </dd>
@@ -124,33 +176,57 @@ export function ImpactSection({
               <div className="py-6 space-y-4">
                 <div className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-800">
                   <Check className="w-4 h-4" aria-hidden="true" />
-                  <span>Mentor interest recorded</span>
+                  <span>{t.impact.recordedLabel}</span>
                 </div>
-                <h4 className="font-serif text-2xl text-slate-950">
-                  Thank you, {submittedName}.
-                </h4>
+                <h3 className="font-serif text-2xl text-slate-950">
+                  {t.impact.thankYou(submittedName)}
+                </h3>
                 <p className="text-sm leading-relaxed text-slate-600 max-w-lg">
-                  Our Ulaanbaatar program coordinators have logged your details and will
-                  match you with the upcoming Winter 2026 Speaker Series or Cohort 05
-                  office hours schedule.
+                  {t.impact.recordedBody}
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmittedName(null)}
                   className="px-4 py-2 text-sm font-medium text-slate-900 bg-white border border-slate-300 hover:border-slate-900 rounded-md transition-colors cursor-pointer"
                 >
-                  Submit Another Nomination
+                  {t.impact.submitAnother}
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <form
+                onSubmit={(e) => void handleSubmit(e)}
+                noValidate
+                className="space-y-5"
+              >
+                {!user && (
+                  <div className="p-4 bg-white border border-slate-200 rounded-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <p className="text-xs text-slate-700">
+                      {t.impact.signInToApply}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => void onSignIn()}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{t.utility.signIn}</span>
+                    </button>
+                  </div>
+                )}
+
+                {submitError && (
+                  <p className="text-xs text-red-700 font-medium">
+                    {submitError}
+                  </p>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="mentor-name"
                       className="block text-xs font-medium text-slate-700 mb-1.5"
                     >
-                      Full Name
+                      {t.impact.fullName}
                     </label>
                     <input
                       id="mentor-name"
@@ -159,11 +235,13 @@ export function ImpactSection({
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, fullName: e.target.value }))
                       }
-                      placeholder="e.g. Batbayar Enkhbold"
+                      placeholder={t.impact.fullNamePlaceholder}
                       className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
                     />
                     {errors.fullName && (
-                      <p className="mt-1 text-xs text-red-700">{errors.fullName}</p>
+                      <p className="mt-1 text-xs text-red-700">
+                        {errors.fullName}
+                      </p>
                     )}
                   </div>
 
@@ -172,7 +250,7 @@ export function ImpactSection({
                       htmlFor="mentor-email"
                       className="block text-xs font-medium text-slate-700 mb-1.5"
                     >
-                      Email Address
+                      {t.impact.email}
                     </label>
                     <input
                       id="mentor-email"
@@ -181,7 +259,7 @@ export function ImpactSection({
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, email: e.target.value }))
                       }
-                      placeholder="name@organization.mn"
+                      placeholder={t.impact.emailPlaceholder}
                       className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
                     />
                     {errors.email && (
@@ -196,20 +274,25 @@ export function ImpactSection({
                       htmlFor="mentor-org"
                       className="block text-xs font-medium text-slate-700 mb-1.5"
                     >
-                      Organization
+                      {t.impact.organization}
                     </label>
                     <input
                       id="mentor-org"
                       type="text"
                       value={form.organization}
                       onChange={(e) =>
-                        setForm((prev) => ({ ...prev, organization: e.target.value }))
+                        setForm((prev) => ({
+                          ...prev,
+                          organization: e.target.value,
+                        }))
                       }
-                      placeholder="Company or University"
+                      placeholder={t.impact.organizationPlaceholder}
                       className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
                     />
                     {errors.organization && (
-                      <p className="mt-1 text-xs text-red-700">{errors.organization}</p>
+                      <p className="mt-1 text-xs text-red-700">
+                        {errors.organization}
+                      </p>
                     )}
                   </div>
 
@@ -218,7 +301,7 @@ export function ImpactSection({
                       htmlFor="mentor-expertise"
                       className="block text-xs font-medium text-slate-700 mb-1.5"
                     >
-                      Primary Field
+                      {t.impact.expertise}
                     </label>
                     <select
                       id="mentor-expertise"
@@ -231,9 +314,9 @@ export function ImpactSection({
                       }
                       className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-md text-slate-900"
                     >
-                      {TRACK_OPTIONS.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
+                      {TRACK_OPTIONS.map((track) => (
+                        <option key={track} value={track}>
+                          {getTrackLabel(track, lang)}
                         </option>
                       ))}
                     </select>
@@ -244,7 +327,7 @@ export function ImpactSection({
                       htmlFor="mentor-contribution"
                       className="block text-xs font-medium text-slate-700 mb-1.5"
                     >
-                      How You Can Help
+                      {t.impact.contribution}
                     </label>
                     <select
                       id="mentor-contribution"
@@ -258,9 +341,11 @@ export function ImpactSection({
                       }
                       className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-md text-slate-900"
                     >
-                      <option value="Weekly Office Hours">Weekly Office Hours</option>
-                      <option value="Speaker Series">Speaker Series</option>
-                      <option value="Tournament Judge">Tournament Judge</option>
+                      {CONTRIBUTION_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {t.contributionTypes[opt]}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -270,7 +355,7 @@ export function ImpactSection({
                     htmlFor="mentor-note"
                     className="block text-xs font-medium text-slate-700 mb-1.5"
                   >
-                    Topics or Experience You Would Share
+                    {t.impact.topics}
                   </label>
                   <textarea
                     id="mentor-note"
@@ -279,7 +364,7 @@ export function ImpactSection({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, note: e.target.value }))
                     }
-                    placeholder="Briefly describe the technical, pedagogical, or venture topics you can advise students on..."
+                    placeholder={t.impact.topicsPlaceholder}
                     className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400"
                   />
                   {errors.note && (
@@ -287,15 +372,14 @@ export function ImpactSection({
                   )}
                 </div>
 
-                <div className="flex items-center justify-between gap-4 pt-1">
-                  <p className="text-xs text-slate-500">
-                    Open to Ulaanbaatar, regional, and international Mongolian mentors.
-                  </p>
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                  <p className="text-xs text-slate-500">{t.impact.footerNote}</p>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 text-sm font-semibold text-white bg-slate-950 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    disabled={submitting}
+                    className="px-5 py-2.5 text-sm font-semibold text-white bg-slate-950 hover:bg-slate-800 disabled:opacity-60 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Join Mentor Network
+                    {submitting ? t.impact.submitting : t.impact.submitCta}
                   </button>
                 </div>
               </form>

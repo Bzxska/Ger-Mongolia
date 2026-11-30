@@ -2,12 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { INITIAL_EVENTS, INITIAL_PROJECTS } from '../data/seedData';
 import {
+  getLocalizedMetrics,
+  getLocalizedPillars,
+  getLocalizedSeedEvents,
+  getLocalizedSeedProjects,
+  getLocalizedTestimonials,
+  getLocalizedTournamentStages,
+} from '../i18n/translations';
+import {
   createProjectEntry,
   filterEvents,
   filterProjects,
+  generatePitchSlugId,
   getHashForPage,
   getRemainingSeats,
+  mergeEventsWithLiveStats,
   parsePageFromHash,
+  parseStoredLanguage,
   toggleEndorsement,
   validateMentorApplication,
   validatePitchSubmission,
@@ -27,6 +38,44 @@ test('parsePageFromHash and getHashForPage resolve valid pages and default unkno
   assert.equal(getHashForPage('tournament'), '#tournament');
 });
 
+test('parseStoredLanguage returns mn for mn and defaults all other values to en', () => {
+  assert.equal(parseStoredLanguage('mn'), 'mn');
+  assert.equal(parseStoredLanguage('en'), 'en');
+  assert.equal(parseStoredLanguage(null), 'en');
+  assert.equal(parseStoredLanguage('fr'), 'en');
+});
+
+test('bilingual seed content preserves exact item counts and IDs across EN and MN', () => {
+  assert.equal(getLocalizedMetrics('mn').length, getLocalizedMetrics('en').length);
+  assert.equal(getLocalizedPillars('mn').length, getLocalizedPillars('en').length);
+  assert.equal(
+    getLocalizedTournamentStages('mn').length,
+    getLocalizedTournamentStages('en').length
+  );
+  assert.equal(
+    getLocalizedTestimonials('mn').length,
+    getLocalizedTestimonials('en').length
+  );
+
+  const enProjects = getLocalizedSeedProjects('en');
+  const mnProjects = getLocalizedSeedProjects('mn');
+  assert.equal(mnProjects.length, enProjects.length);
+  assert.deepEqual(
+    mnProjects.map((p) => p.id),
+    enProjects.map((p) => p.id)
+  );
+  assert.notEqual(mnProjects[0].title, enProjects[0].title);
+
+  const enEvents = getLocalizedSeedEvents('en');
+  const mnEvents = getLocalizedSeedEvents('mn');
+  assert.equal(mnEvents.length, enEvents.length);
+  assert.deepEqual(
+    mnEvents.map((e) => e.id),
+    enEvents.map((e) => e.id)
+  );
+  assert.notEqual(mnEvents[0].title, enEvents[0].title);
+});
+
 test('filterProjects narrows by track and search keyword across conventional/reimagined approaches', () => {
   const educationOnly = filterProjects(INITIAL_PROJECTS, 'Education', '');
   assert.equal(educationOnly.length, 2);
@@ -40,47 +89,70 @@ test('filterProjects narrows by track and search keyword across conventional/rei
   assert.equal(noMatch.length, 0);
 });
 
-test('validatePitchSubmission rejects empty or incomplete inputs and accepts complete entries', () => {
-  const invalid = validatePitchSubmission({
-    title: '',
-    founder: 'A',
-    institution: '',
-    city: '',
-    track: 'Education',
-    stage: 'Running Pilot',
-    conventionalApproach: 'Too short',
-    reimaginedApproach: 'Also short',
-    email: 'invalid-email',
-  });
+test('validatePitchSubmission enforces blueprint length bounds in both English and Mongolian', () => {
+  const invalidEn = validatePitchSubmission(
+    {
+      title: '',
+      founder: 'A',
+      institution: '',
+      city: '',
+      track: 'Education',
+      stage: 'Running Pilot',
+      conventionalApproach: 'Too short',
+      reimaginedApproach: 'Also short',
+      email: 'invalid-email',
+    },
+    'en'
+  );
 
-  assert.equal(invalid.valid, false);
-  assert.ok(invalid.errors.title);
-  assert.ok(invalid.errors.founder);
-  assert.ok(invalid.errors.institution);
-  assert.ok(invalid.errors.city);
-  assert.ok(invalid.errors.conventionalApproach);
-  assert.ok(invalid.errors.reimaginedApproach);
-  assert.ok(invalid.errors.email);
+  assert.equal(invalidEn.valid, false);
+  assert.ok(invalidEn.errors.title);
+  assert.ok(invalidEn.errors.founder);
+  assert.ok(invalidEn.errors.institution);
+  assert.ok(invalidEn.errors.city);
+  assert.ok(invalidEn.errors.conventionalApproach);
+  assert.ok(invalidEn.errors.reimaginedApproach);
+  assert.ok(invalidEn.errors.email);
 
-  const valid = validatePitchSubmission({
-    title: 'Steppe Code Academy',
-    founder: 'Temuulen B.',
-    institution: 'National University of Mongolia',
-    city: 'Ulaanbaatar',
-    track: 'Education',
-    stage: 'Running Pilot',
-    conventionalApproach:
-      'Traditional academies lecture syntax slides without letting students build real software.',
-    reimaginedApproach:
-      'Pairs six high-school students per mentor to ship community tools in Mongolian every four weeks.',
-    email: 'temuulen@num.edu.mn',
-  });
+  const invalidMn = validatePitchSubmission(
+    {
+      title: 'A',
+      founder: 'B',
+      institution: '',
+      city: '',
+      track: 'Education',
+      stage: 'Running Pilot',
+      conventionalApproach: 'Богино',
+      reimaginedApproach: 'Бас богино',
+      email: 'bad',
+    },
+    'mn'
+  );
+  assert.equal(invalidMn.valid, false);
+  assert.ok(invalidMn.errors.title?.includes('3–120'));
+
+  const valid = validatePitchSubmission(
+    {
+      title: 'Steppe Code Academy',
+      founder: 'Temuulen B.',
+      institution: 'National University of Mongolia',
+      city: 'Ulaanbaatar',
+      track: 'Education',
+      stage: 'Running Pilot',
+      conventionalApproach:
+        'Traditional academies lecture syntax slides without letting students build real software.',
+      reimaginedApproach:
+        'Pairs six high-school students per mentor to ship community tools in Mongolian every four weeks.',
+      email: 'temuulen@num.edu.mn',
+    },
+    'en'
+  );
 
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.errors, {});
 });
 
-test('createProjectEntry generates unique slug IDs and normalized applicant fields', () => {
+test('createProjectEntry and generatePitchSlugId produce valid Firestore-safe IDs', () => {
   const entry = createProjectEntry(
     {
       title: 'Nomad Studio Learning Lab',
@@ -100,17 +172,37 @@ test('createProjectEntry generates unique slug IDs and normalized applicant fiel
   assert.equal(entry.founder, 'Bayar Bold');
   assert.equal(entry.cohort, 'Winter 2026 Applicant');
   assert.equal(entry.endorsements, 1);
+
+  const cyrillicId = generatePitchSlugId('Монгол Код Студи', [], 'abc12');
+  assert.match(cyrillicId, /^[a-zA-Z0-9_-]+$/);
 });
 
-test('filterEvents and getRemainingSeats accurately reflect category and user RSVP state', () => {
+test('mergeEventsWithLiveStats prevents double-counting seats when live Firestore stats exist', () => {
+  const merged = mergeEventsWithLiveStats(INITIAL_EVENTS, {
+    [INITIAL_EVENTS[0].id]: {
+      eventId: INITIAL_EVENTS[0].id,
+      capacity: 120,
+      seatsTaken: 95,
+    },
+  });
+
+  // Live stat already reflects the registered user (seatsTaken = 95 -> 25 remaining whether registered or not)
+  assert.equal(merged[0].hasLiveStat, true);
+  assert.equal(getRemainingSeats(merged[0], true), 25);
+  assert.equal(getRemainingSeats(merged[0], false), 25);
+
+  // Non-live event still adjusts locally
+  assert.equal(merged[1].hasLiveStat, false);
+  assert.equal(
+    getRemainingSeats(merged[1], true),
+    getRemainingSeats(merged[1], false) - 1
+  );
+});
+
+test('filterEvents returns matching event categories', () => {
   const speakers = filterEvents(INITIAL_EVENTS, 'Speaker Series');
   assert.equal(speakers.length, 2);
   assert.ok(speakers.every((e) => e.category === 'Speaker Series'));
-
-  const target = INITIAL_EVENTS[0];
-  const beforeRsvp = getRemainingSeats(target, false);
-  const afterRsvp = getRemainingSeats(target, true);
-  assert.equal(afterRsvp, beforeRsvp - 1);
 });
 
 test('validateRsvp enforces required fields, email validity, and remaining capacity', () => {
@@ -121,7 +213,8 @@ test('validateRsvp enforces required fields, email validity, and remaining capac
       schoolOrOrg: 'NUM',
       role: 'Student',
     },
-    0
+    0,
+    'mn'
   );
   assert.equal(soldOut.valid, false);
   assert.ok(soldOut.errors.capacity);
@@ -133,7 +226,8 @@ test('validateRsvp enforces required fields, email validity, and remaining capac
       schoolOrOrg: 'NUM',
       role: 'Student',
     },
-    12
+    12,
+    'en'
   );
   assert.equal(valid.valid, true);
 });
@@ -148,28 +242,34 @@ test('toggleEndorsement deterministically adds and removes project endorsements'
   assert.equal(removed.delta, -1);
 });
 
-test('validateMentorApplication validates required mentor/speaker fields', () => {
-  const invalid = validateMentorApplication({
-    fullName: '',
-    email: 'nope',
-    organization: '',
-    expertise: 'Software',
-    contributionType: 'Speaker Series',
-    note: 'Hi',
-  });
+test('validateMentorApplication validates required mentor/speaker fields in EN and MN', () => {
+  const invalid = validateMentorApplication(
+    {
+      fullName: '',
+      email: 'nope',
+      organization: '',
+      expertise: 'Software',
+      contributionType: 'Speaker Series',
+      note: 'Hi',
+    },
+    'mn'
+  );
   assert.equal(invalid.valid, false);
   assert.ok(invalid.errors.fullName);
   assert.ok(invalid.errors.email);
   assert.ok(invalid.errors.organization);
   assert.ok(invalid.errors.note);
 
-  const valid = validateMentorApplication({
-    fullName: 'Erdenechimeg T.',
-    email: 'erdene@tech.mn',
-    organization: 'Steppe Cloud',
-    expertise: 'Software',
-    contributionType: 'Weekly Office Hours',
-    note: 'Happy to host weekly software architecture reviews for Cohort 05.',
-  });
+  const valid = validateMentorApplication(
+    {
+      fullName: 'Erdenechimeg T.',
+      email: 'erdene@tech.mn',
+      organization: 'Steppe Cloud',
+      expertise: 'Software',
+      contributionType: 'Weekly Office Hours',
+      note: 'Happy to host weekly software architecture reviews for Cohort 05.',
+    },
+    'en'
+  );
   assert.equal(valid.valid, true);
 });

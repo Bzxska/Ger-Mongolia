@@ -1,0 +1,420 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // GLOBAL SECURITY HELPERS
+    // =========================================================================
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 160
+        && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Query-safe admin check (no exists() call — safe inside allow list)
+    function isBootstrapAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'baasankhuu1470@gmail.com';
+    }
+
+    // Full admin check for point reads & writes
+    function isAdmin() {
+      return isBootstrapAdmin()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidTrack(track) {
+      return track in ['Education', 'Business', 'Engineering', 'Software', 'Social Impact'];
+    }
+
+    function isValidStage(stage) {
+      return stage in ['Idea & Prototype', 'Running Pilot', 'Active Organization'];
+    }
+
+    function isAllowedInitialEventStat(eventId, capacity, seatsTaken) {
+      return (eventId == 'evt-speaker-edtech' && capacity == 120 && seatsTaken == 95)
+        || (eventId == 'evt-comp-foundry-demo' && capacity == 220 && seatsTaken == 189)
+        || (eventId == 'evt-lab-solar-hardware' && capacity == 40 && seatsTaken == 32)
+        || (eventId == 'evt-speaker-software-export' && capacity == 110 && seatsTaken == 79)
+        || (eventId == 'evt-comp-civic-case' && capacity == 80 && seatsTaken == 55);
+    }
+
+    // =========================================================================
+    // SCHEMA VALIDATORS (Matching /firebase-blueprint.json)
+    // =========================================================================
+
+    function isValidPitch(data) {
+      return data.keys().hasAll([
+          'title', 'founder', 'institution', 'city', 'track', 'cohort',
+          'stage', 'conventionalApproach', 'reimaginedApproach', 'summary',
+          'grantStatus', 'reviewStatus', 'endorsementCount', 'authorUid',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'founder', 'institution', 'city', 'track', 'cohort',
+          'stage', 'conventionalApproach', 'reimaginedApproach', 'summary',
+          'grantStatus', 'reviewStatus', 'endorsementCount', 'authorUid',
+          'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 120
+        && data.founder is string && data.founder.size() >= 2 && data.founder.size() <= 100
+        && data.institution is string && data.institution.size() >= 2 && data.institution.size() <= 120
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 60
+        && isValidTrack(data.track)
+        && data.cohort is string && data.cohort.size() >= 3 && data.cohort.size() <= 60
+        && isValidStage(data.stage)
+        && data.conventionalApproach is string
+        && data.conventionalApproach.size() >= 20 && data.conventionalApproach.size() <= 600
+        && data.reimaginedApproach is string
+        && data.reimaginedApproach.size() >= 25 && data.reimaginedApproach.size() <= 800
+        && data.summary is string && data.summary.size() >= 20 && data.summary.size() <= 800
+        && data.grantStatus is string && data.grantStatus.size() >= 2 && data.grantStatus.size() <= 80
+        && data.reviewStatus in ['submitted', 'finalist', 'awarded', 'archived']
+        && data.endorsementCount is int && data.endorsementCount >= 0 && data.endorsementCount <= 100000
+        && isValidId(data.authorUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEndorsement(data, pitchId, userId) {
+      return data.keys().hasAll(['pitchId', 'userId', 'createdAt'])
+        && data.keys().hasOnly(['pitchId', 'userId', 'createdAt'])
+        && data.pitchId == pitchId
+        && data.userId == userId
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPitchContact(data, pitchId) {
+      return data.keys().hasAll(['pitchId', 'authorUid', 'email', 'createdAt'])
+        && data.keys().hasOnly(['pitchId', 'authorUid', 'email', 'createdAt'])
+        && data.pitchId == pitchId
+        && isValidId(data.authorUid)
+        && isValidEmail(data.email)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidEventStat(data, eventId) {
+      return data.keys().hasAll(['eventId', 'capacity', 'seatsTaken', 'updatedAt'])
+        && data.keys().hasOnly(['eventId', 'capacity', 'seatsTaken', 'updatedAt'])
+        && data.eventId == eventId
+        && data.capacity is int && data.capacity >= 1 && data.capacity <= 500
+        && data.seatsTaken is int && data.seatsTaken >= 0 && data.seatsTaken <= data.capacity
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEventRsvp(data) {
+      return data.keys().hasAll(['eventId', 'userId', 'fullName', 'email', 'schoolOrOrg', 'role', 'createdAt'])
+        && data.keys().hasOnly(['eventId', 'userId', 'fullName', 'email', 'schoolOrOrg', 'role', 'createdAt'])
+        && isValidId(data.eventId)
+        && isValidId(data.userId)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+        && isValidEmail(data.email)
+        && data.schoolOrOrg is string && data.schoolOrOrg.size() >= 2 && data.schoolOrOrg.size() <= 120
+        && data.role in ['Student', 'Educator', 'Founder / Mentor', 'Community Guest']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMentorApplication(data) {
+      return data.keys().hasAll([
+          'userId', 'fullName', 'email', 'organization', 'expertise',
+          'contributionType', 'note', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'fullName', 'email', 'organization', 'expertise',
+          'contributionType', 'note', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+        && isValidEmail(data.email)
+        && data.organization is string && data.organization.size() >= 2 && data.organization.size() <= 120
+        && isValidTrack(data.expertise)
+        && data.contributionType in ['Speaker Series', 'Tournament Judge', 'Weekly Office Hours']
+        && data.note is string && data.note.size() >= 15 && data.note.size() <= 1000
+        && data.status in ['pending', 'approved', 'declined']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // COLLECTION 1: /pitches/{pitchId} (Public Pitches — Zero PII)
+    // =========================================================================
+
+    match /pitches/{pitchId} {
+      allow get: if existing().reviewStatus in ['submitted', 'finalist', 'awarded']
+        || (isVerifiedUser() && existing().authorUid == request.auth.uid)
+        || isAdmin();
+
+      allow list: if existing().reviewStatus in ['submitted', 'finalist', 'awarded']
+        || (isVerifiedUser() && existing().authorUid == request.auth.uid)
+        || isBootstrapAdmin();
+
+      allow create: if isValidId(pitchId)
+        && isVerifiedUser()
+        && isValidPitch(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().reviewStatus == 'submitted'
+        && incoming().endorsementCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(pitchId)
+        && isValidPitch(incoming())
+        && incoming().updatedAt == request.time
+        && (
+          // Action A: Verified community member atomically endorses or removes endorsement
+          (
+            isVerifiedUser()
+            && existing().reviewStatus in ['submitted', 'finalist', 'awarded']
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['endorsementCount', 'updatedAt'])
+            && (
+              (
+                incoming().endorsementCount == existing().endorsementCount + 1
+                && !exists(/databases/$(database)/documents/pitches/$(pitchId)/endorsements/$(request.auth.uid))
+                && existsAfter(/databases/$(database)/documents/pitches/$(pitchId)/endorsements/$(request.auth.uid))
+              )
+              || (
+                incoming().endorsementCount == existing().endorsementCount - 1
+                && exists(/databases/$(database)/documents/pitches/$(pitchId)/endorsements/$(request.auth.uid))
+                && !existsAfter(/databases/$(database)/documents/pitches/$(pitchId)/endorsements/$(request.auth.uid))
+              )
+            )
+          )
+          // Action B: Author edits own pitch only while still in 'submitted' state
+          || (
+            isVerifiedUser()
+            && existing().authorUid == request.auth.uid
+            && existing().reviewStatus == 'submitted'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'title', 'founder', 'institution', 'city', 'track', 'stage',
+              'conventionalApproach', 'reimaginedApproach', 'summary', 'updatedAt'
+            ])
+          )
+          // Action C: Verified organizer updates review status, grant label, or cohort
+          || (
+            isAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'reviewStatus', 'grantStatus', 'cohort', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isAdmin();
+
+      // Subcollection: /pitches/{pitchId}/endorsements/{userId}
+      match /endorsements/{userId} {
+        allow get: if isVerifiedUser() && (request.auth.uid == userId || isAdmin());
+        allow list: if isVerifiedUser() && (existing().userId == request.auth.uid || isBootstrapAdmin());
+
+        allow create: if isValidId(pitchId)
+          && isValidId(userId)
+          && isVerifiedUser()
+          && request.auth.uid == userId
+          && isValidEndorsement(incoming(), pitchId, userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/pitches/$(pitchId))
+          && getAfter(/databases/$(database)/documents/pitches/$(pitchId)).data.endorsementCount
+             == get(/databases/$(database)/documents/pitches/$(pitchId)).data.endorsementCount + 1;
+
+        allow update: if false;
+
+        allow delete: if isValidId(pitchId)
+          && isValidId(userId)
+          && isVerifiedUser()
+          && request.auth.uid == userId
+          && exists(/databases/$(database)/documents/pitches/$(pitchId))
+          && getAfter(/databases/$(database)/documents/pitches/$(pitchId)).data.endorsementCount
+             == get(/databases/$(database)/documents/pitches/$(pitchId)).data.endorsementCount - 1;
+      }
+    }
+
+    // =========================================================================
+    // COLLECTION 2: /pitchContacts/{pitchId} (Isolated Applicant PII)
+    // =========================================================================
+
+    match /pitchContacts/{pitchId} {
+      allow get: if isVerifiedUser()
+        && (existing().authorUid == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (existing().authorUid == request.auth.uid || isBootstrapAdmin());
+
+      allow create: if isValidId(pitchId)
+        && isVerifiedUser()
+        && isValidPitchContact(incoming(), pitchId)
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/pitches/$(pitchId));
+
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // =========================================================================
+    // COLLECTION 3: /eventStats/{eventId} (Public Live Seat Counters)
+    // =========================================================================
+
+    match /eventStats/{eventId} {
+      allow get: if existing().capacity > 0;
+      allow list: if existing().capacity > 0;
+
+      allow create: if isValidId(eventId)
+        && isValidEventStat(incoming(), eventId)
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isVerifiedUser()
+            && isAllowedInitialEventStat(eventId, incoming().capacity, incoming().seatsTaken)
+            && !exists(/databases/$(database)/documents/eventRsvps/$(eventId + '_' + request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/eventRsvps/$(eventId + '_' + request.auth.uid))
+          )
+        );
+
+      allow update: if isValidId(eventId)
+        && isValidEventStat(incoming(), eventId)
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isVerifiedUser()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seatsTaken', 'updatedAt'])
+            && (
+              (
+                incoming().seatsTaken == existing().seatsTaken + 1
+                && incoming().seatsTaken <= existing().capacity
+                && !exists(/databases/$(database)/documents/eventRsvps/$(eventId + '_' + request.auth.uid))
+                && existsAfter(/databases/$(database)/documents/eventRsvps/$(eventId + '_' + request.auth.uid))
+              )
+              || (
+                incoming().seatsTaken == existing().seatsTaken - 1
+                && incoming().seatsTaken >= 0
+                && exists(/databases/$(database)/documents/eventRsvps/$(eventId + '_' + request.auth.uid))
+                && !existsAfter(/databases/$(database)/documents/eventRsvps/$(eventId + '_' + request.auth.uid))
+              )
+            )
+          )
+          || (
+            isAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['capacity', 'seatsTaken', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // =========================================================================
+    // COLLECTION 4: /eventRsvps/{rsvpId} (Private Attendee RSVPs — PII)
+    // =========================================================================
+
+    match /eventRsvps/{rsvpId} {
+      allow get: if isVerifiedUser()
+        && (existing().userId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (existing().userId == request.auth.uid || isBootstrapAdmin());
+
+      allow create: if isValidId(rsvpId)
+        && isVerifiedUser()
+        && isValidEventRsvp(incoming())
+        && incoming().userId == request.auth.uid
+        && rsvpId == incoming().eventId + '_' + request.auth.uid
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/eventStats/$(incoming().eventId))
+        && (
+          !exists(/databases/$(database)/documents/eventStats/$(incoming().eventId))
+          || getAfter(/databases/$(database)/documents/eventStats/$(incoming().eventId)).data.seatsTaken
+             == get(/databases/$(database)/documents/eventStats/$(incoming().eventId)).data.seatsTaken + 1
+        );
+
+      allow update: if false;
+
+      allow delete: if isValidId(rsvpId)
+        && isVerifiedUser()
+        && existing().userId == request.auth.uid
+        && rsvpId == existing().eventId + '_' + request.auth.uid
+        && exists(/databases/$(database)/documents/eventStats/$(existing().eventId))
+        && getAfter(/databases/$(database)/documents/eventStats/$(existing().eventId)).data.seatsTaken
+           == get(/databases/$(database)/documents/eventStats/$(existing().eventId)).data.seatsTaken - 1;
+    }
+
+    // =========================================================================
+    // COLLECTION 5: /mentorApplications/{applicationId} (Private Mentor PII)
+    // =========================================================================
+
+    match /mentorApplications/{applicationId} {
+      allow get: if isVerifiedUser()
+        && (existing().userId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (existing().userId == request.auth.uid || isBootstrapAdmin());
+
+      allow create: if isValidId(applicationId)
+        && isVerifiedUser()
+        && isValidMentorApplication(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(applicationId)
+        && isAdmin()
+        && isValidMentorApplication(incoming())
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isAdmin();
+    }
+
+    // =========================================================================
+    // COLLECTION 6: /admins/{userId} (Trusted Organizer Admin Roster)
+    // =========================================================================
+
+    match /admins/{userId} {
+      allow get: if isVerifiedUser()
+        && (request.auth.uid == userId || isBootstrapAdmin());
+
+      allow list: if isBootstrapAdmin() && existing().role == 'organizer';
+
+      allow write: if false;
+    }
+
+    // =========================================================================
+    // COLLECTION GROUP: endorsements (Owner query for signed-in user's endorsements)
+    // =========================================================================
+
+    match /{path=**}/endorsements/{userId} {
+      allow list: if isVerifiedUser() && existing().userId == request.auth.uid;
+    }
+
+    // =========================================================================
+    // DEFAULT DENY CATCH-ALL
+    // =========================================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

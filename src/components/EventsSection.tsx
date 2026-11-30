@@ -1,5 +1,10 @@
 import { Calendar, Check, MapPin } from 'lucide-react';
-import type { EventCategoryFilter, GerEvent } from '../types';
+import {
+  getEventCategoryLabel,
+  getTrackLabel,
+  UI_COPY,
+} from '../i18n/translations';
+import type { EventCategoryFilter, GerEvent, Language } from '../types';
 import { getRemainingSeats } from '../utils/gerLogic';
 
 const EVENT_CATEGORIES: EventCategoryFilter[] = [
@@ -10,6 +15,7 @@ const EVENT_CATEGORIES: EventCategoryFilter[] = [
 ];
 
 interface EventsSectionProps {
+  lang: Language;
   events: GerEvent[];
   selectedCategory: EventCategoryFilter;
   registeredEventIds: string[];
@@ -19,6 +25,7 @@ interface EventsSectionProps {
 }
 
 export function EventsSection({
+  lang,
   events,
   selectedCategory,
   registeredEventIds,
@@ -26,16 +33,18 @@ export function EventsSection({
   onStartRsvp,
   onCancelRsvp,
 }: EventsSectionProps) {
+  const t = UI_COPY[lang].events;
+
   return (
     <section id="events" className="bg-slate-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-wide text-blue-700">
-              Winter 2026 – Spring 2027 Schedule · Free Youth Admission
+              {t.eyebrow}
             </p>
             <h1 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-slate-950">
-              Speaker series, hands-on build labs, and regional competitions.
+              {t.heading}
             </h1>
           </div>
 
@@ -58,7 +67,7 @@ export function EventsSection({
                       : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
-                  {category}
+                  {getEventCategoryLabel(category, lang)}
                 </button>
               );
             })}
@@ -82,17 +91,23 @@ export function EventsSection({
                 {/* Date & category column */}
                 <div className="lg:col-span-3 space-y-1.5">
                   <p className="text-xs font-semibold text-blue-700">
-                    {event.category}
+                    {getEventCategoryLabel(event.category, lang)}
                   </p>
                   <p className="font-mono text-base font-medium text-slate-950 tabular-nums">
                     {event.dateLabel}
                   </p>
                   <p className="text-xs text-slate-500 flex items-center gap-1.5 tabular-nums">
-                    <Calendar className="w-3.5 h-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                    <Calendar
+                      className="w-3.5 h-3.5 shrink-0 text-slate-400"
+                      aria-hidden="true"
+                    />
                     <span>{event.timeLabel}</span>
                   </p>
                   <p className="text-xs text-slate-500 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                    <MapPin
+                      className="w-3.5 h-3.5 shrink-0 text-slate-400"
+                      aria-hidden="true"
+                    />
                     <span>
                       {event.venue}, {event.city}
                     </span>
@@ -101,11 +116,13 @@ export function EventsSection({
 
                 {/* Title, speaker, and description */}
                 <div className="lg:col-span-6 space-y-2">
-                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-slate-950 leading-snug">
+                  <h2 className="font-serif text-xl sm:text-2xl font-medium text-slate-950 leading-snug">
                     {event.title}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-slate-600">
-                    <span className="font-semibold text-slate-900">{event.speaker}</span>
+                    <span className="font-semibold text-slate-900">
+                      {event.speaker}
+                    </span>
                     <span aria-hidden="true"> · </span>
                     <span>{event.speakerRole}</span>
                   </p>
@@ -121,10 +138,10 @@ export function EventsSection({
                       className="font-mono text-sm font-medium text-slate-900 tabular-nums"
                       data-testid={`seats-${event.id}`}
                     >
-                      {remainingSeats} seats left
+                      {t.seatsLeft(remainingSeats)}
                     </p>
                     <p className="text-xs text-slate-500 tabular-nums">
-                      of {event.capacity} total · {event.track}
+                      {t.ofTotal(event.capacity, getTrackLabel(event.track, lang))}
                     </p>
                   </div>
 
@@ -132,15 +149,15 @@ export function EventsSection({
                     <div className="flex flex-col items-end gap-1.5">
                       <span className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md whitespace-nowrap shrink-0">
                         <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                        Seat Reserved
+                        {t.seatReserved}
                       </span>
                       <button
                         type="button"
                         onClick={() => onCancelRsvp(event.id)}
-                        aria-label={`Cancel reservation for ${event.title}`}
+                        aria-label={`${t.cancelReservation}: ${event.title}`}
                         className="text-xs text-slate-500 hover:text-slate-800 underline underline-offset-2 cursor-pointer"
                       >
-                        Cancel reservation
+                        {t.cancelReservation}
                       </button>
                     </div>
                   ) : (
@@ -148,10 +165,10 @@ export function EventsSection({
                       type="button"
                       disabled={remainingSeats <= 0}
                       onClick={() => onStartRsvp(event)}
-                      aria-label={`Reserve seat for ${event.title}`}
+                      aria-label={`${t.reserveSeat}: ${event.title}`}
                       className="px-4 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 disabled:cursor-not-allowed rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      {remainingSeats > 0 ? 'Reserve Seat' : 'Waitlist Full'}
+                      {remainingSeats > 0 ? t.reserveSeat : t.waitlistFull}
                     </button>
                   )}
                 </div>

@@ -1,6 +1,8 @@
 import type {
   EventCategoryFilter,
   GerEvent,
+  Language,
+  LiveEventStat,
   MentorApplicationInput,
   PageId,
   PitchSubmissionInput,
@@ -30,10 +32,15 @@ export function getHashForPage(page: PageId): string {
   return page === 'home' ? '#home' : `#${page}`;
 }
 
+export function parseStoredLanguage(value: string | null | undefined): Language {
+  return value === 'mn' ? 'mn' : 'en';
+}
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function isValidEmail(email: string): boolean {
-  return EMAIL_REGEX.test(email.trim());
+  const trimmed = email.trim();
+  return trimmed.length >= 5 && trimmed.length <= 160 && EMAIL_REGEX.test(trimmed);
 }
 
 export function filterProjects(
@@ -79,9 +86,57 @@ export function filterEvents(
   return events.filter((event) => event.category === category);
 }
 
-export function getRemainingSeats(event: GerEvent, isUserRegistered: boolean): number {
-  const effectiveTaken = event.seatsTaken + (isUserRegistered ? 1 : 0);
+export function mergeEventsWithLiveStats(
+  seedEvents: GerEvent[],
+  liveStats: Record<string, LiveEventStat>
+): GerEvent[] {
+  return seedEvents.map((event) => {
+    const live = liveStats[event.id];
+    if (!live) {
+      return { ...event, hasLiveStat: false };
+    }
+    return {
+      ...event,
+      capacity: live.capacity,
+      seatsTaken: live.seatsTaken,
+      hasLiveStat: true,
+    };
+  });
+}
+
+export function getRemainingSeats(
+  event: GerEvent,
+  isUserRegistered: boolean
+): number {
+  // When eventStats is live from Firestore, seatsTaken already includes the user's RSVP.
+  const localDelta = event.hasLiveStat ? 0 : isUserRegistered ? 1 : 0;
+  const effectiveTaken = event.seatsTaken + localDelta;
   return Math.max(0, event.capacity - effectiveTaken);
+}
+
+export function generatePitchSlugId(
+  title: string,
+  existingIds: string[],
+  suffixToken?: string
+): string {
+  const baseSlug =
+    title
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 48) || 'student-pitch';
+
+  const existingSet = new Set(existingIds);
+  let candidateId = suffixToken
+    ? `proj-${baseSlug}-${suffixToken}`
+    : `proj-${baseSlug}`;
+  let suffix = 2;
+  while (existingSet.has(candidateId)) {
+    candidateId = `proj-${baseSlug}-${suffix}`;
+    suffix += 1;
+  }
+  return candidateId.slice(0, 120);
 }
 
 export interface PitchValidationResult {
@@ -90,32 +145,52 @@ export interface PitchValidationResult {
 }
 
 export function validatePitchSubmission(
-  input: PitchSubmissionInput
+  input: PitchSubmissionInput,
+  lang: Language = 'en'
 ): PitchValidationResult {
   const errors: Partial<Record<keyof PitchSubmissionInput, string>> = {};
+  const mn = lang === 'mn';
 
-  if (input.title.trim().length < 3) {
-    errors.title = 'Enter a project or organization name (at least 3 characters).';
+  if (input.title.trim().length < 3 || input.title.trim().length > 120) {
+    errors.title = mn
+      ? 'Төсөл эсвэл байгууллагын нэрийг 3–120 тэмдэгтээр оруулна уу.'
+      : 'Enter a project or organization name (3–120 characters).';
   }
-  if (input.founder.trim().length < 2) {
-    errors.founder = 'Enter the founder or team lead name.';
+  if (input.founder.trim().length < 2 || input.founder.trim().length > 100) {
+    errors.founder = mn
+      ? 'Үүсгэн байгуулагч эсвэл багийн ахлагчийн нэрийг оруулна уу.'
+      : 'Enter the founder or team lead name (2–100 characters).';
   }
-  if (input.institution.trim().length < 2) {
-    errors.institution = 'Enter your school, university, or independent studio.';
+  if (input.institution.trim().length < 2 || input.institution.trim().length > 120) {
+    errors.institution = mn
+      ? 'Сургууль, их сургууль эсвэл бие даасан студийн нэрийг оруулна уу.'
+      : 'Enter your school, university, or independent studio.';
   }
-  if (input.city.trim().length < 2) {
-    errors.city = 'Specify your city or aimag (e.g., Ulaanbaatar, Darkhan).';
+  if (input.city.trim().length < 2 || input.city.trim().length > 60) {
+    errors.city = mn
+      ? 'Хот эсвэл аймгаа бичнэ үү (жишээ нь: Улаанбаатар, Дархан).'
+      : 'Specify your city or aimag (e.g., Ulaanbaatar, Darkhan).';
   }
-  if (input.conventionalApproach.trim().length < 20) {
-    errors.conventionalApproach =
-      'Describe how this is normally done in at least 20 characters.';
+  if (
+    input.conventionalApproach.trim().length < 20 ||
+    input.conventionalApproach.trim().length > 600
+  ) {
+    errors.conventionalApproach = mn
+      ? 'Одоогийн уламжлалт арга барилыг дор хаяж 20 тэмдэгтээр тайлбарлана уу.'
+      : 'Describe how this is normally done in 20–600 characters.';
   }
-  if (input.reimaginedApproach.trim().length < 25) {
-    errors.reimaginedApproach =
-      'Explain what you are changing in content, style, or delivery (at least 25 characters).';
+  if (
+    input.reimaginedApproach.trim().length < 25 ||
+    input.reimaginedApproach.trim().length > 800
+  ) {
+    errors.reimaginedApproach = mn
+      ? 'Агуулга, хэв маяг эсвэл хүргэлтийг хэрхэн өөрөөр хийж буйгаа дор хаяж 25 тэмдэгтээр бичнэ үү.'
+      : 'Explain what you are changing in content, style, or delivery (25–800 characters).';
   }
   if (!isValidEmail(input.email)) {
-    errors.email = 'Enter a valid email address so our selection committee can reply.';
+    errors.email = mn
+      ? 'Сонгон шалгаруулалтын хороо холбогдох боломжтой хүчинтэй и-мэйл оруулна уу.'
+      : 'Enter a valid email address so our selection committee can reply.';
   }
 
   return {
@@ -128,20 +203,7 @@ export function createProjectEntry(
   input: PitchSubmissionInput,
   existingIds: string[]
 ): TournamentProject {
-  const baseSlug = input.title
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '') || 'student-pitch';
-
-  let candidateId = `proj-${baseSlug}`;
-  let suffix = 2;
-  const existingSet = new Set(existingIds);
-  while (existingSet.has(candidateId)) {
-    candidateId = `proj-${baseSlug}-${suffix}`;
-    suffix += 1;
-  }
-
+  const candidateId = generatePitchSlugId(input.title, existingIds);
   const trimmedReimagined = input.reimaginedApproach.trim();
 
   return {
@@ -163,6 +225,8 @@ export function createProjectEntry(
     ],
     grantStatus: 'Under Cohort 05 Review',
     endorsements: 1,
+    source: 'seed',
+    reviewStatus: 'submitted',
   };
 }
 
@@ -173,21 +237,29 @@ export interface RsvpValidationResult {
 
 export function validateRsvp(
   input: RsvpInput,
-  remainingSeats: number
+  remainingSeats: number,
+  lang: Language = 'en'
 ): RsvpValidationResult {
   const errors: Partial<Record<keyof RsvpInput | 'capacity', string>> = {};
+  const mn = lang === 'mn';
 
   if (remainingSeats <= 0) {
-    errors.capacity = 'This event is currently at full capacity.';
+    errors.capacity = mn
+      ? 'Энэ арга хэмжээний бүх суудал дүүрсэн байна.'
+      : 'This event is currently at full capacity.';
   }
-  if (input.fullName.trim().length < 2) {
-    errors.fullName = 'Enter your full name.';
+  if (input.fullName.trim().length < 2 || input.fullName.trim().length > 100) {
+    errors.fullName = mn ? 'Овог нэрээ оруулна уу.' : 'Enter your full name.';
   }
   if (!isValidEmail(input.email)) {
-    errors.email = 'Enter a valid email address for your seat confirmation.';
+    errors.email = mn
+      ? 'Суудал баталгаажуулах хүчинтэй и-мэйл хаяг оруулна уу.'
+      : 'Enter a valid email address for your seat confirmation.';
   }
-  if (input.schoolOrOrg.trim().length < 2) {
-    errors.schoolOrOrg = 'Enter your school, university, or organization.';
+  if (input.schoolOrOrg.trim().length < 2 || input.schoolOrOrg.trim().length > 120) {
+    errors.schoolOrOrg = mn
+      ? 'Сургууль, их сургууль эсвэл байгууллагаа бичнэ үү.'
+      : 'Enter your school, university, or organization.';
   }
 
   return {
@@ -202,21 +274,27 @@ export interface MentorValidationResult {
 }
 
 export function validateMentorApplication(
-  input: MentorApplicationInput
+  input: MentorApplicationInput,
+  lang: Language = 'en'
 ): MentorValidationResult {
   const errors: Partial<Record<keyof MentorApplicationInput, string>> = {};
+  const mn = lang === 'mn';
 
-  if (input.fullName.trim().length < 2) {
-    errors.fullName = 'Enter your full name.';
+  if (input.fullName.trim().length < 2 || input.fullName.trim().length > 100) {
+    errors.fullName = mn ? 'Овог нэрээ оруулна уу.' : 'Enter your full name.';
   }
   if (!isValidEmail(input.email)) {
-    errors.email = 'Enter a valid email address.';
+    errors.email = mn ? 'Хүчинтэй и-мэйл хаяг оруулна уу.' : 'Enter a valid email address.';
   }
-  if (input.organization.trim().length < 2) {
-    errors.organization = 'Enter your company, school, or organization.';
+  if (input.organization.trim().length < 2 || input.organization.trim().length > 120) {
+    errors.organization = mn
+      ? 'Компани, сургууль эсвэл байгууллагаа бичнэ үү.'
+      : 'Enter your company, school, or organization.';
   }
-  if (input.note.trim().length < 15) {
-    errors.note = 'Share a short note on how you would like to support students (at least 15 characters).';
+  if (input.note.trim().length < 15 || input.note.trim().length > 1000) {
+    errors.note = mn
+      ? 'Оюутан сурагчдад хэрхэн туслах боломжтойгоо дор хаяж 15 тэмдэгтээр бичнэ үү.'
+      : 'Share a short note on how you would like to support students (at least 15 characters).';
   }
 
   return {
