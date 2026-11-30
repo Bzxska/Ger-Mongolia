@@ -6,11 +6,11 @@ import type {
 } from '../types';
 
 export const ASSET_PATHS = {
-  heroFoundry: '/src/assets/images/hero_ger_foundry_1796042609996.jpg',
+  heroFoundry: './src/assets/images/hero_ger_foundry_1796042609996.jpg',
   educationSpotlight:
-    '/src/assets/images/education_center_spotlight_1796042610643.jpg',
-  speakerHall: '/src/assets/images/speaker_series_hall_1796042612418.jpg',
-  engineeringLab: '/src/assets/images/engineering_impact_lab_1796042616647.jpg',
+    './src/assets/images/education_center_spotlight_1796042610643.jpg',
+  speakerHall: './src/assets/images/speaker_series_hall_1796042612418.jpg',
+  engineeringLab: './src/assets/images/engineering_impact_lab_1796042616647.jpg',
 } as const;
 
 export const IMPACT_METRICS = [
