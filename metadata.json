@@ -1,0 +1,6 @@
+{
+  "name": "Ger Mongolia",
+  "description": "Youth education NGO and student venture tournament in Ulaanbaatar advancing business, engineering, software, and social impact leadership.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
