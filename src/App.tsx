@@ -3,6 +3,7 @@ import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import { X } from 'lucide-react';
 import { auth, googleProvider } from './firebase';
 import {
+  getLocalizedMiniWorkshops,
   getLocalizedSeedEvents,
   getLocalizedSeedProjects,
   UI_COPY,
@@ -287,6 +288,17 @@ export default function App() {
     [lang, liveEventStats]
   );
 
+  const allMiniWorkshops = useMemo(
+    () =>
+      mergeEventsWithLiveStats(getLocalizedMiniWorkshops(lang), liveEventStats),
+    [lang, liveEventStats]
+  );
+
+  const allReservableEvents = useMemo(
+    () => [...allEvents, ...allMiniWorkshops],
+    [allEvents, allMiniWorkshops]
+  );
+
   const filteredProjects = useMemo(
     () => filterProjects(allProjects, selectedTrack, searchQuery),
     [allProjects, selectedTrack, searchQuery]
@@ -396,10 +408,19 @@ export default function App() {
   async function handleCancelRsvp(eventId: string) {
     if (!user) return;
     await cancelEventSeatInFirestore(eventId, user);
-    const target = allEvents.find((e) => e.id === eventId);
+    const target = allReservableEvents.find((e) => e.id === eventId);
     setStatusNotice(
       t.notices.seatCancelled(target?.title ?? 'Ger Mongolia Event')
     );
+  }
+
+  function handleOpenMiniWorkshops() {
+    navigateToPage('programs');
+    window.setTimeout(() => {
+      document
+        .getElementById('mini-workshops')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   }
 
   async function handleMentorSubmitted(input: MentorApplicationInput) {
@@ -485,7 +506,11 @@ export default function App() {
           {activePage === 'programs' && (
             <ProgramsSection
               lang={lang}
+              miniWorkshops={allMiniWorkshops}
+              registeredEventIds={registeredEventIds}
               onSelectTrackProjects={handleSelectTrackFromPrograms}
+              onStartRsvp={(event) => setActiveRsvpEvent(event)}
+              onCancelRsvp={(eventId) => void handleCancelRsvp(eventId)}
             />
           )}
 
@@ -525,6 +550,7 @@ export default function App() {
               onSelectCategory={setSelectedEventCategory}
               onStartRsvp={(event) => setActiveRsvpEvent(event)}
               onCancelRsvp={(eventId) => void handleCancelRsvp(eventId)}
+              onOpenMiniWorkshops={handleOpenMiniWorkshops}
             />
           )}
 
@@ -583,7 +609,7 @@ export default function App() {
             pitches={adminPitches}
             contacts={adminContacts}
             rsvps={adminRsvps}
-            events={allEvents}
+            events={allReservableEvents}
             mentors={adminMentors}
             onClose={() => setIsOrganizerOpen(false)}
             onUpdatePitchReview={handleUpdatePitchReview}

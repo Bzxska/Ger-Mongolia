@@ -81,6 +81,19 @@ export interface GerEvent {
   hasLiveStat?: boolean;
 }
 
+export type WorkshopLevel = 'Beginner-friendly' | 'All Levels' | 'Intermediate';
+
+export interface MiniWorkshop extends GerEvent {
+  durationLabel: string;
+  level: WorkshopLevel;
+  workshopType: string;
+  sessionFormat: string;
+  organizer: string;
+  deliverable: string;
+  speakerPhoto: string;
+  speakerPhotoAlt: string;
+}
+
 export interface ProgramPillar {
   id: string;
   index: string;

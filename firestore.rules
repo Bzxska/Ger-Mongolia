@@ -60,7 +60,11 @@ service cloud.firestore {
         || (eventId == 'evt-comp-foundry-demo' && capacity == 220 && seatsTaken == 189)
         || (eventId == 'evt-lab-solar-hardware' && capacity == 40 && seatsTaken == 32)
         || (eventId == 'evt-speaker-software-export' && capacity == 110 && seatsTaken == 79)
-        || (eventId == 'evt-comp-civic-case' && capacity == 80 && seatsTaken == 55);
+        || (eventId == 'evt-comp-civic-case' && capacity == 80 && seatsTaken == 55)
+        || (eventId == 'ws-socratic-lesson' && capacity == 24 && seatsTaken == 17)
+        || (eventId == 'ws-pitch-teardown' && capacity == 30 && seatsTaken == 22)
+        || (eventId == 'ws-arduino-sensor' && capacity == 20 && seatsTaken == 15)
+        || (eventId == 'ws-mongolian-webapp' && capacity == 35 && seatsTaken == 25);
     }
 
     // =========================================================================

@@ -1,6 +1,7 @@
 import {
   IMPACT_METRICS,
   INITIAL_EVENTS,
+  INITIAL_MINI_WORKSHOPS,
   INITIAL_PROJECTS,
   PROGRAM_PILLARS,
   TESTIMONIALS,
@@ -13,6 +14,7 @@ import type {
   Language,
   MentorApplicationInput,
   MentorStatus,
+  MiniWorkshop,
   PageId,
   PitchReviewStatus,
   ProgramPillar,
@@ -22,6 +24,7 @@ import type {
   TournamentProject,
   Track,
   TrackFilter,
+  WorkshopLevel,
 } from '../types';
 
 export const UI_COPY = {
@@ -146,7 +149,24 @@ export const UI_COPY = {
         'Social Impact': 'See Impact Projects',
         Education: 'See Education Projects',
       } as Record<Track, string>,
+      miniWorkshops: {
+        eyebrow: 'Mini Workshops · Live Practical Sessions · Seat Registration',
+        heading: 'Short, hands-on workshops you attend live—not pre-recorded videos.',
+        body: 'Register for a small-group evening session led in person by a Ger Foundry speaker and organizer. See the workshop format and host below, then reserve your seat.',
+        ledBy: 'Speaker:',
+        organizedBy: 'Organized by',
+        formatLabel: 'Workshop format',
+        deliverableLabel: 'What you leave with',
+        filterAriaLabel: 'Filter mini workshops by track',
+        emptyHeading: 'No mini workshops scheduled in this track yet.',
+        emptyAction: 'Show All Workshops',
+      },
     },
+    workshopLevels: {
+      'Beginner-friendly': 'Beginner-friendly',
+      'All Levels': 'All Levels',
+      Intermediate: 'Intermediate',
+    } as Record<WorkshopLevel, string>,
     tournament: {
       eyebrow: 'Flagship Venture Tournament · Y-Combinator-Style Student Cohorts',
       heading:
@@ -193,6 +213,8 @@ export const UI_COPY = {
       cancelReservation: 'Cancel reservation',
       reserveSeat: 'Reserve Seat',
       waitlistFull: 'Waitlist Full',
+      miniWorkshopsCallout: 'Looking for 90-minute Mini Workshops?',
+      miniWorkshopsLink: 'Browse Mini Workshops',
     },
     impact: {
       eyebrow: 'Community Outcomes · Founders & Mentors',
@@ -457,7 +479,24 @@ export const UI_COPY = {
         'Social Impact': 'Нийгмийн нөлөөллийн төслүүд',
         Education: 'Боловсролын төслүүд үзэх',
       } as Record<Track, string>,
+      miniWorkshops: {
+        eyebrow: 'Богино воркшопууд · Биечлэн оролцох дадлага · Суудлын бүртгэл',
+        heading: 'Видео бичлэг биш, ментортой шууд хамтран хийх богино воркшопууд.',
+        body: 'Гэр Фаундрийн илтгэгч, зохион байгуулагчидтай танхимаар болон шууд уулзан ажиллах жижиг бүлгийн сургалтад суудлаа захиалан бүртгүүлээрэй.',
+        ledBy: 'Илтгэгч:',
+        organizedBy: 'Зохион байгуулагч:',
+        formatLabel: 'Воркшопын хэлбэр',
+        deliverableLabel: 'Оролцоод авах үр дүн',
+        filterAriaLabel: 'Богино воркшопыг чиглэлээр шүүх',
+        emptyHeading: 'Энэ чиглэлд одоогоор товлогдсон богино воркшоп алга.',
+        emptyAction: 'Бүх воркшоп харах',
+      },
     },
+    workshopLevels: {
+      'Beginner-friendly': 'Анхан шатанд ээлтэй',
+      'All Levels': 'Бүх түвшинд',
+      Intermediate: 'Дунд шат',
+    } as Record<WorkshopLevel, string>,
     tournament: {
       eyebrow: 'Гол тэмцээн · Y-Combinator загварын оюутны хурдасгуур',
       heading:
@@ -504,6 +543,8 @@ export const UI_COPY = {
       cancelReservation: 'Захиалга цуцлах',
       reserveSeat: 'Суудал захиалах',
       waitlistFull: 'Суудал дүүрсэн',
+      miniWorkshopsCallout: '90 минутын богино воркшоп хайж байна уу?',
+      miniWorkshopsLink: 'Богино воркшоп үзэх',
     },
     impact: {
       eyebrow: 'Олон нийтийн үр дүн · Үүсгэн байгуулагч ба менторууд',
@@ -1031,3 +1072,117 @@ export function getEventCategoryLabel(
 ): string {
   return UI_COPY[lang].eventCategories[category] ?? category;
 }
+
+export function getWorkshopLevelLabel(
+  level: WorkshopLevel,
+  lang: Language
+): string {
+  return UI_COPY[lang].workshopLevels[level] ?? level;
+}
+
+const MN_MINI_WORKSHOP_OVERRIDES: Record<
+  string,
+  Pick<
+    MiniWorkshop,
+    | 'title'
+    | 'workshopType'
+    | 'sessionFormat'
+    | 'organizer'
+    | 'dateLabel'
+    | 'timeLabel'
+    | 'durationLabel'
+    | 'venue'
+    | 'city'
+    | 'speaker'
+    | 'speakerRole'
+    | 'speakerPhotoAlt'
+    | 'description'
+    | 'deliverable'
+  >
+> = {
+  'ws-socratic-lesson': {
+    title: '45 минутын Сократ хичээлийн төлөвлөгөө зохиох нь',
+    workshopType: 'Интерактив багшлах семинар',
+    sessionFormat: 'Танхимын дугуй ширээ · Амьд дадлага ба шүүмж',
+    organizer: 'Гэр Монгол Боловсролын Хүрээлэн ба Номад Студио',
+    dateLabel: '2026.12.14',
+    timeLabel: '17:30 – 19:00 УБ',
+    durationLabel: '90 мин',
+    venue: 'Гэр Инновацын Танхим, 2Б өрөө',
+    city: 'Улаанбаатар',
+    speaker: 'Бат-Эрдэнийн Тэнүүн',
+    speakerRole: 'Үүсгэн байгуулагч, Номад Студио Сургалтын Лаб',
+    speakerPhotoAlt:
+      'Бат-Эрдэнийн Тэнүүн Улаанбаатар хотын танхимд Сократ аргачлалын семинар удирдаж буй зураг',
+    description:
+      'Лекц давамгайлсан математик эсвэл хэлний сэдвийг 8 сурагчтай идэвхтэй хэлэлцүүлэг болгон хувиргах дадлага. Нээлттэй асуулт боловсруулах, үе тэнгийн шүүмж удирдах аргад суралцана.',
+    deliverable: 'Шууд заахад бэлэн 45 минутын Сократ хэлэлцүүлгийн удирдамж',
+  },
+  'ws-pitch-teardown': {
+    title: 'Нэг хуудас төслийн танилцуулга ба эдийн засгийн тооцоо',
+    workshopType: 'Шууд питч ба эдийн засгийн клиник',
+    sessionFormat: 'Танхимын задаргаа · Санаагаа авчирч шууд зөвлөгөө авна',
+    organizer: 'Гэр Фаундри Төслийн Баг',
+    dateLabel: '2026.12.17',
+    timeLabel: '18:00 – 19:15 УБ',
+    durationLabel: '75 мин',
+    venue: 'Гэр Инновацын Танхим, Энхтайвны өргөн чөлөө',
+    city: 'Улаанбаатар',
+    speaker: 'Доржийн Саран-Гуа',
+    speakerRole: 'Хэрлэн Залуучуудын Сүүний Бүртгэлийн ахлагч',
+    speakerPhotoAlt:
+      'Доржийн Саран-Гуа Гэр Инновацын Танхимд оюутнуудад нэгж эдийн засгийн тооцоо тайлбарлаж буй зураг',
+    description:
+      'Оюутны санаагаа зардал, ашгийн бодит тооцоонд тулгуурласан 5 минутын цэгцтэй Demo Day танилцуулга болгоно. Түүхий санаагаа авчирч бусад оролцогчидтой шууд туршаарай.',
+    deliverable: '5 слайдын танилцуулгын бүтэц ба энгийн ашиг-зардлын хүснэгт',
+  },
+  'ws-arduino-sensor': {
+    title: 'Туршилтын хавтангаас ажиллах агаарын мэдрэгч угсрах нь',
+    workshopType: 'Гар дээрх техник хангамжийн лаб',
+    sessionFormat: 'Мэйкерспэйс дадлага · Мэдрэгч, хавтан, багаж бэлэн',
+    organizer: 'Гэр Монгол ба ШУТИС Мэйкерспэйс',
+    dateLabel: '2027.01.06',
+    timeLabel: '16:00 – 18:00 УБ',
+    durationLabel: '120 мин',
+    venue: 'ШУТИС Мэйкерспэйс, 304 тоот',
+    city: 'Улаанбаатар',
+    speaker: 'Ганзоригийн Анужин',
+    speakerRole: 'Хамтран үүсгэн байгуулагч, СалхиСенс',
+    speakerPhotoAlt:
+      'Ганзоригийн Анужин ШУТИС Мэйкерспэйс дээр PM2.5 агаарын мэдрэгчийн хэлхээг үзүүлж буй зураг',
+    description:
+      'Өртөг багатай PM2.5 лазер мэдрэгчийг микроконтроллерт холбон USB-ээр бодит уншилт авч, өвлийн батерейн аюулгүй ажиллагааны үндсийг сурна. Бүх иж бүрдлийг газар дээр нь олгоно.',
+    deliverable: 'Тохируулсан PM2.5 туршилтын хэлхээ ба холболтын схем',
+  },
+  'ws-mongolian-webapp': {
+    title: '90 минутад анхны хос хэлний вэб хуудсаа байршуулах нь',
+    workshopType: 'Шууд хамтарсан кодчлолын спринт',
+    sessionFormat: 'Танхим + шууд асуулт хариулт · Зөөврийн компьютертэй ирнэ',
+    organizer: 'Гэр Монгол Хөгжүүлэгчдийн Клуб ба БичигКод',
+    dateLabel: '2027.01.16',
+    timeLabel: '14:00 – 15:30 УБ',
+    durationLabel: '90 мин',
+    venue: 'Гэр Инновацын Танхим + Шууд дамжуулалт',
+    city: 'Улаанбаатар',
+    speaker: 'Энхбатын Мөнх-Оргил',
+    speakerRole: 'БичигКод Интерактив Лабын санаачлагч',
+    speakerPhotoAlt:
+      'Энхбатын Мөнх-Оргил Улаанбаатар хотын студид оюутанд вэб хөгжүүлэлтийн зөвлөгөө өгч буй зураг',
+    description:
+      'HTML, CSS болон GitHub Pages ашиглан клуб, сургалтын төв эсвэл хакатоны төсөлдөө зориулсан цэгцтэй монгол/англи хэлтэй вэб хуудсыг тэгээс нь бичиж олон нийтэд нээлттэй байршуулна.',
+    deliverable: 'GitHub Pages дээр байршуулсан бэлэн хос хэлний төслийн хуудас',
+  },
+};
+
+export function getLocalizedMiniWorkshops(lang: Language): MiniWorkshop[] {
+  if (lang === 'en') return INITIAL_MINI_WORKSHOPS;
+  return INITIAL_MINI_WORKSHOPS.map((ws) => {
+    const override = MN_MINI_WORKSHOP_OVERRIDES[ws.id];
+    if (!override) return ws;
+    return {
+      ...ws,
+      ...override,
+    };
+  });
+}
+

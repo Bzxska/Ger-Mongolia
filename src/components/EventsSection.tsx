@@ -1,4 +1,4 @@
-import { Calendar, Check, MapPin } from 'lucide-react';
+import { ArrowRight, Calendar, Check, MapPin } from 'lucide-react';
 import {
   getEventCategoryLabel,
   getTrackLabel,
@@ -22,6 +22,7 @@ interface EventsSectionProps {
   onSelectCategory: (category: EventCategoryFilter) => void;
   onStartRsvp: (event: GerEvent) => void;
   onCancelRsvp: (eventId: string) => void;
+  onOpenMiniWorkshops: () => void;
 }
 
 export function EventsSection({
@@ -32,6 +33,7 @@ export function EventsSection({
   onSelectCategory,
   onStartRsvp,
   onCancelRsvp,
+  onOpenMiniWorkshops,
 }: EventsSectionProps) {
   const t = UI_COPY[lang].events;
 
@@ -175,6 +177,24 @@ export function EventsSection({
               </article>
             );
           })}
+        </div>
+
+        {/* Cross-link to hands-on Mini Workshops on the Programs page */}
+        <div
+          className="mt-8 bg-white border border-slate-200 rounded-lg px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          data-testid="events-mini-workshops-callout"
+        >
+          <p className="text-sm leading-relaxed text-slate-600 max-w-2xl">
+            {t.miniWorkshopsCallout}
+          </p>
+          <button
+            type="button"
+            onClick={onOpenMiniWorkshops}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+          >
+            <span>{t.miniWorkshopsLink}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

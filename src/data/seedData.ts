@@ -1,5 +1,6 @@
 import type {
   GerEvent,
+  MiniWorkshop,
   ProgramPillar,
   Testimonial,
   TournamentProject,
@@ -11,6 +12,14 @@ export const ASSET_PATHS = {
     './src/assets/images/education_center_spotlight_1796042610643.jpg',
   speakerHall: './src/assets/images/speaker_series_hall_1796042612418.jpg',
   engineeringLab: './src/assets/images/engineering_impact_lab_1796042616647.jpg',
+  workshopSocratic:
+    './src/assets/images/workshop_socratic_educator_1796053604417.jpg',
+  workshopPitch:
+    './src/assets/images/workshop_pitch_founder_1796053607046.jpg',
+  workshopSensor:
+    './src/assets/images/workshop_sensor_engineer_1796053606749.jpg',
+  workshopSoftware:
+    './src/assets/images/workshop_software_mentor_1796053608524.jpg',
 } as const;
 
 export const IMPACT_METRICS = [
@@ -382,3 +391,107 @@ export const TESTIMONIALS: Testimonial[] = [
     outcome: 'Mentored 9 student teams across 3 consecutive cohorts',
   },
 ];
+
+export const INITIAL_MINI_WORKSHOPS: MiniWorkshop[] = [
+  {
+    id: 'ws-socratic-lesson',
+    title: 'Designing a 45-Minute Socratic Lesson Plan',
+    category: 'Workshops & Labs',
+    workshopType: 'Interactive Teaching Seminar',
+    sessionFormat: 'In-person roundtable · Live peer practice & critique',
+    organizer: 'Ger Mongolia Education Circle & Nomad Studio',
+    dateLabel: 'Dec 14, 2026',
+    timeLabel: '17:30 – 19:00 ULAT',
+    durationLabel: '90 min',
+    level: 'Beginner-friendly',
+    venue: 'Ger Innovation Hall, Room 2B',
+    city: 'Ulaanbaatar',
+    speaker: 'Tenuun Bat-Erdene',
+    speakerRole: 'Founder, Nomad Studio Learning Lab',
+    speakerPhoto: ASSET_PATHS.workshopSocratic,
+    speakerPhotoAlt:
+      'Tenuun Bat-Erdene leading a small-group Socratic teaching seminar beside a chalkboard diagram in Ulaanbaatar',
+    description:
+      'Turn a lecture-heavy math or language topic into an interactive eight-student seminar. Practice writing open questions, structuring peer critiques, and checking comprehension without worksheets.',
+    deliverable: 'A ready-to-teach 45-minute Socratic discussion guide',
+    capacity: 24,
+    seatsTaken: 16,
+    track: 'Education',
+  },
+  {
+    id: 'ws-pitch-teardown',
+    title: 'One-Page Venture Pitch & Unit Economics Clinic',
+    category: 'Workshops & Labs',
+    workshopType: 'Live Pitch & Economics Clinic',
+    sessionFormat: 'In-person teardown · Bring a rough concept for live review',
+    organizer: 'Ger Foundry Venture Desk',
+    dateLabel: 'Dec 17, 2026',
+    timeLabel: '18:00 – 19:15 ULAT',
+    durationLabel: '75 min',
+    level: 'All Levels',
+    venue: 'Ger Innovation Hall, Peace Avenue',
+    city: 'Ulaanbaatar',
+    speaker: 'Saran-Gua Dorj',
+    speakerRole: 'Lead, Kherlen Youth Dairy Ledger',
+    speakerPhoto: ASSET_PATHS.workshopPitch,
+    speakerPhotoAlt:
+      'Saran-Gua Dorj walking students through unit economics charts on a flipchart at Ger Innovation Hall',
+    description:
+      'Distill your student idea into a crisp five-minute Demo Day narrative backed by real cost and margin numbers. Bring a rough concept and test it live with peer founders.',
+    deliverable: 'A sharp 5-slide pitch outline and simple break-even sheet',
+    capacity: 30,
+    seatsTaken: 21,
+    track: 'Business',
+  },
+  {
+    id: 'ws-arduino-sensor',
+    title: 'Breadboard to Working Air-Quality Sensor',
+    category: 'Workshops & Labs',
+    workshopType: 'Hands-On Hardware Build Lab',
+    sessionFormat: 'In-person makerspace · Sensors, boards & tools provided',
+    organizer: 'Ger Mongolia & MUST Makerspace',
+    dateLabel: 'Jan 06, 2027',
+    timeLabel: '16:00 – 18:00 ULAT',
+    durationLabel: '120 min',
+    level: 'Beginner-friendly',
+    venue: 'MUST Makerspace, Room 304',
+    city: 'Ulaanbaatar',
+    speaker: 'Anujin Ganzorig',
+    speakerRole: 'Co-Founder, SalhiSense Community Grid',
+    speakerPhoto: ASSET_PATHS.workshopSensor,
+    speakerPhotoAlt:
+      'Anujin Ganzorig demonstrating a wired breadboard PM2.5 air-quality sensor circuit at the MUST Makerspace workbench',
+    description:
+      'Wire a low-cost PM2.5 laser particulate sensor to a microcontroller, read live indoor and outdoor readings over USB, and learn winter battery safety basics. All kits provided.',
+    deliverable: 'A calibrated breadboard PM2.5 sensor circuit and wiring notes',
+    capacity: 20,
+    seatsTaken: 14,
+    track: 'Engineering',
+  },
+  {
+    id: 'ws-mongolian-webapp',
+    title: 'Ship Your First Bilingual Web Page in 90 Minutes',
+    category: 'Workshops & Labs',
+    workshopType: 'Live Guided Coding Sprint',
+    sessionFormat: 'In-person + live Q&A · Bring a laptop to code together',
+    organizer: 'Ger Mongolia Dev Guild & BichigCode',
+    dateLabel: 'Jan 16, 2027',
+    timeLabel: '14:00 – 15:30 ULAT',
+    durationLabel: '90 min',
+    level: 'Beginner-friendly',
+    venue: 'Ger Innovation Hall + Live Stream',
+    city: 'Ulaanbaatar',
+    speaker: 'Munkh-Orgil Enkhbat',
+    speakerRole: 'Creator, BichigCode Interactive Lab',
+    speakerPhoto: ASSET_PATHS.workshopSoftware,
+    speakerPhotoAlt:
+      'Munkh-Orgil Enkhbat mentoring a student beside an open laptop during a hands-on web development sprint in Ulaanbaatar',
+    description:
+      'Code and publish a clean Mongolian/English project site from scratch using modern HTML, CSS, and GitHub Pages—built for students launching clubs, learning centers, or hackathon prototypes.',
+    deliverable: 'A live bilingual project website deployed on GitHub Pages',
+    capacity: 35,
+    seatsTaken: 24,
+    track: 'Software',
+  },
+];
+

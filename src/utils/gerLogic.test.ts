@@ -1,8 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { INITIAL_EVENTS, INITIAL_PROJECTS } from '../data/seedData';
+import {
+  INITIAL_EVENTS,
+  INITIAL_MINI_WORKSHOPS,
+  INITIAL_PROJECTS,
+} from '../data/seedData';
 import {
   getLocalizedMetrics,
+  getLocalizedMiniWorkshops,
   getLocalizedPillars,
   getLocalizedSeedEvents,
   getLocalizedSeedProjects,
@@ -12,6 +17,7 @@ import {
 import {
   createProjectEntry,
   filterEvents,
+  filterMiniWorkshops,
   filterProjects,
   generatePitchSlugId,
   getHashForPage,
@@ -273,3 +279,39 @@ test('validateMentorApplication validates required mentor/speaker fields in EN a
   );
   assert.equal(valid.valid, true);
 });
+
+test('mini workshops filter by track, merge live stats, and maintain EN/MN parity', () => {
+  const enWorkshops = getLocalizedMiniWorkshops('en');
+  const mnWorkshops = getLocalizedMiniWorkshops('mn');
+
+  assert.equal(enWorkshops.length, INITIAL_MINI_WORKSHOPS.length);
+  assert.equal(mnWorkshops.length, enWorkshops.length);
+  assert.deepEqual(
+    mnWorkshops.map((w) => w.id),
+    enWorkshops.map((w) => w.id)
+  );
+  assert.notEqual(mnWorkshops[0].title, enWorkshops[0].title);
+  assert.notEqual(mnWorkshops[0].deliverable, enWorkshops[0].deliverable);
+  assert.notEqual(mnWorkshops[0].workshopType, enWorkshops[0].workshopType);
+  assert.notEqual(mnWorkshops[0].organizer, enWorkshops[0].organizer);
+  assert.ok(enWorkshops.every((w) => w.speakerPhoto.endsWith('.jpg') && w.organizer.length > 0));
+
+  assert.equal(filterMiniWorkshops(enWorkshops, 'All').length, 4);
+  const softwareOnly = filterMiniWorkshops(enWorkshops, 'Software');
+  assert.equal(softwareOnly.length, 1);
+  assert.equal(softwareOnly[0].id, 'ws-mongolian-webapp');
+
+  const merged = mergeEventsWithLiveStats(enWorkshops, {
+    'ws-arduino-sensor': {
+      eventId: 'ws-arduino-sensor',
+      capacity: 20,
+      seatsTaken: 18,
+    },
+  });
+  const arduino = merged.find((w) => w.id === 'ws-arduino-sensor');
+  assert.ok(arduino);
+  assert.equal(arduino.hasLiveStat, true);
+  assert.equal(getRemainingSeats(arduino, true), 2);
+  assert.equal(getRemainingSeats(arduino, false), 2);
+});
+

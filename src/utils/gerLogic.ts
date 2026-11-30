@@ -86,10 +86,20 @@ export function filterEvents(
   return events.filter((event) => event.category === category);
 }
 
-export function mergeEventsWithLiveStats(
-  seedEvents: GerEvent[],
+export function filterMiniWorkshops<T extends { track: TrackFilter }>(
+  workshops: T[],
+  track: TrackFilter
+): T[] {
+  if (track === 'All') {
+    return workshops;
+  }
+  return workshops.filter((workshop) => workshop.track === track);
+}
+
+export function mergeEventsWithLiveStats<T extends GerEvent>(
+  seedEvents: T[],
   liveStats: Record<string, LiveEventStat>
-): GerEvent[] {
+): T[] {
   return seedEvents.map((event) => {
     const live = liveStats[event.id];
     if (!live) {
