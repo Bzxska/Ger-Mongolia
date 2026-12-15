@@ -14,8 +14,11 @@ const firebaseConfig = {
   measurementId: 'G-V6F6XGKR2Y',
 };
 
+export const FIRESTORE_DATABASE_ID =
+  'ai-studio-germongolia-76a0e4e5-edb3-41d7-af14-c72d238daec7';
+
 export const firebaseApp = initializeApp(firebaseConfig);
-export const db = getFirestore(firebaseApp);
+export const db = getFirestore(firebaseApp, FIRESTORE_DATABASE_ID);
 export const auth = getAuth(firebaseApp);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
