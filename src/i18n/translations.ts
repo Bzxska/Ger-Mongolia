@@ -96,7 +96,7 @@ export const UI_COPY = {
     hero: {
       eyebrow: 'Ulaanbaatar, Mongolia · Youth Education & Venture NGO',
       headline: 'Where Mongolia’s next generation builds ideas that last.',
-      body: 'Open speaker series, applied engineering labs, and Ger Foundry—our Y-Combinator-style cohort where students across Mongolia reimagine education, civic tools, and clean hardware from first principles.',
+      body: 'Open speaker series, applied engineering labs, and our Y-Combinator-style student venture tournament where youth across Mongolia reimagine education, civic tools, and clean hardware from first principles.',
       primaryCta: 'Explore Six Pillars',
       secondaryCta: (count: number) => `Upcoming Events (${count})`,
       trajectoryCaption:
@@ -118,7 +118,7 @@ export const UI_COPY = {
         {
           id: 'tournament' as PageId,
           index: '02.',
-          title: 'Ger Foundry',
+          title: 'Tournament',
           summary:
             '11-week Y-Combinator-style student cohort tackling everyday institutions from first principles.',
         },
@@ -174,7 +174,7 @@ export const UI_COPY = {
       miniWorkshops: {
         eyebrow: 'Mini Workshops · Live Practical Sessions · Seat Registration',
         heading: 'Short, hands-on workshops you attend live—not pre-recorded videos.',
-        body: 'Register for a small-group evening session led in person by a Ger Foundry speaker and organizer. See the workshop format and host below, then reserve your seat.',
+        body: 'Register for a small-group evening session led in person by a Ger Mongolia speaker and organizer. See the workshop format and host below, then reserve your seat.',
         ledBy: 'Speaker:',
         organizedBy: 'Organized by',
         formatLabel: 'Workshop format',
@@ -192,7 +192,7 @@ export const UI_COPY = {
     tournament: {
       eyebrow: 'Flagship Venture Tournament · Y-Combinator-Style Student Cohorts',
       heading:
-        'Ger Foundry: Pitch an existing problem, reimagined from first principles.',
+        'Student Venture Tournament: Pitch an existing problem, reimagined from first principles.',
       body: 'Students do not need to invent an unfamiliar industry to enter. Some of our strongest finalists take an everyday institution—like an education center, rural supply co-op, or civic tool—and completely rethink its content, teaching style, or delivery economics.',
       cta: 'Browse Cohort Projects',
       featuredLabel: 'Featured Tournament Case Study',
@@ -279,7 +279,7 @@ export const UI_COPY = {
       endorseProject: 'Endorse Project',
       endorsed: 'Endorsed',
       done: 'Done',
-      pitchEyebrow: 'Ger Foundry · Cohort 05 Application',
+      pitchEyebrow: 'Venture Tournament · Cohort 05 Application',
       pitchHeading: 'Submit Your Student Pitch',
       pitchIntro:
         'Tell us about your project or student organization—especially how your content, pedagogy, engineering, or delivery style breaks away from the conventional approach.',
@@ -361,7 +361,7 @@ export const UI_COPY = {
       pages: [
         { id: 'home' as PageId, label: 'Home Overview' },
         { id: 'programs' as PageId, label: 'Educational Pillars' },
-        { id: 'tournament' as PageId, label: 'Ger Foundry Tournament' },
+        { id: 'tournament' as PageId, label: 'Venture Tournament' },
         { id: 'projects' as PageId, label: 'Cohort Project Directory' },
         { id: 'events' as PageId, label: 'Speaker Series & Labs' },
         { id: 'impact' as PageId, label: 'Community Impact & Mentors' },
@@ -449,7 +449,7 @@ export const UI_COPY = {
     hero: {
       eyebrow: 'Улаанбаатар, Монгол · Залуучуудын боловсрол, санаачилгын ТББ',
       headline: 'Монголын шинэ үе удаан орших санаагаа энд бүтээнэ.',
-      body: 'Нээлттэй илтгэлийн цуврал, хэрэглээний инженерчлэлийн лаб болон Y-Combinator загварын «Гэр Фаундри» хөтөлбөрөөр дамжуулан Монголын оюутан сурагчид боловсрол, иргэний шийдэл, цэвэр технологийг үндсээс нь шинээр бүтээдэг.',
+      body: 'Нээлттэй илтгэлийн цуврал, хэрэглээний инженерчлэлийн лаб болон Y-Combinator загварын оюутны тэмцээнээр дамжуулан Монголын оюутан сурагчид боловсрол, иргэний шийдэл, цэвэр технологийг үндсээс нь шинээр бүтээдэг.',
       primaryCta: 'Зургаан чиглэлтэй танилцах',
       secondaryCta: (count: number) => `Удахгүй болох эвент (${count})`,
       trajectoryCaption:
@@ -471,7 +471,7 @@ export const UI_COPY = {
         {
           id: 'tournament' as PageId,
           index: '02.',
-          title: 'Гэр Фаундри',
+          title: 'Тэмцээн',
           summary:
             'Энгийн асуудлыг үндсээс нь шинээр шийдэх Y-Combinator загварын 11 долоо хоногийн хурдасгуур.',
         },
@@ -527,7 +527,7 @@ export const UI_COPY = {
       miniWorkshops: {
         eyebrow: 'Богино воркшопууд · Биечлэн оролцох дадлага · Суудлын бүртгэл',
         heading: 'Видео бичлэг биш, ментортой шууд хамтран хийх богино воркшопууд.',
-        body: 'Гэр Фаундрийн илтгэгч, зохион байгуулагчидтай танхимаар болон шууд уулзан ажиллах жижиг бүлгийн сургалтад суудлаа захиалан бүртгүүлээрэй.',
+        body: 'Гэр Монголын илтгэгч, зохион байгуулагчидтай танхимаар болон шууд уулзан ажиллах жижиг бүлгийн сургалтад суудлаа захиалан бүртгүүлээрэй.',
         ledBy: 'Илтгэгч:',
         organizedBy: 'Зохион байгуулагч:',
         formatLabel: 'Воркшопын хэлбэр',
@@ -545,7 +545,7 @@ export const UI_COPY = {
     tournament: {
       eyebrow: 'Гол тэмцээн · Y-Combinator загварын оюутны хурдасгуур',
       heading:
-        'Гэр Фаундри: Байгаа асуудлыг үндсээс нь өөр арга барилаар шийд.',
+        'Оюутны Тэмцээн: Байгаа асуудлыг үндсээс нь өөр арга барилаар шийд.',
       body: 'Оролцохын тулд цоо шинэ салбар зохиох албагүй. Бидний шилдэг финалистууд сургалтын төв, хөдөөгийн хоршоо эсвэл иргэний үйлчилгээ зэрэг энгийн салбарыг агуулга, заах хэв маяг, хүргэлтийн бүтцээр нь шинэчилдэг.',
       cta: 'Төслүүдтэй танилцах',
       featuredLabel: 'Онцлох тэмцээний жишээ',
@@ -633,7 +633,7 @@ export const UI_COPY = {
       endorseProject: 'Төслийг дэмжих',
       endorsed: 'Дэмжсэн',
       done: 'Хаах',
-      pitchEyebrow: 'Гэр Фаундри · 5-р ээлжийн бүртгэл',
+      pitchEyebrow: 'Оюутны тэмцээн · 5-р ээлжийн бүртгэл',
       pitchHeading: 'Оюутны төслөө илгээх',
       pitchIntro:
         'Өөрийн төсөл эсвэл сурагчдын байгууллагын талаар танилцуулна уу—ялангуяа агуулга, заах арга барил, инженерчлэл эсвэл хүргэлт нь уламжлалт загвараас юугаараа өөр болохыг онцлоорой.',
@@ -716,7 +716,7 @@ export const UI_COPY = {
       pages: [
         { id: 'home' as PageId, label: 'Нүүр хуудас' },
         { id: 'programs' as PageId, label: 'Боловсролын чиглэлүүд' },
-        { id: 'tournament' as PageId, label: 'Гэр Фаундри тэмцээн' },
+        { id: 'tournament' as PageId, label: 'Оюутны тэмцээн' },
         { id: 'projects' as PageId, label: 'Оролцогч төслийн сан' },
         { id: 'events' as PageId, label: 'Илтгэл ба практик лаб' },
         { id: 'impact' as PageId, label: 'Нөлөөлөл ба менторууд' },
@@ -758,7 +758,7 @@ export function getLocalizedMetrics(lang: Language) {
     {
       value: '14',
       label: 'Ажиллаж буй оюутны санаачилга',
-      context: 'Гэр Фаундри ээлжүүдээс төрөн гарсан',
+      context: 'Оюутны тэмцээний ээлжүүдээс төрөн гарсан',
     },
   ];
 }
@@ -877,7 +877,7 @@ export function getLocalizedTournamentStages(lang: Language) {
     },
     {
       step: 'Үе шат 02',
-      title: 'Найман долоо хоногийн Фаундри спринт',
+      title: 'Найман долоо хоногийн ээлжийн спринт',
       timeline: '3–10 дахь долоо хоног',
       description:
         'Шалгарсан багууд Монголын инженер, багш, үүсгэн байгуулагчидтай долоо хоног бүр Y-Combinator загварын зөвлөх уулзалтад орж, 7 хоног тутам бодит хэрэглэгч дээр туршин ахицаа тайлагнана.',
@@ -1061,7 +1061,7 @@ const MN_EVENT_OVERRIDES: Record<
       'Орчин үеийн сургалтын студи эхлүүлэх, төсөлд суурилсан монгол хөтөлбөр зохиох, нийгмийн зорилгоо санхүүгийн тогтвортой байдалтай тэнцвэржүүлэх тухай нээлттэй ярилцлага.',
   },
   'evt-comp-foundry-demo': {
-    title: 'Гэр Фаундри Өвлийн Demo Day ба Тэтгэлгийн шигшээ шат',
+    title: 'Өвлийн Demo Day ба Тэтгэлгийн шигшээ шат',
     dateLabel: '2026.12.19',
     timeLabel: '14:00 – 18:30 УБ',
     venue: 'МУИС-ийн Төв номын сангийн хурлын танхим',
@@ -1124,10 +1124,10 @@ export function getLocalizedTestimonials(lang: Language): Testimonial[] {
     {
       id: 'test-1',
       quote:
-        'Гэр Фаундригаас өмнө Номад Студио ердөө түрээсийн өрөөний зургаан эвхдэг сандал, сурагчид томьёо цээжлэх дургүй гэсэн таамаг төдий байлаа. Найман долоо хоногийн долоо хоног тутмын шүүмж зөвлөгөө бидэнд Сократ хөтөлбөрөө цэгцэлж, үр дүнгээ хэмжин, сургалтын чанараа алдалгүй 142 сурагчтай болоход тусалсан.',
+        'Гэр Монголын тэмцээнээс өмнө Номад Студио ердөө түрээсийн өрөөний зургаан эвхдэг сандал, сурагчид томьёо цээжлэх дургүй гэсэн таамаг төдий байлаа. Найман долоо хоногийн долоо хоног тутмын шүүмж зөвлөгөө бидэнд Сократ хөтөлбөрөө цэгцэлж, үр дүнгээ хэмжин, сургалтын чанараа алдалгүй 142 сурагчтай болоход тусалсан.',
       name: 'Бат-Эрдэнийн Тэнүүн',
       role: 'Үүсгэн байгуулагч, Номад Студио Сургалтын Лаб',
-      organization: 'Гэр Фаундри 4-р ээлжийн тэтгэлэгт',
+      organization: '4-р ээлжийн тэтгэлэгт',
       outcome: '12-оос 142 сурагч болж өргөжин, 28% нь бүтэн тэтгэлэгтэй суралцдаг',
     },
     {
@@ -1215,7 +1215,7 @@ const MN_MINI_WORKSHOP_OVERRIDES: Record<
     title: 'Нэг хуудас төслийн танилцуулга ба эдийн засгийн тооцоо',
     workshopType: 'Шууд питч ба эдийн засгийн клиник',
     sessionFormat: 'Танхимын задаргаа · Санаагаа авчирч шууд зөвлөгөө авна',
-    organizer: 'Гэр Фаундри Төслийн Баг',
+    organizer: 'Гэр Монгол Төслийн Баг',
     dateLabel: '2026.12.17',
     timeLabel: '18:00 – 19:15 УБ',
     durationLabel: '75 мин',

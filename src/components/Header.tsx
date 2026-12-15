@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { UI_COPY } from '../i18n/translations';
-import type { Language, PageId } from '../types';
+import type { Language, PageId, SiteContentBundle } from '../types';
 
 interface HeaderProps {
   lang: Language;
   activePage: PageId;
+  siteContent: SiteContentBundle;
   onNavigate: (page: PageId) => void;
 }
 
-const NAV_PAGE_IDS: PageId[] = [
+const NAV_PAGE_IDS: Exclude<PageId, 'home' | 'admin'>[] = [
   'programs',
   'tournament',
   'projects',
@@ -17,7 +18,12 @@ const NAV_PAGE_IDS: PageId[] = [
   'impact',
 ];
 
-export function Header({ lang, activePage, onNavigate }: HeaderProps) {
+export function Header({
+  lang,
+  activePage,
+  siteContent,
+  onNavigate,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const t = UI_COPY[lang];
 
@@ -39,7 +45,7 @@ export function Header({ lang, activePage, onNavigate }: HeaderProps) {
           aria-current={activePage === 'home' ? 'page' : undefined}
           className="font-serif text-xl font-semibold tracking-tight text-white hover:text-zinc-300 transition-colors whitespace-nowrap shrink-0"
         >
-          {t.brand}
+          {siteContent.brand}
         </a>
 
         {/* Zone 2: 5 concise single-line page links */}
@@ -64,7 +70,7 @@ export function Header({ lang, activePage, onNavigate }: HeaderProps) {
                     : 'text-zinc-400 border-transparent hover:text-white hover:border-white/30'
                 }`}
               >
-                {t.nav[pageId]}
+                {siteContent.nav[pageId]}
               </a>
             );
           })}
@@ -77,7 +83,7 @@ export function Header({ lang, activePage, onNavigate }: HeaderProps) {
             onClick={() => handleNavClick('events')}
             className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_24px_rgba(255,255,255,0.16)]"
           >
-            {t.headerCta}
+            {siteContent.headerCta}
           </button>
 
           <button
@@ -115,7 +121,7 @@ export function Header({ lang, activePage, onNavigate }: HeaderProps) {
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
-            {t.nav.home}
+            {siteContent.nav.home}
           </a>
           {NAV_PAGE_IDS.map((pageId) => {
             const isActive = activePage === pageId;
@@ -134,7 +140,7 @@ export function Header({ lang, activePage, onNavigate }: HeaderProps) {
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                {t.nav[pageId]}
+                {siteContent.nav[pageId]}
               </a>
             );
           })}
@@ -144,7 +150,7 @@ export function Header({ lang, activePage, onNavigate }: HeaderProps) {
               onClick={() => handleNavClick('events')}
               className="w-full py-2.5 px-4 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-colors cursor-pointer"
             >
-              {t.headerCta}
+              {siteContent.headerCta}
             </button>
           </div>
         </nav>

@@ -1,14 +1,22 @@
 import { ArrowRight } from 'lucide-react';
 import { UI_COPY } from '../i18n/translations';
-import type { Language, PageId } from '../types';
+import type { Language, PageId, SiteContentBundle } from '../types';
 
 interface FooterProps {
   lang: Language;
+  siteContent: SiteContentBundle;
+  isAdmin: boolean;
   onChangeLang: (lang: Language) => void;
   onNavigate: (page: PageId) => void;
 }
 
-export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
+export function Footer({
+  lang,
+  siteContent,
+  isAdmin,
+  onChangeLang,
+  onNavigate,
+}: FooterProps) {
   const t = UI_COPY[lang];
 
   return (
@@ -21,10 +29,10 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
               onClick={() => onNavigate('home')}
               className="font-serif text-xl font-medium text-white hover:text-zinc-300 transition-colors cursor-pointer"
             >
-              {t.brand}
+              {siteContent.brand}
             </button>
             <p className="text-sm leading-relaxed text-zinc-400 max-w-sm">
-              {t.footer.description}
+              {siteContent.footer.description}
             </p>
             <div className="pt-2 flex items-center gap-3 text-xs">
               <button
@@ -70,34 +78,50 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
                     }}
                     className="text-zinc-300 hover:text-white transition-colors"
                   >
-                    {item.label}
+                    {item.id !== 'admin'
+                      ? siteContent.nav[item.id] ?? item.label
+                      : item.label}
                   </a>
                 </li>
               ))}
+              {isAdmin && (
+                <li>
+                  <a
+                    href="#admin"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('admin');
+                    }}
+                    className="text-zinc-200 hover:text-white font-semibold transition-colors"
+                  >
+                    {lang === 'mn' ? 'Админ удирдлага' : 'Admin Console'}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 
           <div className="md:col-span-3 space-y-3">
             <p className="text-xs font-semibold text-zinc-400">
-              {t.footer.cohortHeading}
+              {siteContent.footer.cohortHeading}
             </p>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              {t.footer.cohortBody}
+              {siteContent.footer.cohortBody}
             </p>
             <button
               type="button"
               onClick={() => onNavigate('events')}
               className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-colors cursor-pointer"
             >
-              <span>{t.footer.cohortCta}</span>
+              <span>{siteContent.footer.cohortCta}</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>{t.footer.copyright}</p>
-          <p>{t.footer.cities}</p>
+          <p>{siteContent.footer.copyright}</p>
+          <p>{siteContent.footer.cities}</p>
         </div>
       </div>
     </footer>

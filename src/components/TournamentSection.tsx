@@ -1,14 +1,11 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import {
-  getLocalizedTournamentStages,
-  getTrackLabel,
-  UI_COPY,
-} from '../i18n/translations';
-import type { Language, TournamentProject } from '../types';
+import { getTrackLabel, UI_COPY } from '../i18n/translations';
+import type { Language, SiteContentBundle, TournamentProject } from '../types';
 import { ResilientImage } from './ResilientImage';
 
 interface TournamentSectionProps {
   lang: Language;
+  siteContent: SiteContentBundle;
   featuredProject: TournamentProject | null;
   totalProjectCount: number;
   onInspectProject: (project: TournamentProject) => void;
@@ -17,13 +14,15 @@ interface TournamentSectionProps {
 
 export function TournamentSection({
   lang,
+  siteContent,
   featuredProject,
   totalProjectCount,
   onInspectProject,
   onOpenProjectsPage,
 }: TournamentSectionProps) {
   const t = UI_COPY[lang].tournament;
-  const stages = getLocalizedTournamentStages(lang);
+  const tc = siteContent.tournament;
+  const stages = siteContent.tournamentStages;
 
   return (
     <section id="tournament" className="obsidian-smoke">
@@ -32,13 +31,13 @@ export function TournamentSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">
             <p className="text-xs font-mono tracking-wider uppercase text-zinc-400">
-              {t.eyebrow}
+              {tc.eyebrow}
             </p>
             <h1 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-silver-gradient">
-              {t.heading}
+              {tc.heading}
             </h1>
             <p className="mt-4 text-base leading-relaxed text-zinc-400">
-              {t.body}
+              {tc.body}
             </p>
           </div>
           <button
@@ -46,7 +45,7 @@ export function TournamentSection({
             onClick={onOpenProjectsPage}
             className="self-start lg:self-end inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_24px_rgba(255,255,255,0.16)]"
           >
-            <span>{t.cta}</span>
+            <span>{tc.cta}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
@@ -95,7 +94,7 @@ export function TournamentSection({
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
                     <span className="font-semibold text-white">
-                      {t.featuredLabel}
+                      {tc.featuredLabel}
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>{getTrackLabel(featuredProject.track, lang)}</span>
@@ -115,7 +114,7 @@ export function TournamentSection({
                   <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-white/10">
                     <div>
                       <p className="text-xs font-semibold text-zinc-500">
-                        {t.conventionalLabel}
+                        {tc.conventionalLabel}
                       </p>
                       <p className="mt-2 text-sm leading-relaxed text-zinc-400">
                         {featuredProject.conventionalApproach}
@@ -123,7 +122,7 @@ export function TournamentSection({
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-white">
-                        {t.reimaginedLabel}
+                        {tc.reimaginedLabel}
                       </p>
                       <p className="mt-2 text-sm leading-relaxed text-zinc-200">
                         {featuredProject.reimaginedApproach}
@@ -164,14 +163,14 @@ export function TournamentSection({
             <p className="font-serif text-xl font-medium text-white">
               {t.exploreAll(totalProjectCount)}
             </p>
-            <p className="mt-1 text-sm text-zinc-400">{t.exploreAllSub}</p>
+            <p className="mt-1 text-sm text-zinc-400">{tc.exploreAllSub}</p>
           </div>
           <button
             type="button"
             onClick={onOpenProjectsPage}
             className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            {t.openDirectory}
+            {tc.openDirectory}
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>

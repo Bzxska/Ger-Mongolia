@@ -4,7 +4,12 @@ import {
   getTrackLabel,
   UI_COPY,
 } from '../i18n/translations';
-import type { EventCategoryFilter, GerEvent, Language } from '../types';
+import type {
+  EventCategoryFilter,
+  GerEvent,
+  Language,
+  SiteContentBundle,
+} from '../types';
 import { getRemainingSeats } from '../utils/gerLogic';
 
 const EVENT_CATEGORIES: EventCategoryFilter[] = [
@@ -16,6 +21,7 @@ const EVENT_CATEGORIES: EventCategoryFilter[] = [
 
 interface EventsSectionProps {
   lang: Language;
+  siteContent: SiteContentBundle;
   events: GerEvent[];
   selectedCategory: EventCategoryFilter;
   registeredEventIds: string[];
@@ -27,6 +33,7 @@ interface EventsSectionProps {
 
 export function EventsSection({
   lang,
+  siteContent,
   events,
   selectedCategory,
   registeredEventIds,
@@ -43,10 +50,10 @@ export function EventsSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-xs font-mono tracking-wider uppercase text-zinc-400">
-              {t.eyebrow}
+              {siteContent.eventsPage.eyebrow}
             </p>
             <h1 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-silver-gradient">
-              {t.heading}
+              {siteContent.eventsPage.heading}
             </h1>
           </div>
 
@@ -185,14 +192,14 @@ export function EventsSection({
           data-testid="events-mini-workshops-callout"
         >
           <p className="text-sm leading-relaxed text-zinc-300 max-w-2xl">
-            {t.miniWorkshopsCallout}
+            {siteContent.eventsPage.miniWorkshopsCallout}
           </p>
           <button
             type="button"
             onClick={onOpenMiniWorkshops}
             className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-zinc-300 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
-            <span>{t.miniWorkshopsLink}</span>
+            <span>{siteContent.eventsPage.miniWorkshopsLink}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>

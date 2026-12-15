@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
-import { ASSET_PATHS } from '../data/seedData';
-import { getLocalizedMetrics, UI_COPY } from '../i18n/translations';
-import type { Language, PageId } from '../types';
+import { UI_COPY } from '../i18n/translations';
+import { formatCountTemplate } from '../services/siteContentService';
+import type { Language, PageId, SiteContentBundle } from '../types';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
   lang: Language;
+  siteContent: SiteContentBundle;
   projectCount: number;
   eventCount: number;
   onNavigate: (page: PageId) => void;
@@ -52,15 +53,18 @@ const SPLINE_POINTS = [
 
 export function HeroSection({
   lang,
+  siteContent,
   projectCount,
   eventCount,
   onNavigate,
 }: HeroSectionProps) {
   const t = UI_COPY[lang].hero;
-  const metrics = getLocalizedMetrics(lang);
+  const hero = siteContent.hero;
+  const metrics = siteContent.metrics;
   const [focusedIndex, setFocusedIndex] = useState<number>(0);
 
-  const activeNode = t.trajectoryNodes[focusedIndex] ?? t.trajectoryNodes[0];
+  const activeNode =
+    hero.trajectoryNodes[focusedIndex] ?? hero.trajectoryNodes[0];
 
   return (
     <section id="top" className="relative overflow-hidden bg-[#050507]">
@@ -120,15 +124,15 @@ export function HeroSection({
               className="w-3.5 h-3.5 text-zinc-300 shrink-0"
               aria-hidden="true"
             />
-            <span>{t.eyebrow}</span>
+            <span>{hero.eyebrow}</span>
           </div>
 
           <h1 className="mt-5 font-serif text-[clamp(2.35rem,5vw,4.1rem)] leading-[1.06] font-medium tracking-tight text-silver-gradient">
-            {t.headline}
+            {hero.headline}
           </h1>
 
           <p className="mt-5 text-sm sm:text-base leading-relaxed text-zinc-400 max-w-2xl">
-            {t.body}
+            {hero.body}
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
@@ -137,7 +141,7 @@ export function HeroSection({
               onClick={() => onNavigate('programs')}
               className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_32px_rgba(255,255,255,0.2)]"
             >
-              <span>{t.primaryCta}</span>
+              <span>{hero.primaryCta}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
 
@@ -146,11 +150,11 @@ export function HeroSection({
               onClick={() => onNavigate('events')}
               className="inline-flex items-center gap-1.5 px-5 py-3 text-sm font-medium text-zinc-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {t.secondaryCta(eventCount)}
+              {formatCountTemplate(hero.secondaryCtaLabel, eventCount)}
             </button>
           </div>
 
-          <p className="mt-3.5 text-xs text-zinc-500">{t.trajectoryCaption}</p>
+          <p className="mt-3.5 text-xs text-zinc-500">{hero.trajectoryCaption}</p>
         </div>
 
         {/* Desktop Interactive Undulating Silver Spline (01. -> 05.) */}
@@ -247,8 +251,9 @@ export function HeroSection({
               </svg>
 
               {/* Interactive floating labels aligned exactly to each wave vertex */}
-              {t.trajectoryNodes.map((node, idx) => {
+              {hero.trajectoryNodes.map((node, idx) => {
                 const pt = SPLINE_POINTS[idx];
+                if (!pt) return null;
                 const isActive = focusedIndex === idx;
                 return (
                   <button
@@ -315,7 +320,7 @@ export function HeroSection({
 
         {/* Mobile Trajectory List (Zero overflow on small viewports) */}
         <div className="mt-8 md:hidden space-y-2.5">
-          {t.trajectoryNodes.map((node) => (
+          {hero.trajectoryNodes.map((node) => (
             <button
               key={node.id}
               type="button"
@@ -365,13 +370,13 @@ export function HeroSection({
           <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-6">
             <div>
               <p className="text-xs font-mono tracking-wider uppercase text-zinc-400">
-                {t.exploreEyebrow}
+                {hero.exploreEyebrow}
               </p>
               <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-white leading-snug">
-                {t.exploreHeading}
+                {hero.exploreHeading}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-                {t.photoCaption}
+                {hero.photoCaption}
               </p>
             </div>
 
@@ -384,7 +389,7 @@ export function HeroSection({
                 onClick={() => onNavigate('projects')}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-zinc-300 transition-colors cursor-pointer"
               >
-                <span>{t.trajectoryNodes[2]?.title}</span>
+                <span>{hero.trajectoryNodes[2]?.title ?? t.trajectoryNodes[2]?.title}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -392,9 +397,9 @@ export function HeroSection({
 
           <div className="lg:col-span-7 relative min-h-[260px] sm:min-h-[340px] bg-[#0a0a0f]">
             <ResilientImage
-              src={ASSET_PATHS.heroFoundry}
-              alt={t.photoCaption}
-              fallbackTitle="Ger Foundry Innovation Hall, Ulaanbaatar"
+              src={hero.heroImage}
+              alt={hero.photoCaption}
+              fallbackTitle="Ger Innovation Hall, Ulaanbaatar"
               className="w-full h-full object-cover"
             />
             <div

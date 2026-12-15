@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { ArrowUpRight, Calendar, Check, Clock, MapPin } from 'lucide-react';
 import { ASSET_PATHS } from '../data/seedData';
 import {
-  getLocalizedPillars,
   getTrackLabel,
   getWorkshopLevelLabel,
   UI_COPY,
@@ -11,6 +10,7 @@ import type {
   GerEvent,
   Language,
   MiniWorkshop,
+  SiteContentBundle,
   Track,
   TrackFilter,
 } from '../types';
@@ -58,6 +58,7 @@ const TRIPTYCH_IMAGES = [
 
 interface ProgramsSectionProps {
   lang: Language;
+  siteContent: SiteContentBundle;
   miniWorkshops: MiniWorkshop[];
   registeredEventIds: string[];
   onSelectTrackProjects: (track: Track) => void;
@@ -67,6 +68,7 @@ interface ProgramsSectionProps {
 
 export function ProgramsSection({
   lang,
+  siteContent,
   miniWorkshops,
   registeredEventIds,
   onSelectTrackProjects,
@@ -81,7 +83,7 @@ export function ProgramsSection({
   const pt = t.programs;
   const mt = pt.miniWorkshops;
   const et = t.events;
-  const pillars = getLocalizedPillars(lang);
+  const pillars = siteContent.pillars;
 
   const visibleWorkshops = useMemo(
     () => filterMiniWorkshops(miniWorkshops, selectedWorkshopTrack),
@@ -95,15 +97,15 @@ export function ProgramsSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
           <div className="lg:col-span-7">
             <p className="text-xs font-mono tracking-wider uppercase text-zinc-400">
-              {pt.eyebrow}
+              {siteContent.programs.eyebrow}
             </p>
             <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.1] font-medium tracking-tight text-silver-gradient">
-              {pt.heading}
+              {siteContent.programs.heading}
             </h1>
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm sm:text-base leading-relaxed text-zinc-400">
-              {pt.body}
+              {siteContent.programs.body}
             </p>
           </div>
         </div>
@@ -111,7 +113,10 @@ export function ProgramsSection({
         {/* 3-Frame Documentary Photo Strip */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
           {TRIPTYCH_IMAGES.map((frame, index) => {
-            const caption = pt.triptych[index]?.caption ?? frame.fallbackTitle;
+            const caption =
+              siteContent.programs.triptychCaptions[index] ??
+              pt.triptych[index]?.caption ??
+              frame.fallbackTitle;
             return (
               <figure key={frame.fallbackTitle} className="group">
                 <div className="relative aspect-[16/10] bg-[#0b0b10] border border-white/10 rounded-lg overflow-hidden">
@@ -268,13 +273,13 @@ export function ProgramsSection({
         >
           <div className="max-w-3xl">
             <p className="text-xs font-mono tracking-wider uppercase text-zinc-400">
-              {mt.eyebrow}
+              {siteContent.programs.miniWorkshopsEyebrow}
             </p>
             <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium tracking-tight text-silver-gradient">
-              {mt.heading}
+              {siteContent.programs.miniWorkshopsHeading}
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-400">
-              {mt.body}
+              {siteContent.programs.miniWorkshopsBody}
             </p>
           </div>
 

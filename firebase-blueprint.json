@@ -328,9 +328,60 @@
         "role": {
           "type": "string",
           "enum": ["organizer"]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 100
         }
       },
       "required": ["role"]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Localized public CMS bundle for all editable site pages, schedules, and showcase items (no PII).",
+      "type": "object",
+      "properties": {
+        "lang": {
+          "type": "string",
+          "enum": ["en", "mn"]
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "headerCta": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "nav": { "type": "object" },
+        "hero": { "type": "object" },
+        "metrics": { "type": "array" },
+        "programs": { "type": "object" },
+        "pillars": { "type": "array" },
+        "tournament": { "type": "object" },
+        "tournamentStages": { "type": "array" },
+        "projectsPage": { "type": "object" },
+        "projects": { "type": "array" },
+        "eventsPage": { "type": "object" },
+        "events": { "type": "array" },
+        "miniWorkshops": { "type": "array" },
+        "impact": { "type": "object" },
+        "testimonials": { "type": "array" },
+        "footer": { "type": "object" },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["lang", "brand", "headerCta", "updatedByUid", "updatedAt"]
     }
   },
   "firestore": {
@@ -361,6 +412,10 @@
     "/admins/{userId}": {
       "schema": { "$ref": "#/entities/AdminRecord" },
       "description": "Trusted organizer admin roster."
+    },
+    "/siteContent/{langId}": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "Public localized CMS content bundle editable exclusively by verified organizer admins."
     }
   }
 }

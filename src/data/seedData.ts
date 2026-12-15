@@ -41,7 +41,7 @@ export const IMPACT_METRICS = [
   {
     value: '14',
     label: 'Student ventures operating',
-    context: 'Launched through Ger Foundry cohorts',
+    context: 'Launched through student tournament cohorts',
   },
 ];
 
@@ -173,7 +173,7 @@ export const TOURNAMENT_STAGES = [
   },
   {
     step: 'Stage 02',
-    title: 'Eight-Week Foundry Sprint',
+    title: 'Eight-Week Cohort Sprint',
     timeline: 'Weeks 3–10',
     description:
       'Selected cohorts join weekly Y-Combinator-style office hours with Mongolian engineers, educators, and founders. Teams test prototypes with real users every seven days and present concise weekly progress logs.',
@@ -351,7 +351,7 @@ export const INITIAL_EVENTS: GerEvent[] = [
   },
   {
     id: 'evt-comp-foundry-demo',
-    title: 'Ger Foundry Winter Demo Day & Seed Grant Pitch Finals',
+    title: 'Winter Demo Day & Seed Grant Pitch Finals',
     category: 'Competitions',
     dateLabel: 'Dec 19, 2026',
     timeLabel: '14:00 – 18:30 ULAT',
@@ -419,10 +419,10 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'test-1',
     quote:
-      'Before Ger Foundry, Nomad Studio was just six folding chairs in a rented room and a hunch that students hated memorizing formulas. Eight weeks of weekly critiques helped us structure our Socratic curriculum, publish clear outcomes, and grow to 142 students without losing our teaching intimacy.',
+      'Before joining the Ger Mongolia tournament, Nomad Studio was just six folding chairs in a rented room and a hunch that students hated memorizing formulas. Eight weeks of weekly critiques helped us structure our Socratic curriculum, publish clear outcomes, and grow to 142 students without losing our teaching intimacy.',
     name: 'Tenuun Bat-Erdene',
     role: 'Founder, Nomad Studio Learning Lab',
-    organization: 'Ger Foundry Cohort 04 Recipient',
+    organization: 'Cohort 04 Grant Recipient',
     outcome: 'Scaled from 12 to 142 learners with 28% full-scholarship seats',
   },
   {
@@ -477,7 +477,7 @@ export const INITIAL_MINI_WORKSHOPS: MiniWorkshop[] = [
     category: 'Workshops & Labs',
     workshopType: 'Live Pitch & Economics Clinic',
     sessionFormat: 'In-person teardown · Bring a rough concept for live review',
-    organizer: 'Ger Foundry Venture Desk',
+    organizer: 'Ger Mongolia Venture Desk',
     dateLabel: 'Dec 17, 2026',
     timeLabel: '18:00 – 19:15 ULAT',
     durationLabel: '75 min',

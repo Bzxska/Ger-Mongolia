@@ -1,27 +1,29 @@
 import { Globe, LogIn, LogOut, ShieldCheck } from 'lucide-react';
 import { UI_COPY } from '../i18n/translations';
-import type { AuthUserSummary, Language } from '../types';
+import type { AuthUserSummary, Language, PageId } from '../types';
 
 interface UtilityBarProps {
   lang: Language;
+  activePage: PageId;
   onChangeLang: (lang: Language) => void;
   user: AuthUserSummary | null;
   authLoading: boolean;
   isAdmin: boolean;
   onSignIn: () => void;
   onSignOut: () => void;
-  onOpenOrganizerReview: () => void;
+  onOpenAdminPage: () => void;
 }
 
 export function UtilityBar({
   lang,
+  activePage,
   onChangeLang,
   user,
   authLoading,
   isAdmin,
   onSignIn,
   onSignOut,
-  onOpenOrganizerReview,
+  onOpenAdminPage,
 }: UtilityBarProps) {
   const t = UI_COPY[lang].utility;
 
@@ -68,7 +70,7 @@ export function UtilityBar({
           </div>
         </div>
 
-        {/* Account & Organizer Review Controls */}
+        {/* Account & Admin Page Controls */}
         <div className="flex items-center gap-3 flex-wrap">
           {user ? (
             <>
@@ -78,12 +80,19 @@ export function UtilityBar({
               {isAdmin && (
                 <button
                   type="button"
-                  onClick={onOpenOrganizerReview}
-                  data-testid="open-organizer-review"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 font-semibold text-white bg-white/10 border border-white/25 hover:bg-white/15 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  onClick={onOpenAdminPage}
+                  data-testid="open-admin-page"
+                  aria-current={activePage === 'admin' ? 'page' : undefined}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+                    activePage === 'admin'
+                      ? 'bg-white text-zinc-950 border-white'
+                      : 'text-white bg-white/10 border-white/25 hover:bg-white/15'
+                  }`}
                 >
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{t.organizerPanel}</span>
+                  <span>
+                    {lang === 'mn' ? 'Админ удирдлага' : 'Admin Console'}
+                  </span>
                 </button>
               )}
               <button

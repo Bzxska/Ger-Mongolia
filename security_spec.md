@@ -21,3 +21,6 @@
 10. **Editing Locked Finalist Pitch**: Non-admin author attempting to edit a pitch whose `reviewStatus` is already `'finalist'` or `'awarded'`. -> `PERMISSION_DENIED`.
 11. **Mentor Self-Approval**: Authenticated user updating their own `mentorApplications/{id}` to `status: "approved"`. -> `PERMISSION_DENIED`.
 12. **Seat Count Tampering**: User modifying `eventStats/{eventId}.capacity` or setting `seatsTaken` above `capacity`. -> `PERMISSION_DENIED`.
+13. **Unauthorized CMS Write**: Non-admin authenticated user writing to `/siteContent/en` or creating `/siteContent/hack`. -> `PERMISSION_DENIED`.
+14. **Admin Roster Escalation**: Non-bootstrap user creating `/admins/{uid}` to grant themselves organizer permissions. -> `PERMISSION_DENIED`.
+

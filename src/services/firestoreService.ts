@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDoc,
   onSnapshot,
@@ -15,8 +16,10 @@ import {
 } from 'firebase/firestore';
 import { auth, BOOTSTRAP_ADMIN_EMAIL, db } from '../firebase';
 import type {
+  AdminRecord,
   AuthUserSummary,
   GerEvent,
+  Language,
   LiveEventRsvp,
   LiveEventStat,
   LiveMentorApplication,
@@ -25,10 +28,14 @@ import type {
   MentorStatus,
   PitchReviewStatus,
   PitchSubmissionInput,
+  ProjectStage,
   RsvpInput,
+  SiteContentBundle,
   TournamentProject,
+  Track,
 } from '../types';
 import { generatePitchSlugId } from '../utils/gerLogic';
+import { writeLocalSiteContent } from './siteContentService';
 
 export enum OperationType {
   CREATE = 'create',
@@ -624,3 +631,264 @@ export async function updateMentorStatusInFirestore(
     handleFirestoreError(error, OperationType.UPDATE, path);
   }
 }
+
+export async function deleteMentorApplicationFromFirestore(
+  applicationId: string
+): Promise<void> {
+  const path = `mentorApplications/${applicationId}`;
+  try {
+    await deleteDoc(doc(db, 'mentorApplications', applicationId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+export async function updateFullPitchInFirestore(
+  pitchId: string,
+  updates: {
+    title: string;
+    founder: string;
+    institution: string;
+    city: string;
+    track: Track;
+    stage: ProjectStage;
+    cohort: string;
+    conventionalApproach: string;
+    reimaginedApproach: string;
+    summary: string;
+    reviewStatus: PitchReviewStatus;
+    grantStatus: string;
+  }
+): Promise<void> {
+  const path = `pitches/${pitchId}`;
+  try {
+    await updateDoc(doc(db, 'pitches', pitchId), {
+      title: updates.title.trim().slice(0, 120),
+      founder: updates.founder.trim().slice(0, 100),
+      institution: updates.institution.trim().slice(0, 120),
+      city: updates.city.trim().slice(0, 60),
+      track: updates.track,
+      stage: updates.stage,
+      cohort: updates.cohort.trim().slice(0, 60) || 'Winter 2026 Applicant',
+      conventionalApproach: updates.conventionalApproach.trim().slice(0, 600),
+      reimaginedApproach: updates.reimaginedApproach.trim().slice(0, 800),
+      summary: updates.summary.trim().slice(0, 800),
+      reviewStatus: updates.reviewStatus,
+      grantStatus: updates.grantStatus.trim().slice(0, 80) || 'Under Cohort 05 Review',
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deletePitchFromFirestore(pitchId: string): Promise<void> {
+  const path = `pitches/${pitchId}`;
+  try {
+    await deleteDoc(doc(db, 'pitches', pitchId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+export async function syncEventStatToFirestore(
+  eventId: string,
+  capacity: number,
+  seatsTaken: number
+): Promise<void> {
+  const path = `eventStats/${eventId}`;
+  const safeCap = Math.max(1, Math.min(500, Math.round(capacity)));
+  const safeTaken = Math.max(0, Math.min(safeCap, Math.round(seatsTaken)));
+  try {
+    await setDoc(doc(db, 'eventStats', eventId), {
+      eventId,
+      capacity: safeCap,
+      seatsTaken: safeTaken,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function deleteEventRsvpFromFirestore(
+  rsvp: LiveEventRsvp
+): Promise<void> {
+  const path = `eventRsvps/${rsvp.id}`;
+  try {
+    const statRef = doc(db, 'eventStats', rsvp.eventId);
+    const statSnap = await getDoc(statRef);
+    const batch = writeBatch(db);
+    batch.delete(doc(db, 'eventRsvps', rsvp.id));
+    if (statSnap.exists()) {
+      const currentTaken = Number(statSnap.data().seatsTaken ?? 0);
+      batch.update(statRef, {
+        seatsTaken: Math.max(0, currentTaken - 1),
+        updatedAt: serverTimestamp(),
+      });
+    }
+    await batch.commit();
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+export function subscribeToAdminsRoster(
+  onUpdate: (admins: AdminRecord[]) => void,
+  onError?: (err: Error) => void
+): Unsubscribe {
+  const path = 'admins';
+  const q = query(collection(db, path), where('role', '==', 'organizer'));
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const items: AdminRecord[] = snapshot.docs.map((d) => ({
+        uid: d.id,
+        role: 'organizer',
+        label: d.data().label ? String(d.data().label) : undefined,
+      }));
+      onUpdate(items);
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.LIST, path);
+      } catch (wrapped) {
+        if (onError && wrapped instanceof Error) {
+          onError(wrapped);
+        }
+      }
+    }
+  );
+}
+
+export async function addOrganizerAdminInFirestore(
+  uid: string,
+  label: string
+): Promise<void> {
+  const cleanUid = uid.trim();
+  const path = `admins/${cleanUid}`;
+  try {
+    const payload: { role: 'organizer'; label?: string } = { role: 'organizer' };
+    if (label.trim()) {
+      payload.label = label.trim().slice(0, 100);
+    }
+    await setDoc(doc(db, 'admins', cleanUid), payload);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function removeOrganizerAdminInFirestore(uid: string): Promise<void> {
+  const path = `admins/${uid}`;
+  try {
+    await deleteDoc(doc(db, 'admins', uid));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+function stripUndefinedDeep<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => stripUndefinedDeep(item)) as unknown as T;
+  }
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(value)) {
+      if (val !== undefined) {
+        out[key] = stripUndefinedDeep(val);
+      }
+    }
+    return out as T;
+  }
+  return value;
+}
+
+export function subscribeToSiteContent(
+  lang: Language,
+  onUpdate: (content: Partial<SiteContentBundle> | null) => void,
+  onError?: (err: Error) => void
+): Unsubscribe {
+  const path = `siteContent/${lang}`;
+  return onSnapshot(
+    doc(db, 'siteContent', lang),
+    (snapshot) => {
+      if (!snapshot.exists()) {
+        onUpdate(null);
+        return;
+      }
+      const data = snapshot.data();
+      onUpdate({
+        ...(data as Partial<SiteContentBundle>),
+        updatedAtMs: toMillis(data.updatedAt),
+      });
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.GET, path);
+      } catch (wrapped) {
+        if (onError && wrapped instanceof Error) {
+          onError(wrapped);
+        }
+      }
+    }
+  );
+}
+
+export async function saveSiteContentToFirestore(
+  lang: Language,
+  content: SiteContentBundle,
+  user: AuthUserSummary
+): Promise<'firestore' | 'local-fallback'> {
+  const path = `siteContent/${lang}`;
+  const cleanPayload = stripUndefinedDeep({
+    lang,
+    brand: content.brand.trim().slice(0, 100) || 'Ger Mongolia',
+    headerCta: content.headerCta.trim().slice(0, 80) || 'Reserve a Seat',
+    nav: content.nav,
+    hero: content.hero,
+    metrics: content.metrics,
+    programs: content.programs,
+    pillars: content.pillars,
+    tournament: content.tournament,
+    tournamentStages: content.tournamentStages,
+    projectsPage: content.projectsPage,
+    projects: content.projects,
+    eventsPage: content.eventsPage,
+    events: content.events,
+    miniWorkshops: content.miniWorkshops,
+    impact: content.impact,
+    testimonials: content.testimonials,
+    footer: content.footer,
+    updatedByUid: user.uid,
+    updatedAt: serverTimestamp(),
+  });
+
+  try {
+    await setDoc(doc(db, 'siteContent', lang), cleanPayload);
+    writeLocalSiteContent(lang, null);
+    return 'firestore';
+  } catch (error) {
+    const msg = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
+    if (msg.includes('permission') || msg.includes('insufficient')) {
+      writeLocalSiteContent(lang, {
+        ...content,
+        updatedAtMs: Date.now(),
+        updatedByUid: user.uid,
+      });
+      return 'local-fallback';
+    }
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function resetSiteContentInFirestore(
+  lang: Language
+): Promise<void> {
+  writeLocalSiteContent(lang, null);
+  try {
+    await deleteDoc(doc(db, 'siteContent', lang));
+  } catch {
+    // If doc doesn't exist or rules not yet deployed, local cache was still cleared
+  }
+}
+

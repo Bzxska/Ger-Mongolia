@@ -15,6 +15,11 @@ import {
   getLocalizedTournamentStages,
 } from '../i18n/translations';
 import {
+  formatCountTemplate,
+  getDefaultSiteContent,
+  mergeSiteContent,
+} from '../services/siteContentService';
+import {
   createProjectEntry,
   filterEvents,
   filterMiniWorkshops,
@@ -31,7 +36,7 @@ import {
   validateRsvp,
 } from './gerLogic';
 
-test('parsePageFromHash and getHashForPage resolve valid pages and default unknown hashes to home', () => {
+test('parsePageFromHash and getHashForPage resolve valid pages including admin and default unknown hashes to home', () => {
   assert.equal(parsePageFromHash(''), 'home');
   assert.equal(parsePageFromHash('#'), 'home');
   assert.equal(parsePageFromHash('#programs'), 'programs');
@@ -39,9 +44,11 @@ test('parsePageFromHash and getHashForPage resolve valid pages and default unkno
   assert.equal(parsePageFromHash('#PROJECTS'), 'projects');
   assert.equal(parsePageFromHash('#events'), 'events');
   assert.equal(parsePageFromHash('#impact'), 'impact');
+  assert.equal(parsePageFromHash('#admin'), 'admin');
   assert.equal(parsePageFromHash('#unknown-page'), 'home');
   assert.equal(getHashForPage('home'), '#home');
   assert.equal(getHashForPage('tournament'), '#tournament');
+  assert.equal(getHashForPage('admin'), '#admin');
 });
 
 test('parseStoredLanguage returns mn for mn and defaults all other values to en', () => {
@@ -314,4 +321,26 @@ test('mini workshops filter by track, merge live stats, and maintain EN/MN parit
   assert.equal(getRemainingSeats(arduino, true), 2);
   assert.equal(getRemainingSeats(arduino, false), 2);
 });
+
+test('mergeSiteContent and formatCountTemplate preserve defaults while applying CMS overrides', () => {
+  const defaults = getDefaultSiteContent('en');
+  const merged = mergeSiteContent('en', {
+    brand: 'Ger Custom Hub',
+    hero: {
+      ...defaults.hero,
+      headline: 'Custom Headline',
+    },
+    events: [],
+  });
+
+  assert.equal(merged.brand, 'Ger Custom Hub');
+  assert.equal(merged.hero.headline, 'Custom Headline');
+  assert.equal(merged.hero.primaryCta, defaults.hero.primaryCta);
+  assert.equal(merged.events.length, 0);
+  assert.equal(merged.pillars.length, defaults.pillars.length);
+
+  assert.equal(formatCountTemplate('Upcoming Events ({count})', 7), 'Upcoming Events (7)');
+  assert.equal(formatCountTemplate('Events', 4), 'Events (4)');
+});
+
 

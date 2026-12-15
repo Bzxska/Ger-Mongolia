@@ -170,6 +170,37 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidSiteContent(data) {
+      return data.keys().hasAll(['lang', 'brand', 'headerCta', 'updatedByUid', 'updatedAt'])
+        && data.keys().hasOnly([
+          'lang', 'brand', 'headerCta', 'nav', 'hero', 'metrics',
+          'programs', 'pillars', 'tournament', 'tournamentStages',
+          'projectsPage', 'projects', 'eventsPage', 'events',
+          'miniWorkshops', 'impact', 'testimonials', 'footer',
+          'updatedByUid', 'updatedAt'
+        ])
+        && data.lang in ['en', 'mn']
+        && data.brand is string && data.brand.size() >= 1 && data.brand.size() <= 100
+        && data.headerCta is string && data.headerCta.size() >= 1 && data.headerCta.size() <= 80
+        && isValidId(data.updatedByUid)
+        && data.updatedAt is timestamp
+        && (!('nav' in data) || data.nav is map)
+        && (!('hero' in data) || data.hero is map)
+        && (!('programs' in data) || data.programs is map)
+        && (!('tournament' in data) || data.tournament is map)
+        && (!('projectsPage' in data) || data.projectsPage is map)
+        && (!('eventsPage' in data) || data.eventsPage is map)
+        && (!('impact' in data) || data.impact is map)
+        && (!('footer' in data) || data.footer is map)
+        && (!('metrics' in data) || (data.metrics is list && data.metrics.size() <= 20 && (data.metrics.size() == 0 || data.metrics[0] is map)))
+        && (!('pillars' in data) || (data.pillars is list && data.pillars.size() <= 20 && (data.pillars.size() == 0 || data.pillars[0] is map)))
+        && (!('tournamentStages' in data) || (data.tournamentStages is list && data.tournamentStages.size() <= 20 && (data.tournamentStages.size() == 0 || data.tournamentStages[0] is map)))
+        && (!('projects' in data) || (data.projects is list && data.projects.size() <= 100 && (data.projects.size() == 0 || data.projects[0] is map)))
+        && (!('events' in data) || (data.events is list && data.events.size() <= 100 && (data.events.size() == 0 || data.events[0] is map)))
+        && (!('miniWorkshops' in data) || (data.miniWorkshops is list && data.miniWorkshops.size() <= 100 && (data.miniWorkshops.size() == 0 || data.miniWorkshops[0] is map)))
+        && (!('testimonials' in data) || (data.testimonials is list && data.testimonials.size() <= 50 && (data.testimonials.size() == 0 || data.testimonials[0] is map)));
+    }
+
     // =========================================================================
     // COLLECTION 1: /pitches/{pitchId} (Public Pitches — Zero PII)
     // =========================================================================
@@ -224,11 +255,13 @@ service cloud.firestore {
               'conventionalApproach', 'reimaginedApproach', 'summary', 'updatedAt'
             ])
           )
-          // Action C: Verified organizer updates review status, grant label, or cohort
+          // Action C: Verified organizer updates pitch details, review status, grant label, or cohort
           || (
             isAdmin()
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'reviewStatus', 'grantStatus', 'cohort', 'updatedAt'
+              'title', 'founder', 'institution', 'city', 'track', 'stage',
+              'cohort', 'conventionalApproach', 'reimaginedApproach', 'summary',
+              'reviewStatus', 'grantStatus', 'updatedAt'
             ])
           )
         );
@@ -363,12 +396,17 @@ service cloud.firestore {
       allow update: if false;
 
       allow delete: if isValidId(rsvpId)
-        && isVerifiedUser()
-        && existing().userId == request.auth.uid
-        && rsvpId == existing().eventId + '_' + request.auth.uid
-        && exists(/databases/$(database)/documents/eventStats/$(existing().eventId))
-        && getAfter(/databases/$(database)/documents/eventStats/$(existing().eventId)).data.seatsTaken
-           == get(/databases/$(database)/documents/eventStats/$(existing().eventId)).data.seatsTaken - 1;
+        && (
+          isAdmin()
+          || (
+            isVerifiedUser()
+            && existing().userId == request.auth.uid
+            && rsvpId == existing().eventId + '_' + request.auth.uid
+            && exists(/databases/$(database)/documents/eventStats/$(existing().eventId))
+            && getAfter(/databases/$(database)/documents/eventStats/$(existing().eventId)).data.seatsTaken
+               == get(/databases/$(database)/documents/eventStats/$(existing().eventId)).data.seatsTaken - 1
+          )
+        );
     }
 
     // =========================================================================
@@ -409,7 +447,35 @@ service cloud.firestore {
 
       allow list: if isBootstrapAdmin() && existing().role == 'organizer';
 
-      allow write: if false;
+      allow create, update: if isValidId(userId)
+        && isBootstrapAdmin()
+        && incoming().keys().hasAll(['role'])
+        && incoming().keys().hasOnly(['role', 'label'])
+        && incoming().role == 'organizer'
+        && (!('label' in incoming()) || (incoming().label is string && incoming().label.size() <= 100));
+
+      allow delete: if isValidId(userId) && isBootstrapAdmin();
+    }
+
+    // =========================================================================
+    // COLLECTION 7: /siteContent/{langId} (Public CMS Content — Zero PII)
+    // =========================================================================
+
+    match /siteContent/{langId} {
+      allow get: if langId in ['en', 'mn'];
+      allow list: if existing().lang in ['en', 'mn'];
+
+      allow create, update: if isValidId(langId)
+        && langId in ['en', 'mn']
+        && isAdmin()
+        && isValidSiteContent(incoming())
+        && incoming().lang == langId
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isValidId(langId)
+        && langId in ['en', 'mn']
+        && isAdmin();
     }
 
     // =========================================================================

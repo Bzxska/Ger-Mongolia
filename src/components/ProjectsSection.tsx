@@ -1,6 +1,11 @@
 import { ArrowUpRight, Search, ThumbsUp, X } from 'lucide-react';
 import { getTrackLabel, UI_COPY } from '../i18n/translations';
-import type { Language, TournamentProject, TrackFilter } from '../types';
+import type {
+  Language,
+  SiteContentBundle,
+  TournamentProject,
+  TrackFilter,
+} from '../types';
 
 const TRACK_FILTERS: TrackFilter[] = [
   'All',
@@ -14,6 +19,7 @@ const TRACK_FILTERS: TrackFilter[] = [
 
 interface ProjectsSectionProps {
   lang: Language;
+  siteContent: SiteContentBundle;
   projects: TournamentProject[];
   filteredProjects: TournamentProject[];
   selectedTrack: TrackFilter;
@@ -27,6 +33,7 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({
   lang,
+  siteContent,
   projects,
   filteredProjects,
   selectedTrack,
@@ -45,13 +52,13 @@ export function ProjectsSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">
             <p className="text-xs font-mono tracking-wider uppercase text-zinc-400">
-              {t.projects.eyebrow}
+              {siteContent.projectsPage.eyebrow}
             </p>
             <h1 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-silver-gradient">
-              {t.projects.heading}
+              {siteContent.projectsPage.heading}
             </h1>
             <p className="mt-3 text-base leading-relaxed text-zinc-400">
-              {t.projects.body}
+              {siteContent.projectsPage.body}
             </p>
           </div>
 

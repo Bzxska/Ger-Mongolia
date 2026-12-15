@@ -18,6 +18,7 @@ const VALID_PAGES: readonly PageId[] = [
   'projects',
   'events',
   'impact',
+  'admin',
 ];
 
 export function parsePageFromHash(hash: string): PageId {

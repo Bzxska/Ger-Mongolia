@@ -1,20 +1,18 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check, LogIn } from 'lucide-react';
-import {
-  getLocalizedTestimonials,
-  getTrackLabel,
-  UI_COPY,
-} from '../i18n/translations';
+import { getTrackLabel, UI_COPY } from '../i18n/translations';
 import type {
   AuthUserSummary,
   Language,
   MentorApplicationInput,
+  SiteContentBundle,
   Track,
 } from '../types';
 import { validateMentorApplication } from '../utils/gerLogic';
 
 interface ImpactSectionProps {
   lang: Language;
+  siteContent: SiteContentBundle;
   user: AuthUserSummary | null;
   mentorSubmissionCount: number;
   onSignIn: () => Promise<void>;
@@ -47,6 +45,7 @@ const INITIAL_MENTOR_FORM: MentorApplicationInput = {
 
 export function ImpactSection({
   lang,
+  siteContent,
   user,
   mentorSubmissionCount,
   onSignIn,
@@ -61,7 +60,7 @@ export function ImpactSection({
   const [submittedName, setSubmittedName] = useState<string | null>(null);
 
   const t = UI_COPY[lang];
-  const testimonials = getLocalizedTestimonials(lang);
+  const testimonials = siteContent.testimonials;
 
   useEffect(() => {
     if (!user) return;
@@ -107,10 +106,10 @@ export function ImpactSection({
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12 lg:py-16">
         <div className="max-w-3xl">
           <p className="text-xs font-mono tracking-wider uppercase text-zinc-400">
-            {t.impact.eyebrow}
+            {siteContent.impact.eyebrow}
           </p>
           <h1 className="mt-3 font-serif text-3xl sm:text-4xl font-medium tracking-tight text-silver-gradient">
-            {t.impact.heading}
+            {siteContent.impact.heading}
           </h1>
         </div>
 
@@ -144,13 +143,13 @@ export function ImpactSection({
         <div className="mt-16 pt-14 border-t border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-4">
             <p className="text-xs font-mono tracking-wider uppercase text-zinc-400">
-              {t.impact.mentorEyebrow}
+              {siteContent.impact.mentorEyebrow}
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-medium text-white">
-              {t.impact.mentorHeading}
+              {siteContent.impact.mentorHeading}
             </h2>
             <p className="text-sm leading-relaxed text-zinc-400">
-              {t.impact.mentorBody}
+              {siteContent.impact.mentorBody}
             </p>
             <dl className="pt-4 border-t border-white/10 grid grid-cols-2 gap-6">
               <div>
@@ -158,7 +157,7 @@ export function ImpactSection({
                   {t.impact.activeMentors}
                 </dt>
                 <dd className="mt-1 font-mono text-2xl font-medium text-white tabular-nums">
-                  {42 + mentorSubmissionCount}
+                  {siteContent.impact.activeMentorsBase + mentorSubmissionCount}
                 </dd>
               </div>
               <div>
@@ -166,7 +165,7 @@ export function ImpactSection({
                   {t.impact.partnerAimags}
                 </dt>
                 <dd className="mt-1 font-mono text-2xl font-medium text-white tabular-nums">
-                  6
+                  {siteContent.impact.partnerAimagsCount}
                 </dd>
               </div>
             </dl>
@@ -374,7 +373,7 @@ export function ImpactSection({
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <p className="text-xs text-zinc-500">{t.impact.footerNote}</p>
+                  <p className="text-xs text-zinc-500">{siteContent.impact.footerNote}</p>
                   <button
                     type="submit"
                     disabled={submitting}

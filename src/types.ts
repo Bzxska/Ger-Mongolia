@@ -6,7 +6,8 @@ export type PageId =
   | 'tournament'
   | 'projects'
   | 'events'
-  | 'impact';
+  | 'impact'
+  | 'admin';
 
 export type Track =
   | 'Education & Youth Development'
@@ -189,3 +190,109 @@ export interface AuthUserSummary {
   emailVerified: boolean;
   photoURL: string | null;
 }
+
+export interface ImpactMetric {
+  value: string;
+  label: string;
+  context: string;
+}
+
+export interface TournamentStage {
+  step: string;
+  title: string;
+  timeline: string;
+  description: string;
+}
+
+export interface TrajectoryNode {
+  id: PageId;
+  index: string;
+  title: string;
+  summary: string;
+}
+
+export interface AdminRecord {
+  uid: string;
+  role: 'organizer';
+  label?: string;
+}
+
+export interface SiteContentBundle {
+  lang: Language;
+  brand: string;
+  headerCta: string;
+  nav: Record<Exclude<PageId, 'admin'>, string>;
+  hero: {
+    eyebrow: string;
+    headline: string;
+    body: string;
+    primaryCta: string;
+    secondaryCtaLabel: string;
+    trajectoryCaption: string;
+    exploreEyebrow: string;
+    exploreHeading: string;
+    photoCaption: string;
+    heroImage: string;
+    trajectoryNodes: TrajectoryNode[];
+  };
+  metrics: ImpactMetric[];
+  programs: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    triptychCaptions: string[];
+    miniWorkshopsEyebrow: string;
+    miniWorkshopsHeading: string;
+    miniWorkshopsBody: string;
+  };
+  pillars: ProgramPillar[];
+  tournament: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    cta: string;
+    featuredLabel: string;
+    conventionalLabel: string;
+    reimaginedLabel: string;
+    exploreAllSub: string;
+    openDirectory: string;
+    featuredProjectId: string;
+  };
+  tournamentStages: TournamentStage[];
+  projectsPage: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+  };
+  projects: TournamentProject[];
+  eventsPage: {
+    eyebrow: string;
+    heading: string;
+    miniWorkshopsCallout: string;
+    miniWorkshopsLink: string;
+  };
+  events: GerEvent[];
+  miniWorkshops: MiniWorkshop[];
+  impact: {
+    eyebrow: string;
+    heading: string;
+    mentorEyebrow: string;
+    mentorHeading: string;
+    mentorBody: string;
+    activeMentorsBase: number;
+    partnerAimagsCount: number;
+    footerNote: string;
+  };
+  testimonials: Testimonial[];
+  footer: {
+    description: string;
+    cohortHeading: string;
+    cohortBody: string;
+    cohortCta: string;
+    copyright: string;
+    cities: string;
+  };
+  updatedAtMs?: number;
+  updatedByUid?: string;
+}
+
