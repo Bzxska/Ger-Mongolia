@@ -83,15 +83,15 @@ test('bilingual seed content preserves exact item counts and IDs across EN and M
 });
 
 test('filterProjects narrows by track and search keyword across conventional/reimagined approaches', () => {
-  const educationOnly = filterProjects(INITIAL_PROJECTS, 'Education', '');
+  const educationOnly = filterProjects(INITIAL_PROJECTS, 'Education & Youth Development', '');
   assert.equal(educationOnly.length, 2);
-  assert.ok(educationOnly.every((p) => p.track === 'Education'));
+  assert.ok(educationOnly.every((p) => p.track === 'Education & Youth Development'));
 
   const socraticMatch = filterProjects(INITIAL_PROJECTS, 'All', 'socratic');
   assert.equal(socraticMatch.length, 1);
   assert.equal(socraticMatch[0].title, 'Nomad Studio Learning Lab');
 
-  const noMatch = filterProjects(INITIAL_PROJECTS, 'Engineering', 'bakery');
+  const noMatch = filterProjects(INITIAL_PROJECTS, 'Technology & Innovation', 'bakery');
   assert.equal(noMatch.length, 0);
 });
 
@@ -102,7 +102,7 @@ test('validatePitchSubmission enforces blueprint length bounds in both English a
       founder: 'A',
       institution: '',
       city: '',
-      track: 'Education',
+      track: 'Education & Youth Development',
       stage: 'Running Pilot',
       conventionalApproach: 'Too short',
       reimaginedApproach: 'Also short',
@@ -126,7 +126,7 @@ test('validatePitchSubmission enforces blueprint length bounds in both English a
       founder: 'B',
       institution: '',
       city: '',
-      track: 'Education',
+      track: 'Education & Youth Development',
       stage: 'Running Pilot',
       conventionalApproach: 'Богино',
       reimaginedApproach: 'Бас богино',
@@ -143,7 +143,7 @@ test('validatePitchSubmission enforces blueprint length bounds in both English a
       founder: 'Temuulen B.',
       institution: 'National University of Mongolia',
       city: 'Ulaanbaatar',
-      track: 'Education',
+      track: 'Education & Youth Development',
       stage: 'Running Pilot',
       conventionalApproach:
         'Traditional academies lecture syntax slides without letting students build real software.',
@@ -165,7 +165,7 @@ test('createProjectEntry and generatePitchSlugId produce valid Firestore-safe ID
       founder: '  Bayar Bold  ',
       institution: 'MUST',
       city: 'Darkhan',
-      track: 'Education',
+      track: 'Education & Youth Development',
       stage: 'Idea & Prototype',
       conventionalApproach: 'Lecture-heavy prep centers with large rooms.',
       reimaginedApproach: 'Hands-on peer workshop pods with open critique sessions.',
@@ -254,7 +254,7 @@ test('validateMentorApplication validates required mentor/speaker fields in EN a
       fullName: '',
       email: 'nope',
       organization: '',
-      expertise: 'Software',
+      expertise: 'Technology & Innovation',
       contributionType: 'Speaker Series',
       note: 'Hi',
     },
@@ -271,7 +271,7 @@ test('validateMentorApplication validates required mentor/speaker fields in EN a
       fullName: 'Erdenechimeg T.',
       email: 'erdene@tech.mn',
       organization: 'Steppe Cloud',
-      expertise: 'Software',
+      expertise: 'Technology & Innovation',
       contributionType: 'Weekly Office Hours',
       note: 'Happy to host weekly software architecture reviews for Cohort 05.',
     },
@@ -297,9 +297,9 @@ test('mini workshops filter by track, merge live stats, and maintain EN/MN parit
   assert.ok(enWorkshops.every((w) => w.speakerPhoto.endsWith('.jpg') && w.organizer.length > 0));
 
   assert.equal(filterMiniWorkshops(enWorkshops, 'All').length, 4);
-  const softwareOnly = filterMiniWorkshops(enWorkshops, 'Software');
-  assert.equal(softwareOnly.length, 1);
-  assert.equal(softwareOnly[0].id, 'ws-mongolian-webapp');
+  const techOnly = filterMiniWorkshops(enWorkshops, 'Technology & Innovation');
+  assert.equal(techOnly.length, 2);
+  assert.ok(techOnly.some((w) => w.id === 'ws-mongolian-webapp'));
 
   const merged = mergeEventsWithLiveStats(enWorkshops, {
     'ws-arduino-sensor': {

@@ -38,7 +38,7 @@ export const UI_COPY = {
       events: 'Events',
       impact: 'Impact',
     } as Record<PageId, string>,
-    submitPitchCta: 'Submit a Pitch',
+    headerCta: 'Reserve a Seat',
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
     dismissNotice: 'Dismiss notification',
@@ -52,11 +52,13 @@ export const UI_COPY = {
     },
     tracks: {
       All: 'All',
-      Education: 'Education',
-      Business: 'Business',
-      Engineering: 'Engineering',
-      Software: 'Software',
-      'Social Impact': 'Social Impact',
+      'Education & Youth Development': 'Education & Youth Development',
+      'Business & Economic Empowerment': 'Business & Economic Empowerment',
+      'Policy, Governance & Civic Engagement':
+        'Policy, Governance & Civic Engagement',
+      'Technology & Innovation': 'Technology & Innovation',
+      'Environment & Sustainability': 'Environment & Sustainability',
+      'Health & Community Well-being': 'Health & Community Well-being',
     } as Record<TrackFilter, string>,
     stages: {
       'Idea & Prototype': 'Idea & Prototype',
@@ -94,60 +96,80 @@ export const UI_COPY = {
     hero: {
       eyebrow: 'Ulaanbaatar, Mongolia · Youth Education & Venture NGO',
       headline: 'Where Mongolia’s next generation builds ideas that last.',
-      body: 'Ger Mongolia runs open speaker series, engineering and software labs, and social impact competitions for students across Mongolia—anchored by Ger Foundry, our Y-Combinator-style tournament where student teams pitch and test reimagined ventures from education centers to clean hardware.',
-      primaryCta: 'Enter the 2026 Tournament',
-      secondaryCta: (count: number) => `View Upcoming Events (${count})`,
+      body: 'Open speaker series, applied engineering labs, and Ger Foundry—our Y-Combinator-style cohort where students across Mongolia reimagine education, civic tools, and clean hardware from first principles.',
+      primaryCta: 'Explore Six Pillars',
+      secondaryCta: (count: number) => `Upcoming Events (${count})`,
+      trajectoryCaption:
+        'Select any milestone along the Ger Mongolia cohort curve to enter directly.',
       photoCaption:
         'Cohort 04 student founders preparing prototypes during weekly office hours at Ger Innovation Hall, Ulaanbaatar.',
-      exploreEyebrow: 'Explore Ger Mongolia',
-      exploreHeading: 'Jump directly into programs, pitches, or upcoming events.',
+      exploreEyebrow: 'Ger Innovation Hall',
+      exploreHeading: 'From first-principles classrooms to shipped community ventures.',
       directorySummary: (projects: number, events: number) =>
-        `${projects} active student pitches · ${events} open events`,
-      destinations: [
+        `${projects} cohort projects · ${events} upcoming events`,
+      trajectoryNodes: [
         {
           id: 'programs' as PageId,
-          index: '01',
-          title: 'Educational Pillars',
-          description:
-            'Hands-on tracks in Business, Engineering, Software, and Social Impact mentored by local operators.',
-          cta: 'Explore Programs',
+          index: '01.',
+          title: 'Six Pillars',
+          summary:
+            'Open-admission tracks across education, business, civic policy, technology, environment, and health.',
         },
         {
           id: 'tournament' as PageId,
-          index: '02',
-          title: 'Ger Foundry Tournament',
-          description:
-            'Our Y-Combinator-style 11-week cohort where students pitch reimagined ventures—including Nomad Studio Learning Lab.',
-          cta: 'View Tournament Format',
+          index: '02.',
+          title: 'Ger Foundry',
+          summary:
+            '11-week Y-Combinator-style student cohort tackling everyday institutions from first principles.',
         },
         {
           id: 'projects' as PageId,
-          index: '03',
-          title: 'Cohort Pitch Directory',
-          description:
-            'Browse student-led ideas and operating organizations by track, inspect pitch briefs, and endorse finalists.',
-          cta: 'Browse Student Pitches',
+          index: '03.',
+          title: 'Project Archive',
+          summary:
+            'Inspect student-built prototypes and operating organizations across Mongolia and endorse finalists.',
         },
         {
           id: 'events' as PageId,
-          index: '04',
-          title: 'Speaker Series & Labs',
-          description:
-            'Reserve free youth seats for upcoming Ulaanbaatar and Darkhan fireside talks, weekend labs, and Demo Day.',
-          cta: 'See Event Schedule',
+          index: '04.',
+          title: 'Speaker & Labs',
+          summary:
+            'Free admission fireside talks, weekend hardware sprints, and Demo Day across Ulaanbaatar and Darkhan.',
+        },
+        {
+          id: 'impact' as PageId,
+          index: '05.',
+          title: 'Mentor Network',
+          summary:
+            'Concrete founder outcomes and open speaker, judge, and office-hour applications.',
         },
       ],
     },
     programs: {
       eyebrow: 'Educational Pillars · Open Admission Programs',
-      heading: 'Four disciplines built around practical work, not passive lectures.',
-      body: 'Every Ger Mongolia workshop, speaker series, and weekend lab pairs students with practicing engineers, founders, and educators so theory turns into shipped projects.',
+      heading: 'Six essential pillars built around practical work, not passive lectures.',
+      body: 'Every Ger Mongolia workshop, speaker series, and weekend lab pairs students with practicing engineers, founders, policy fellows, and educators so theory turns into shipped community outcomes.',
+      focusLabel: 'Focus',
+      bestForLabel: 'Best for',
+      initiativesLabel: 'Key initiatives',
+      triptych: [
+        {
+          caption: '01 · Small-group seminars & youth mentorship studios',
+        },
+        {
+          caption: '02 · Open founder forums & civic policy dialogues',
+        },
+        {
+          caption: '03 · Applied engineering, clean tech & community build labs',
+        },
+      ],
       seeProjectsByTrack: {
-        Business: 'See Business Projects',
-        Engineering: 'See Engineering Projects',
-        Software: 'See Software Projects',
-        'Social Impact': 'See Impact Projects',
-        Education: 'See Education Projects',
+        'Education & Youth Development': 'See Education Projects',
+        'Business & Economic Empowerment': 'See Business Projects',
+        'Policy, Governance & Civic Engagement': 'See Policy Projects',
+        'Technology & Innovation': 'See Tech Projects',
+        'Environment & Sustainability': 'See Environment Projects',
+        'Health & Community Well-being': 'See Health Projects',
       } as Record<Track, string>,
       miniWorkshops: {
         eyebrow: 'Mini Workshops · Live Practical Sessions · Seat Registration',
@@ -172,37 +194,36 @@ export const UI_COPY = {
       heading:
         'Ger Foundry: Pitch an existing problem, reimagined from first principles.',
       body: 'Students do not need to invent an unfamiliar industry to enter. Some of our strongest finalists take an everyday institution—like an education center, rural supply co-op, or civic tool—and completely rethink its content, teaching style, or delivery economics.',
-      cta: 'Submit Your Cohort 05 Pitch',
+      cta: 'Browse Cohort Projects',
       featuredLabel: 'Featured Tournament Case Study',
       foundedBy: 'Founded by',
       conventionalLabel: 'The Conventional Education Center',
       reimaginedLabel: 'The Reimagined Approach',
-      readBrief: 'Read Full Pitch Brief',
+      readBrief: 'Read Full Case Brief',
       exploreAll: (count: number) =>
-        `Explore all ${count} cohort finalists and live student pitches`,
+        `Explore all ${count} cohort finalists and live student projects`,
       exploreAllSub:
-        'Filter by Education, Business, Engineering, Software, or Social Impact and endorse student teams.',
-      openDirectory: 'Open Pitch Directory',
+        'Filter across all six program pillars and endorse student-led teams.',
+      openDirectory: 'Open Project Directory',
     },
     projects: {
-      eyebrow: 'Student Cohort Archive · Live Submissions',
-      heading: 'Tournament Pitch Directory',
+      eyebrow: 'Student Cohort Archive · 2025–2026',
+      heading: 'Cohort Project Directory',
       body: 'Review student ventures and community initiatives across Mongolia—each explaining how its content, engineering, or delivery style improves on the conventional model.',
       showingPrefix: 'Showing',
       of: 'of',
-      studentPitches: 'student pitches',
-      addPitch: 'Add Your Pitch',
+      studentPitches: 'student projects',
       searchPlaceholder: 'Search title, founder, or approach...',
       clearSearch: 'Clear search query',
-      emptyHeading: 'No student pitches match your current filter.',
+      emptyHeading: 'No student projects match your current filter.',
       emptyBody:
-        'Try clearing your search term, switching tracks, or submitting a new project idea.',
+        'Try clearing your search term or switching to another educational pillar.',
       resetFilters: 'Reset Filters',
       differentApproach: 'Different approach',
-      inspectBrief: 'Inspect Pitch Brief',
+      inspectBrief: 'Inspect Project Brief',
       endorse: 'Endorse',
       endorsed: 'Endorsed',
-      communitySubmission: 'Live Submission',
+      communitySubmission: 'Cohort Entry',
     },
     events: {
       eyebrow: 'Winter 2026 – Spring 2027 Schedule · Free Youth Admission',
@@ -341,13 +362,14 @@ export const UI_COPY = {
         { id: 'home' as PageId, label: 'Home Overview' },
         { id: 'programs' as PageId, label: 'Educational Pillars' },
         { id: 'tournament' as PageId, label: 'Ger Foundry Tournament' },
-        { id: 'projects' as PageId, label: 'Cohort Pitch Directory' },
+        { id: 'projects' as PageId, label: 'Cohort Project Directory' },
         { id: 'events' as PageId, label: 'Speaker Series & Labs' },
         { id: 'impact' as PageId, label: 'Community Impact & Mentors' },
       ],
-      cohortHeading: 'Cohort 05 Cycle',
+      cohortHeading: 'Open Youth Sessions',
       cohortBody:
-        'Applications are open for high-school and university student teams across all 21 Mongolian aimags.',
+        'Free speaker talks, mini workshops, and community demos open to students across all 21 Mongolian aimags.',
+      cohortCta: 'See Upcoming Events',
       copyright:
         '© 2026 Ger Mongolia NGO · Registered Non-Profit Youth Organization',
       cities: 'Ulaanbaatar · Darkhan · Erdenet',
@@ -368,7 +390,7 @@ export const UI_COPY = {
       events: 'Эвент',
       impact: 'Нөлөөлөл',
     } as Record<PageId, string>,
-    submitPitchCta: 'Төсөл илгээх',
+    headerCta: 'Суудал захиалах',
     openMenu: 'Цэс нээх',
     closeMenu: 'Цэс хаах',
     dismissNotice: 'Мэдэгдэл хаах',
@@ -382,11 +404,14 @@ export const UI_COPY = {
     },
     tracks: {
       All: 'Бүгд',
-      Education: 'Боловсрол',
-      Business: 'Бизнес',
-      Engineering: 'Инженерчлэл',
-      Software: 'Программ хангамж',
-      'Social Impact': 'Нийгмийн нөлөөлөл',
+      'Education & Youth Development': 'Боловсрол ба залуучуудын хөгжил',
+      'Business & Economic Empowerment':
+        'Бизнес ба эдийн засгийн чадавхжуулалт',
+      'Policy, Governance & Civic Engagement':
+        'Бодлого, засаглал ба иргэний оролцоо',
+      'Technology & Innovation': 'Технологи ба инновац',
+      'Environment & Sustainability': 'Байгаль орчин ба тогтвортой хөгжил',
+      'Health & Community Well-being': 'Эрүүл мэнд ба олон нийтийн сайн сайхан',
     } as Record<TrackFilter, string>,
     stages: {
       'Idea & Prototype': 'Санаа ба туршилтын загвар',
@@ -424,60 +449,80 @@ export const UI_COPY = {
     hero: {
       eyebrow: 'Улаанбаатар, Монгол · Залуучуудын боловсрол, санаачилгын ТББ',
       headline: 'Монголын шинэ үе удаан орших санаагаа энд бүтээнэ.',
-      body: 'Гэр Монгол нь оюутан, сурагчдад зориулсан нээлттэй илтгэлийн цуврал, инженерчлэл ба программ хангамжийн лаб, нийгмийн нөлөөллийн уралдаанууд зохион байгуулдаг. Гол цөм нь Y-Combinator загварын «Гэр Фаундри» тэмцээн бөгөөд сурагчид сургалтын төвөөс эхлээд цэвэр технологийн төхөөрөмж хүртэл шинэ арга барилаар шийдсэн санаагаа танилцуулдаг.',
-      primaryCta: '2026 оны тэмцээнд оролцох',
-      secondaryCta: (count: number) => `Удахгүй болох эвентүүд (${count})`,
+      body: 'Нээлттэй илтгэлийн цуврал, хэрэглээний инженерчлэлийн лаб болон Y-Combinator загварын «Гэр Фаундри» хөтөлбөрөөр дамжуулан Монголын оюутан сурагчид боловсрол, иргэний шийдэл, цэвэр технологийг үндсээс нь шинээр бүтээдэг.',
+      primaryCta: 'Зургаан чиглэлтэй танилцах',
+      secondaryCta: (count: number) => `Удахгүй болох эвент (${count})`,
+      trajectoryCaption:
+        'Хөтөлбөрийн давалгааны аль ч зангилааг дарж тухайн хэсэг рүү шууд орно уу.',
       photoCaption:
         '4-р ээлжийн оюутан багууд Улаанбаатарын Гэр Инновацын Танхимд долоо хоногийн ментор уулзалтын үеэр туршилтын загвараа бэлдэж буй нь.',
-      exploreEyebrow: 'Гэр Монголтой танилцах',
-      exploreHeading: 'Хөтөлбөр, төслийн сан эсвэл эвент рүү шууд шилжих.',
+      exploreEyebrow: 'Гэр Инновацын Танхим',
+      exploreHeading: 'Анхдагч санаанаас бодит олон нийтийн бүтээл хүртэл.',
       directorySummary: (projects: number, events: number) =>
-        `Идэвхтэй ${projects} оюутны төсөл · Нээлттэй ${events} эвент`,
-      destinations: [
+        `Нийт ${projects} оюутны төсөл · Нээлттэй ${events} эвент`,
+      trajectoryNodes: [
         {
           id: 'programs' as PageId,
-          index: '01',
-          title: 'Боловсролын чиглэлүүд',
-          description:
-            'Бизнес, инженерчлэл, программ хангамж, нийгмийн нөлөөллийн практик хөтөлбөрүүд.',
-          cta: 'Хөтөлбөр үзэх',
+          index: '01.',
+          title: 'Зургаан чиглэл',
+          summary:
+            'Боловсрол, бизнес, иргэний бодлого, технологи, байгаль орчин, эрүүл мэндийн нээлттэй хөтөлбөр.',
         },
         {
           id: 'tournament' as PageId,
-          index: '02',
-          title: 'Гэр Фаундри тэмцээн',
-          description:
-            'Y-Combinator загварын 11 долоо хоногийн хурдасгуур ба «Номад Студио» сургалтын төвийн жишээ.',
-          cta: 'Тэмцээний бүтэц үзэх',
+          index: '02.',
+          title: 'Гэр Фаундри',
+          summary:
+            'Энгийн асуудлыг үндсээс нь шинээр шийдэх Y-Combinator загварын 11 долоо хоногийн хурдасгуур.',
         },
         {
           id: 'projects' as PageId,
-          index: '03',
-          title: 'Оролцогч төслийн сан',
-          description:
-            'Оюутнуудын шинэ санаа, ажиллаж буй байгууллагуудыг чиглэлээр шүүж, дэмжлэг өгөх.',
-          cta: 'Төслүүдийг үзэх',
+          index: '03.',
+          title: 'Төслийн сан',
+          summary:
+            'Монгол даяарх оюутны санаачилга, ажиллаж буй байгууллагуудыг үзэж дэмжлэг өгөх.',
         },
         {
           id: 'events' as PageId,
-          index: '04',
-          title: 'Илтгэл ба практик лаб',
-          description:
-            'Улаанбаатар, Дарханд болох нээлттэй уулзалт, амралтын өдрийн лаб, Demo Day-д үнэ төлбөргүй суудал захиалах.',
-          cta: 'Хуваарь харах',
+          index: '04.',
+          title: 'Илтгэл ба лаб',
+          summary:
+            'Улаанбаатар, Дарханд болох нээлттэй уулзалт, амралтын өдрийн лаб, Demo Day.',
+        },
+        {
+          id: 'impact' as PageId,
+          index: '05.',
+          title: 'Ментор сүлжээ',
+          summary:
+            'Бодит үр дүн ба илтгэгч, шүүгч, зөвлөх ментороор нэгдэх бүртгэл.',
         },
       ],
     },
     programs: {
       eyebrow: 'Боловсролын чиглэлүүд · Нээлттэй элсэлт',
-      heading: 'Идэвхгүй лекц биш, бодит бүтээл дээр тулгуурласан дөрвөн чиглэл.',
-      body: 'Гэр Монголын сургалт, илтгэл, амралтын өдрийн лаб бүр оюутан сурагчдыг салбартаа ажиллаж буй инженер, үүсгэн байгуулагч, багш нартай холбож онолыг бодит бүтээл болгодог.',
+      heading: 'Бодит ажил, хэрэгжүүлэлт дээр суурилсан зургаан гол чиглэл.',
+      body: 'Гэр Монголын сургалт, илтгэл, амралтын өдрийн лаб бүр оюутан сурагчдыг салбартаа ажиллаж буй инженер, үүсгэн байгуулагч, бодлогын судлаач, багш нартай холбож онолыг бодит бүтээл болгодог.',
+      focusLabel: 'Гол чиглэл',
+      bestForLabel: 'Тохиромжтой хүрээ',
+      initiativesLabel: 'Гол үйл ажиллагаа',
+      triptych: [
+        {
+          caption: '01 · Жижиг бүлгийн семинар ба залуучуудын менторшип студи',
+        },
+        {
+          caption: '02 · Нээлттэй илтгэлийн форум ба бодлогын хэлэлцүүлэг',
+        },
+        {
+          caption: '03 · Инженерчлэл, ногоон технологи ба практик лаб',
+        },
+      ],
       seeProjectsByTrack: {
-        Business: 'Бизнесийн төслүүд үзэх',
-        Engineering: 'Инженерчлэлийн төслүүд үзэх',
-        Software: 'Программын төслүүд үзэх',
-        'Social Impact': 'Нийгмийн нөлөөллийн төслүүд',
-        Education: 'Боловсролын төслүүд үзэх',
+        'Education & Youth Development': 'Боловсролын төслүүд үзэх',
+        'Business & Economic Empowerment': 'Бизнесийн төслүүд үзэх',
+        'Policy, Governance & Civic Engagement': 'Бодлогын төслүүд үзэх',
+        'Technology & Innovation': 'Технологийн төслүүд үзэх',
+        'Environment & Sustainability': 'Байгаль орчны төслүүд үзэх',
+        'Health & Community Well-being': 'Эрүүл мэндийн төслүүд үзэх',
       } as Record<Track, string>,
       miniWorkshops: {
         eyebrow: 'Богино воркшопууд · Биечлэн оролцох дадлага · Суудлын бүртгэл',
@@ -502,7 +547,7 @@ export const UI_COPY = {
       heading:
         'Гэр Фаундри: Байгаа асуудлыг үндсээс нь өөр арга барилаар шийд.',
       body: 'Оролцохын тулд цоо шинэ салбар зохиох албагүй. Бидний шилдэг финалистууд сургалтын төв, хөдөөгийн хоршоо эсвэл иргэний үйлчилгээ зэрэг энгийн салбарыг агуулга, заах хэв маяг, хүргэлтийн бүтцээр нь шинэчилдэг.',
-      cta: '5-р ээлжид төсөл илгээх',
+      cta: 'Төслүүдтэй танилцах',
       featuredLabel: 'Онцлох тэмцээний жишээ',
       foundedBy: 'Үүсгэн байгуулагч:',
       conventionalLabel: 'Уламжлалт сургалтын төвийн загвар',
@@ -511,28 +556,27 @@ export const UI_COPY = {
       exploreAll: (count: number) =>
         `Нийт ${count} финалист болон шинэ оюутны төсөлтэй танилцах`,
       exploreAllSub:
-        'Боловсрол, Бизнес, Инженерчлэл, Программ, Нийгмийн нөлөөллөөр шүүж оюутны багуудыг дэмжээрэй.',
+        'Зургаан үндсэн хөтөлбөрийн чиглэлээр шүүж, оюутны багуудыг дэмжээрэй.',
       openDirectory: 'Төслийн сан нээх',
     },
     projects: {
-      eyebrow: 'Оюутны төслийн архив · Шууд бүртгэл',
+      eyebrow: 'Оюутны төслийн архив · 2025–2026',
       heading: 'Тэмцээний төслийн сан',
       body: 'Монгол даяарх оюутнуудын санаачилга, төслүүдийг судалж, уламжлалт загвараас агуулга, инженерчлэл эсвэл заах арга барилаараа хэрхэн ялгарч буйг харьцуулж үзээрэй.',
       showingPrefix: 'Нийт',
       of: '-аас',
       studentPitches: 'төсөл харагдаж байна',
-      addPitch: 'Төсөл нэмэх',
       searchPlaceholder: 'Нэр, санаачлагч эсвэл арга барилаар хайх...',
       clearSearch: 'Хайлтыг цэвэрлэх',
       emptyHeading: 'Таны шүүлтүүрт тохирох төсөл олдсонгүй.',
       emptyBody:
-        'Хайлтын үгээ цэвэрлэх, өөр чиглэл сонгох эсвэл шинэ төслийн санаагаа илгээж үзнэ үү.',
+        'Хайлтын үгээ цэвэрлэх эсвэл өөр боловсролын чиглэл сонгож үзнэ үү.',
       resetFilters: 'Шүүлтүүр цэвэрлэх',
       differentApproach: 'Ялгарах арга барил',
       inspectBrief: 'Дэлгэрэнгүй үзэх',
       endorse: 'Дэмжих',
       endorsed: 'Дэмжсэн',
-      communitySubmission: 'Шинэ бүртгэл',
+      communitySubmission: 'Ээлжийн төсөл',
     },
     events: {
       eyebrow: '2026 өвөл – 2027 хаврын хуваарь · Залуучуудад үнэ төлбөргүй',
@@ -677,9 +721,10 @@ export const UI_COPY = {
         { id: 'events' as PageId, label: 'Илтгэл ба практик лаб' },
         { id: 'impact' as PageId, label: 'Нөлөөлөл ба менторууд' },
       ],
-      cohortHeading: '5-р ээлжийн бүртгэл',
+      cohortHeading: 'Нээлттэй уулзалтууд',
       cohortBody:
-        'Монгол Улсын 21 аймгийн ахлах анги болон их сургуулийн оюутны багуудад бүртгэл нээлттэй.',
+        'Монгол Улсын 21 аймгийн оюутан, сурагчдад үнэ төлбөргүй илтгэл, богино воркшоп болон олон нийтийн өдөрлөг.',
+      cohortCta: 'Эвентийн хуваарь харах',
       copyright:
         '© 2026 Гэр Монгол ТББ · Залуучуудын ашгийн бус боловсролын байгууллага',
       cities: 'Улаанбаатар · Дархан · Эрдэнэт',
@@ -723,51 +768,99 @@ export function getLocalizedPillars(lang: Language): ProgramPillar[] {
   return [
     {
       ...PROGRAM_PILLARS[0],
-      title: 'Бизнес ба Венчур стратеги',
+      title: 'Боловсрол ба залуучуудын хөгжил',
+      focus:
+        'Академик дэмжлэг, тэтгэлэг, бичиг үсгийн хөтөлбөр, менторшип ба ур чадвар хөгжүүлэх воркшопууд.',
+      bestFor:
+        'Оюутан сурагчид, сургууль болон насан туршийн суралцагчдад чиглэсэн хөтөлбөрүүд.',
       summary:
-        'Тогтвортой байгууллага бодитоор хэрхэн ажилладгийг суралцана: үнийн бодлого, Монголын хэрэглэгчидтэй хийх хээрийн ярилцлага, санхүүгийн тооцоолол болон итгэл төрүүлэх танилцуулга.',
+        'Оюутан сурагчид, сургууль болон насан туршийн суралцагчдад зориулсан академик дэмжлэг, тэтгэлэг, бичиг үсэг, менторшип болон ур чадвар хөгжүүлэх воркшопууд.',
       deliverables: [
-        'Дотоодын бизнес эрхлэгчдийн сар бүрийн задаргаа уулзалт',
-        'Нэгжийн эдийн засаг ба тэтгэлэгт бэлтгэх клиник',
-        'Хээрийн туршилт дээр суурилсан кейс тэмцээн',
+        'Сократ хэлэлцүүлэг ба үе тэнгийн туслалцааны бүлгэм',
+        'Залуучуудын тэтгэлэг ба академик менторшип хөтөлбөр',
+        'Практик ур чадвар олгох амралтын өдрийн воркшопууд',
       ],
-      annualCadence: 'Жилд 12 удаа · Ахлах анги ба их сургуулийн багуудад нээлттэй',
+      annualCadence: 'Жилд 14 хөтөлбөр · Сурагч ба багш нарт нээлттэй',
     },
     {
       ...PROGRAM_PILLARS[1],
-      title: 'Инженерчлэл ба Техник лаб',
+      title: 'Бизнес ба эдийн засгийн чадавхжуулалт',
+      focus:
+        'Бизнес эрхлэлтийн сургалт, санхүүгийн мэдлэг, бичил тэтгэлэг, ажил мэргэжлийн бэлтгэл ба стартап хурдасгуур.',
+      bestFor:
+        'Хувь хүмүүст тогтвортой амьжиргаа бүтээх эсвэл орон нутгийн жижиг бизнесийг дэмжихэд тохиромжтой.',
       summary:
-        'Монголын бодит орчны сорилтод чиглэсэн бүтээлийн цикл—хүйтэн уур амьсгалын нарны халаалт, өртөг багатай агаарын PM2.5 мэдрэгч, гэр хорооллын ус шүүх шийдэл.',
+        'Тогтвортой амьжиргааг бүтээхэд туслах бизнес эрхлэлтийн сургалт, санхүүгийн мэдлэг, бичил тэтгэлэг, ажил мэргэжлийн бэлтгэл ба стартап хурдасгуур.',
       deliverables: [
-        'Электроник ба CAD менторуудтай нээлттэй ажлын цаг',
-        'Өвлийн дулаан хадгалалтын туршилтын спринт',
-        'Ажиллах загварт зориулсан эд ангийн бичил тэтгэлэг',
+        'Стартап хурдасгуур ба венчур питчийн клиникүүд',
+        'Нэгжийн эдийн засаг ба санхүүгийн боловсролын воркшоп',
+        'Залуу үүсгэн байгуулагчдад зориулсан хувьцаа шаардахгүй бичил тэтгэлэг',
       ],
-      annualCadence: 'Жилд 8 амралтын өдрийн лаб · Тоног төхөөрөмжийн дэмжлэгтэй',
+      annualCadence: 'Жилд 12 инкубаци · Шинэ бизнес эрхлэгчдэд нээлттэй',
     },
     {
       ...PROGRAM_PILLARS[2],
-      title: 'Технологи ба Программ хангамж',
+      title: 'Бодлого, засаглал ба иргэний оролцоо',
+      focus:
+        'Улс төрийн шинжлэх ухааны судалгаа, төрийн бодлогын өмгөөлөл, иргэний боловсрол, хууль эрх зүйн туслалцаа ба төрийн засаглал дахь залуучуудын манлайлал.',
+      bestFor:
+        'Системийн өөрчлөлт хийх, сонгогчдыг чадавхжуулах эсвэл ирээдүйн бодлого тодорхойлогчдыг бэлтгэхэд тохиромжтой.',
       summary:
-        'Оюутнуудыг энгийн дасгалаас хэтрүүлж бодит веб апп, монгол хэл дээрх сургалтын хэрэгсэл, иргэний нээлттэй өгөгдлийн платформ хөгжүүлэх практик лаб.',
+        'Улс төрийн шинжлэх ухааны судалгаа, төрийн бодлогын өмгөөлөл, иргэний боловсрол, хууль эрх зүйн туслалцаа болон төрийн ба олон нийтийн засаглал дахь залуучуудын манлайлал.',
       deliverables: [
-        'Full-stack архитектур ба кодын хяналтын бүлгэм',
-        'Улаанбаатарын 48 цагийн иргэний хакатон',
-        'Ахлах хөгжүүлэгчдийн долоо хоногийн ментор цаг',
+        'Орон нутгийн бодлогын судалгаа ба оюутны ажлын хэсгүүд',
+        'Иргэний боловсрол ба сонгогчдын мэдлэгийг дээшлүүлэх аян',
+        'Хууль тогтоох мэтгэлцээн ба залуучуудын нөлөөллийн чуулган',
+      ],
+      annualCadence: 'Жилд 8 бодлогын уулзалт · Иргэний феллоушип',
+    },
+    {
+      ...PROGRAM_PILLARS[3],
+      title: 'Технологи ба инновац',
+      focus:
+        'Дижитал бичиг үсэг, кодчлолын бүүткэмп, хиймэл оюун ухааны боловсрол ба технологид суурилсан нийгмийн шийдлүүд.',
+      bestFor:
+        'Дижитал ялгааг арилгах, олон нийтийн мэдээллийн хүртээмжийг шинэчлэхэд тохиромжтой.',
+      summary:
+        'Дижитал бичиг үсэг, код бичих сургалт, хиймэл оюун ухааны боловсрол болон мэдээллийн хүртээмжийг сайжруулах технологийн шийдлүүд.',
+      deliverables: [
+        'Full-stack вэб хөгжүүлэлт ба хиймэл оюун ухааны лаб',
+        '48 цагийн иргэний программ хангамж ба хакатоны спринт',
+        'Нээлттэй эх сурвалжтай монгол хэлний технологийн сан',
       ],
       annualCadence: 'Жилд 10 техникийн лаб · Анхан шатнаас бүтээгч хүртэл',
     },
     {
-      ...PROGRAM_PILLARS[3],
-      title: 'Нийгмийн нөлөөллийн төслүүд',
+      ...PROGRAM_PILLARS[4],
+      title: 'Байгаль орчин ба тогтвортой хөгжил',
+      focus:
+        'Уур амьсгалын эсрэг арга хэмжээ, байгаль хамгааллын төслүүд, тогтвортой хөдөө аж ахуй ба эко мэдлэгийн аян.',
+      bestFor:
+        'Олон нийтийн цэвэрлэгээ, ногоон эрчим хүчний сурталчилгаа эсвэл экологийн боловсролд тохиромжтой.',
       summary:
-        'Залуучуудын санаачилж удирддаг олон нийтийн төслүүд—аймгийн сургуулиудад явуулын STEM иж бүрдэл хүргэх, үе тэнгийн сургалтын хоршоо, агаарын чанарын боловсролын аян.',
+        'Уур амьсгалын өөрчлөлтийн эсрэг арга хэмжээ, байгаль хамгаалал, тогтвортой хөдөө аж ахуй, экологийн мэдлэг олгох болон ногоон эрчим хүчний сурталчилгааны аян.',
       deliverables: [
-        '6 аймгийн сургуулиудад хүрэх бүсийн тэтгэлэг',
-        'Нийтийн ашиг тустай төслийн зураглал ба үр нөлөөний хэмжилт',
-        'Орон нутгийн ТББ-уудтай шууд түншлэлийн холбоос',
+        'Хүйтэн цаг агаарын агаарын чанарын мэдрэгч угсрах лаб',
+        'Гэр хорооллын дулаалга, эрчим хүчний үр ашгийн спринт',
+        'Орон нутгийн байгаль хамгаалал ба мод тарих санаачилга',
       ],
-      annualCadence: 'Жилийн турш · 6 орон нутгийн хамтрагч аймаг',
+      annualCadence: 'Жилд 8 бүтээлийн спринт · Тоног төхөөрөмжийн тэтгэлэгтэй',
+    },
+    {
+      ...PROGRAM_PILLARS[5],
+      title: 'Эрүүл мэнд ба олон нийтийн сайн сайхан',
+      focus:
+        'Сэтгэцийн эрүүл мэндийн мэдлэг, нийгмийн эрүүл мэндийн аян, шим тэжээл ба анхан шатны тусламжийн хүртээмж.',
+      bestFor:
+        'Олон нийтэд шууд дэмжлэг үзүүлэх болон урьдчилан сэргийлэх эрүүл мэндийн боловсролд тохиромжтой.',
+      summary:
+        'Сэтгэцийн эрүүл мэндийн мэдлэг, нийгмийн эрүүл мэндийн аян, зөв хооллолт болон анхан шатны тусламж үйлчилгээний хүртээмжийг нэмэгдүүлэх шууд дэмжлэг.',
+      deliverables: [
+        'Залуучуудын сэтгэцийн эрүүл мэндийн үе тэнгийн дэмжлэгийн сүлжээ',
+        'Олон нийтийн эрүүл мэнд ба урьдчилан сэргийлэх сургалтууд',
+        'Зөв хооллолт ба эрүүл амьдралын хэв маягийн аян',
+      ],
+      annualCadence: 'Жилийн турш · Олон нийтийн түншлэлийн сүлжээ',
     },
   ];
 }

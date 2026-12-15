@@ -7,7 +7,6 @@ interface HeaderProps {
   lang: Language;
   activePage: PageId;
   onNavigate: (page: PageId) => void;
-  onOpenSubmitPitch: () => void;
 }
 
 const NAV_PAGE_IDS: PageId[] = [
@@ -18,12 +17,7 @@ const NAV_PAGE_IDS: PageId[] = [
   'impact',
 ];
 
-export function Header({
-  lang,
-  activePage,
-  onNavigate,
-  onOpenSubmitPitch,
-}: HeaderProps) {
+export function Header({ lang, activePage, onNavigate }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const t = UI_COPY[lang];
 
@@ -33,7 +27,7 @@ export function Header({
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+    <header className="sticky top-0 z-40 bg-[#050507]/80 backdrop-blur-xl border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark returning to Home */}
         <a
@@ -43,7 +37,7 @@ export function Header({
             handleNavClick('home');
           }}
           aria-current={activePage === 'home' ? 'page' : undefined}
-          className="font-serif text-xl font-semibold tracking-tight text-slate-900 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0"
+          className="font-serif text-xl font-semibold tracking-tight text-white hover:text-zinc-300 transition-colors whitespace-nowrap shrink-0"
         >
           {t.brand}
         </a>
@@ -64,10 +58,10 @@ export function Header({
                   handleNavClick(pageId);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                className={`transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b ${
                   isActive
-                    ? 'text-blue-700 border-blue-700 font-semibold'
-                    : 'text-slate-600 border-transparent hover:text-slate-950 hover:border-slate-300'
+                    ? 'text-white border-white font-semibold'
+                    : 'text-zinc-400 border-transparent hover:text-white hover:border-white/30'
                 }`}
               >
                 {t.nav[pageId]}
@@ -80,10 +74,10 @@ export function Header({
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={onOpenSubmitPitch}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={() => handleNavClick('events')}
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_24px_rgba(255,255,255,0.16)]"
           >
-            {t.submitPitchCta}
+            {t.headerCta}
           </button>
 
           <button
@@ -91,7 +85,7 @@ export function Header({
             aria-label={mobileMenuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" />
@@ -106,7 +100,7 @@ export function Header({
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-slate-200 bg-white px-6 py-4 space-y-1"
+          className="md:hidden border-t border-white/10 bg-[#08080c]/95 backdrop-blur-xl px-6 py-4 space-y-1"
         >
           <a
             href="#home"
@@ -117,8 +111,8 @@ export function Header({
             aria-current={activePage === 'home' ? 'page' : undefined}
             className={`block py-2.5 text-base font-medium ${
               activePage === 'home'
-                ? 'text-blue-700 font-semibold'
-                : 'text-slate-700 hover:text-slate-900'
+                ? 'text-white font-semibold'
+                : 'text-zinc-400 hover:text-white'
             }`}
           >
             {t.nav.home}
@@ -136,24 +130,21 @@ export function Header({
                 aria-current={isActive ? 'page' : undefined}
                 className={`block py-2.5 text-base font-medium ${
                   isActive
-                    ? 'text-blue-700 font-semibold'
-                    : 'text-slate-700 hover:text-slate-900'
+                    ? 'text-white font-semibold'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 {t.nav[pageId]}
               </a>
             );
           })}
-          <div className="pt-3 border-t border-slate-200">
+          <div className="pt-3 border-t border-white/10">
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenSubmitPitch();
-              }}
-              className="w-full py-2.5 px-4 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer"
+              onClick={() => handleNavClick('events')}
+              className="w-full py-2.5 px-4 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-colors cursor-pointer"
             >
-              {t.submitPitchCta}
+              {t.headerCta}
             </button>
           </div>
         </nav>

@@ -26,15 +26,18 @@ export function UtilityBar({
   const t = UI_COPY[lang].utility;
 
   return (
-    <div className="bg-slate-50 border-b border-slate-200">
+    <div className="bg-[#08080c] border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
         {/* Bilingual Switcher */}
         <div className="flex items-center gap-2">
-          <Globe className="w-3.5 h-3.5 text-slate-500 shrink-0" aria-hidden="true" />
+          <Globe
+            className="w-3.5 h-3.5 text-zinc-400 shrink-0"
+            aria-hidden="true"
+          />
           <div
             role="group"
             aria-label={t.languageLabel}
-            className="inline-flex items-center rounded-md border border-slate-300 bg-white overflow-hidden"
+            className="inline-flex items-center rounded-md border border-white/15 bg-white/[0.03] overflow-hidden"
           >
             <button
               type="button"
@@ -43,8 +46,8 @@ export function UtilityBar({
               data-testid="lang-en"
               className={`px-2.5 py-1 font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 lang === 'en'
-                  ? 'bg-slate-900 text-white'
-                  : 'text-slate-600 hover:text-slate-950'
+                  ? 'bg-white text-zinc-950 font-semibold'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
               English
@@ -54,10 +57,10 @@ export function UtilityBar({
               onClick={() => onChangeLang('mn')}
               aria-pressed={lang === 'mn'}
               data-testid="lang-mn"
-              className={`px-2.5 py-1 font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer border-l border-slate-200 ${
+              className={`px-2.5 py-1 font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer border-l border-white/10 ${
                 lang === 'mn'
-                  ? 'bg-slate-900 text-white'
-                  : 'text-slate-600 hover:text-slate-950'
+                  ? 'bg-white text-zinc-950 font-semibold'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
               Монгол
@@ -69,7 +72,7 @@ export function UtilityBar({
         <div className="flex items-center gap-3 flex-wrap">
           {user ? (
             <>
-              <span className="text-slate-700 font-medium truncate max-w-[200px]">
+              <span className="text-zinc-200 font-medium truncate max-w-[200px]">
                 {user.displayName || user.email}
               </span>
               {isAdmin && (
@@ -77,7 +80,7 @@ export function UtilityBar({
                   type="button"
                   onClick={onOpenOrganizerReview}
                   data-testid="open-organizer-review"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 font-semibold text-blue-800 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 font-semibold text-white bg-white/10 border border-white/25 hover:bg-white/15 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{t.organizerPanel}</span>
@@ -86,7 +89,7 @@ export function UtilityBar({
               <button
                 type="button"
                 onClick={onSignOut}
-                className="inline-flex items-center gap-1 text-slate-600 hover:text-slate-950 font-medium whitespace-nowrap shrink-0 cursor-pointer py-1"
+                className="inline-flex items-center gap-1 text-zinc-400 hover:text-white font-medium whitespace-nowrap shrink-0 cursor-pointer py-1 transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.signOut}</span>
@@ -98,7 +101,7 @@ export function UtilityBar({
               disabled={authLoading}
               onClick={onSignIn}
               data-testid="google-signin-btn"
-              className="inline-flex items-center gap-1.5 px-3 py-1 font-medium text-slate-800 bg-white border border-slate-300 hover:border-slate-900 disabled:opacity-60 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 font-medium text-zinc-100 bg-white/[0.04] border border-white/15 hover:border-white/40 hover:bg-white/[0.08] disabled:opacity-60 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{authLoading ? t.signingIn : t.signIn}</span>

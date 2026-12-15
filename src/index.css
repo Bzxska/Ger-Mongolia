@@ -9,8 +9,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: #050507;
+    color: #f4f4f5;
+    color-scheme: dark;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
@@ -23,8 +24,8 @@
 
   body {
     margin: 0;
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: #050507;
+    color: #f4f4f5;
   }
 
   h1,
@@ -39,7 +40,7 @@
   select,
   textarea {
     &:focus-visible {
-      outline: 2px solid #1d4ed8;
+      outline: 2px solid #ffffff;
       outline-offset: 2px;
     }
   }
@@ -47,4 +48,68 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.text-silver-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 52%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.obsidian-smoke {
+  background-color: #050507;
+  background-image:
+    radial-gradient(
+      62% 52% at 14% 28%,
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(161, 161, 170, 0.03) 45%,
+      transparent 74%
+    ),
+    radial-gradient(
+      48% 42% at 84% 72%,
+      rgba(228, 228, 231, 0.075) 0%,
+      rgba(113, 113, 122, 0.025) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      40% 30% at 52% 10%,
+      rgba(255, 255, 255, 0.05) 0%,
+      transparent 70%
+    );
+}
+
+.obsidian-surface {
+  position: relative;
+  background: linear-gradient(180deg, #101117 0%, #090a0e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.9);
+}
+
+.obsidian-surface-interactive {
+  position: relative;
+  background: linear-gradient(180deg, #101117 0%, #090a0e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.obsidian-surface-interactive:hover {
+  background: linear-gradient(180deg, #161720 0%, #0d0e14 100%);
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: 0 20px 50px -24px rgba(255, 255, 255, 0.12);
+}
+
+.luminous-divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
 }

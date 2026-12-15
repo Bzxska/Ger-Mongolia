@@ -9,11 +9,12 @@ export type PageId =
   | 'impact';
 
 export type Track =
-  | 'Education'
-  | 'Business'
-  | 'Engineering'
-  | 'Software'
-  | 'Social Impact';
+  | 'Education & Youth Development'
+  | 'Business & Economic Empowerment'
+  | 'Policy, Governance & Civic Engagement'
+  | 'Technology & Innovation'
+  | 'Environment & Sustainability'
+  | 'Health & Community Well-being';
 
 export type TrackFilter = 'All' | Track;
 
@@ -99,6 +100,8 @@ export interface ProgramPillar {
   index: string;
   track: Track;
   title: string;
+  focus: string;
+  bestFor: string;
   summary: string;
   deliverables: string[];
   annualCadence: string;

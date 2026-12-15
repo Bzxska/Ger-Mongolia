@@ -14,7 +14,6 @@ import {
   fetchUserEndorsedPitchIds,
   reserveEventSeatInFirestore,
   submitMentorApplicationToFirestore,
-  submitPitchToFirestore,
   subscribeToAdminContacts,
   subscribeToAdminMentorApplications,
   subscribeToAdminPitches,
@@ -40,7 +39,6 @@ import type {
   MentorStatus,
   PageId,
   PitchReviewStatus,
-  PitchSubmissionInput,
   RsvpInput,
   TournamentProject,
   Track,
@@ -64,11 +62,7 @@ import { TournamentSection } from './components/TournamentSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { EventsSection } from './components/EventsSection';
 import { ImpactSection } from './components/ImpactSection';
-import {
-  EventRsvpModal,
-  ProjectDetailModal,
-  SubmitPitchModal,
-} from './components/PitchModals';
+import { EventRsvpModal, ProjectDetailModal } from './components/PitchModals';
 import { OrganizerReviewModal } from './components/OrganizerReviewModal';
 import { Footer } from './components/Footer';
 
@@ -137,7 +131,6 @@ export default function App() {
   const [inspectedProjectId, setInspectedProjectId] = useState<string | null>(
     null
   );
-  const [isSubmitPitchOpen, setIsSubmitPitchOpen] = useState(false);
   const [activeRsvpEvent, setActiveRsvpEvent] = useState<GerEvent | null>(null);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
@@ -372,7 +365,6 @@ export default function App() {
           currentlyEndorsed
         );
       } catch {
-        // Revert optimistic update on failure
         setLiveEndorsedIds((prev) =>
           currentlyEndorsed
             ? [...prev, project.id]
@@ -384,19 +376,6 @@ export default function App() {
 
     const { nextEndorsedIds } = toggleEndorsement(seedEndorsedIds, project.id);
     setSeedEndorsedIds(nextEndorsedIds);
-  }
-
-  async function handleSubmitPitch(input: PitchSubmissionInput) {
-    if (!user) return;
-    await submitPitchToFirestore(
-      input,
-      user,
-      allProjects.map((p) => p.id)
-    );
-    setSelectedTrack('All');
-    setSearchQuery('');
-    setStatusNotice(t.notices.pitchPublished(input.title.trim()));
-    navigateToPage('projects');
   }
 
   async function handleConfirmRsvp(event: GerEvent, input: RsvpInput) {
@@ -450,7 +429,7 @@ export default function App() {
   return (
     <ErrorBoundary lang={lang}>
       <div
-        className="min-h-screen bg-white text-slate-900 flex flex-col"
+        className="min-h-screen bg-[#050507] text-zinc-100 flex flex-col"
         data-active-page={activePage}
         data-lang={lang}
       >
@@ -458,7 +437,6 @@ export default function App() {
           lang={lang}
           activePage={activePage}
           onNavigate={navigateToPage}
-          onOpenSubmitPitch={() => setIsSubmitPitchOpen(true)}
         />
 
         <main className="flex-1">
@@ -477,15 +455,15 @@ export default function App() {
             <div
               role="status"
               aria-live="polite"
-              className="bg-blue-50 border-b border-blue-200 text-blue-950"
+              className="bg-white/[0.06] backdrop-blur-md border-b border-white/15 text-zinc-100"
             >
               <div className="max-w-7xl mx-auto px-6 lg:px-8 py-3 flex items-center justify-between gap-4 text-sm">
-                <p className="font-medium">{statusNotice}</p>
+                <p className="font-medium text-zinc-100">{statusNotice}</p>
                 <button
                   type="button"
                   aria-label={t.dismissNotice}
                   onClick={() => setStatusNotice(null)}
-                  className="p-1 text-blue-800 hover:text-blue-950 cursor-pointer shrink-0"
+                  className="p-1 text-zinc-400 hover:text-white cursor-pointer shrink-0 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -499,7 +477,6 @@ export default function App() {
               projectCount={allProjects.length}
               eventCount={allEvents.length}
               onNavigate={navigateToPage}
-              onOpenSubmitPitch={() => setIsSubmitPitchOpen(true)}
             />
           )}
 
@@ -521,7 +498,6 @@ export default function App() {
               totalProjectCount={allProjects.length}
               onInspectProject={(project) => setInspectedProjectId(project.id)}
               onOpenProjectsPage={() => navigateToPage('projects')}
-              onOpenSubmitPitch={() => setIsSubmitPitchOpen(true)}
             />
           )}
 
@@ -537,7 +513,6 @@ export default function App() {
               onSearchChange={setSearchQuery}
               onInspectProject={(project) => setInspectedProjectId(project.id)}
               onToggleEndorse={(project) => void handleToggleEndorse(project)}
-              onOpenSubmitPitch={() => setIsSubmitPitchOpen(true)}
             />
           )}
 
@@ -569,7 +544,6 @@ export default function App() {
           lang={lang}
           onChangeLang={setLang}
           onNavigate={navigateToPage}
-          onOpenSubmitPitch={() => setIsSubmitPitchOpen(true)}
         />
 
         <ProjectDetailModal
@@ -582,15 +556,6 @@ export default function App() {
           }
           onClose={() => setInspectedProjectId(null)}
           onToggleEndorse={(project) => void handleToggleEndorse(project)}
-        />
-
-        <SubmitPitchModal
-          open={isSubmitPitchOpen}
-          lang={lang}
-          user={user}
-          onSignIn={handleSignIn}
-          onClose={() => setIsSubmitPitchOpen(false)}
-          onSubmitPitch={handleSubmitPitch}
         />
 
         <EventRsvpModal

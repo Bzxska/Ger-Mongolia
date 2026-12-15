@@ -36,16 +36,16 @@ export class ErrorBoundary extends Component<
     if (this.state.hasError) {
       const t = UI_COPY[this.props.lang].errorBoundary;
       return (
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-white border border-slate-200 rounded-lg p-8 space-y-4">
-            <h1 className="font-serif text-2xl font-medium text-slate-950">
+        <div className="min-h-screen bg-[#050507] obsidian-smoke flex items-center justify-center p-6">
+          <div className="max-w-md w-full obsidian-surface rounded-xl p-8 space-y-4">
+            <h1 className="font-serif text-2xl font-medium text-white">
               {t.heading}
             </h1>
-            <p className="text-sm leading-relaxed text-slate-600">{t.body}</p>
+            <p className="text-sm leading-relaxed text-zinc-400">{t.body}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer"
+              className="px-5 py-2.5 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-colors cursor-pointer"
             >
               {t.reload}
             </button>

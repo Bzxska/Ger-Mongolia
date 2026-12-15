@@ -31,7 +31,14 @@
         },
         "track": {
           "type": "string",
-          "enum": ["Education", "Business", "Engineering", "Software", "Social Impact"],
+          "enum": [
+            "Education & Youth Development",
+            "Business & Economic Empowerment",
+            "Policy, Governance & Civic Engagement",
+            "Technology & Innovation",
+            "Environment & Sustainability",
+            "Health & Community Well-being"
+          ],
           "description": "Primary tournament track."
         },
         "cohort": {
@@ -269,7 +276,14 @@
         },
         "expertise": {
           "type": "string",
-          "enum": ["Education", "Business", "Engineering", "Software", "Social Impact"]
+          "enum": [
+            "Education & Youth Development",
+            "Business & Economic Empowerment",
+            "Policy, Governance & Civic Engagement",
+            "Technology & Innovation",
+            "Environment & Sustainability",
+            "Health & Community Well-being"
+          ]
         },
         "contributionType": {
           "type": "string",

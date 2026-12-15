@@ -47,66 +47,119 @@ export const IMPACT_METRICS = [
 
 export const PROGRAM_PILLARS: ProgramPillar[] = [
   {
-    id: 'pillar-business',
+    id: 'pillar-education',
     index: '01',
-    track: 'Business',
-    title: 'Business & Venture Strategy',
+    track: 'Education & Youth Development',
+    title: 'Education & Youth Development',
+    focus:
+      'Academic support, scholarships, literacy, mentorship, and skill-building workshops.',
+    bestFor: 'Programs aimed at students, schools, or lifelong learners.',
     summary:
-      'Students learn how sustainable organizations actually run: pricing models, field interviews with real Mongolian customers, financial literacy, and clear investor communication.',
+      'Academic support, scholarships, literacy, mentorship, and skill-building workshops designed for students, schools, and lifelong learners.',
     deliverables: [
-      'Monthly founder teardowns with local operators',
-      'Unit economics & grant-readiness clinics',
-      'Case competitions judged on field validation',
+      'Socratic seminar and peer tutoring circles',
+      'Youth scholarship & academic mentoring fellowships',
+      'Practical skill-building weekend workshops',
     ],
-    annualCadence: '12 sessions / year · Open to high-school & university teams',
+    annualCadence: '14 programs / year · Open to students & educators',
+    image: ASSET_PATHS.educationSpotlight,
+    imageAlt:
+      'Young Mongolian students engaged in an interactive academic learning and mentorship session in Ulaanbaatar',
+  },
+  {
+    id: 'pillar-business',
+    index: '02',
+    track: 'Business & Economic Empowerment',
+    title: 'Business & Economic Empowerment',
+    focus:
+      'Entrepreneurship training, financial literacy, micro-grants, career readiness, and startup incubation.',
+    bestFor:
+      'Helping individuals build sustainable livelihoods or supporting local small businesses.',
+    summary:
+      'Entrepreneurship training, financial literacy, micro-grants, career readiness, and startup incubation helping individuals build sustainable livelihoods.',
+    deliverables: [
+      'Startup incubation and venture pitch clinics',
+      'Unit economics & financial literacy workshops',
+      'Equity-free micro-grants for youth founders',
+    ],
+    annualCadence: '12 incubations / year · Open to aspiring founders',
     image: ASSET_PATHS.speakerHall,
     imageAlt:
-      'A Mongolian founder speaking on stage during a Ger Mongolia youth speaker series while students take notes',
+      'A Mongolian founder speaking on stage during a Ger Mongolia youth economic seminar while attendees take notes',
   },
   {
-    id: 'pillar-engineering',
-    index: '02',
-    track: 'Engineering',
-    title: 'Engineering & Hardware Labs',
-    summary:
-      'Hands-on prototyping cycles focused on Mongolia’s physical challenges—cold-climate solar heating, low-cost particulate air sensors, and water filtration for peri-urban ger districts.',
-    deliverables: [
-      'Open workbench hours with electronics & CAD mentors',
-      'Winter thermal-efficiency prototyping sprint',
-      'Bill-of-materials micro-stipends for working prototypes',
-    ],
-    annualCadence: '8 weekend build labs / year · Hardware stipends included',
-    image: ASSET_PATHS.engineeringLab,
-    imageAlt:
-      'Two young Mongolian engineering students inspecting a compact solar-powered environmental sensor prototype on a wooden workbench',
-  },
-  {
-    id: 'pillar-software',
+    id: 'pillar-policy',
     index: '03',
-    track: 'Software',
-    title: 'Technology & Software',
+    track: 'Policy, Governance & Civic Engagement',
+    title: 'Policy, Governance & Civic Engagement',
+    focus:
+      'Political science research, public policy advocacy, civic education, legal aid, and youth leadership in government.',
+    bestFor:
+      'Influencing systemic change, educating voters, or training future policymakers.',
     summary:
-      'Practical engineering workshops moving students past tutorial exercises into shipping real web applications, Mongolian-language learning tools, and civic data platforms.',
+      'Political science research, public policy advocacy, civic education, legal aid, and youth leadership in government and community governance.',
     deliverables: [
-      'Full-stack architecture & code review circles',
-      '48-hour Ulaanbaatar civic software hackathons',
-      'Peer engineering mentorship from senior developers',
+      'Municipal policy research & student working groups',
+      'Civic education and voter literacy campaigns',
+      'Legislative debate and youth advocacy summits',
+    ],
+    annualCadence: '8 policy roundtables / year · Civic fellows',
+  },
+  {
+    id: 'pillar-technology',
+    index: '04',
+    track: 'Technology & Innovation',
+    title: 'Technology & Innovation',
+    focus:
+      'Digital literacy, coding bootcamps, AI education, and tech-driven social solutions.',
+    bestFor:
+      'Bridging the digital divide and modernizing how communities access information.',
+    summary:
+      'Digital literacy, coding bootcamps, AI education, and tech-driven social solutions bridging the digital divide and modernizing community information access.',
+    deliverables: [
+      'Full-stack web development and AI literacy labs',
+      '48-hour civic software and hackathon sprints',
+      'Open-source Mongolian language tool repositories',
     ],
     annualCadence: '10 technical labs / year · Beginners to builders',
+    image: ASSET_PATHS.engineeringLab,
+    imageAlt:
+      'Young Mongolian software engineers collaborating on digital technology solutions in a modern tech studio',
   },
   {
-    id: 'pillar-social-impact',
-    index: '04',
-    track: 'Social Impact',
-    title: 'Social Impact Projects',
+    id: 'pillar-environment',
+    index: '05',
+    track: 'Environment & Sustainability',
+    title: 'Environment & Sustainability',
+    focus:
+      'Climate action, conservation projects, sustainable agriculture, and eco-awareness campaigns.',
+    bestFor:
+      'Community cleanups, green energy advocacy, or environmental education.',
     summary:
-      'Civic initiatives conceived and led by youth—connecting aimag schools with traveling STEM kits, peer tutoring cooperatives, and community air-quality literacy campaigns.',
+      'Climate action, conservation projects, sustainable agriculture, and eco-awareness campaigns supporting community cleanups and green energy advocacy.',
     deliverables: [
-      'Regional school outreach fellowships across 6 aimags',
-      'Public-benefit project design & impact auditing',
-      'Direct partnership introductions with local NGOs',
+      'Cold-climate particulate air sensor build labs',
+      'Peri-urban ger district thermal efficiency sprints',
+      'Regional conservation and school tree-planting initiatives',
     ],
-    annualCadence: 'Year-round fellowships · 6 rural partner provinces',
+    annualCadence: '8 build sprints / year · Hardware stipends included',
+  },
+  {
+    id: 'pillar-health',
+    index: '06',
+    track: 'Health & Community Well-being',
+    title: 'Health & Community Well-being',
+    focus:
+      'Mental health awareness, public health campaigns, nutrition, and access to basic care.',
+    bestFor: 'Direct community support and preventative health education.',
+    summary:
+      'Mental health awareness, public health campaigns, nutrition, and access to basic care providing direct community support and preventative health education.',
+    deliverables: [
+      'Youth mental health peer support networks',
+      'Community wellness and preventative care seminars',
+      'Nutrition and public health awareness campaigns',
+    ],
+    annualCadence: 'Year-round outreach · Community partner network',
   },
 ];
 
@@ -141,7 +194,7 @@ export const INITIAL_PROJECTS: TournamentProject[] = [
     founder: 'Tenuun Bat-Erdene',
     institution: 'National University of Mongolia',
     city: 'Ulaanbaatar',
-    track: 'Education',
+    track: 'Education & Youth Development',
     cohort: 'Spring 2026 Finalist',
     stage: 'Active Organization',
     conventionalApproach:
@@ -168,7 +221,7 @@ export const INITIAL_PROJECTS: TournamentProject[] = [
     founder: 'Anujin Ganzorig & Bilguun T.',
     institution: 'Mongolian University of Science & Technology',
     city: 'Ulaanbaatar',
-    track: 'Engineering',
+    track: 'Environment & Sustainability',
     cohort: 'Spring 2026 Finalist',
     stage: 'Running Pilot',
     conventionalApproach:
@@ -191,7 +244,7 @@ export const INITIAL_PROJECTS: TournamentProject[] = [
     founder: 'Munkh-Orgil Enkhbat',
     institution: 'Shine Mongol Institute of Technology',
     city: 'Ulaanbaatar',
-    track: 'Software',
+    track: 'Technology & Innovation',
     cohort: 'Autumn 2025 Alumni',
     stage: 'Active Organization',
     conventionalApproach:
@@ -214,7 +267,7 @@ export const INITIAL_PROJECTS: TournamentProject[] = [
     founder: 'Saran-Gua Dorj',
     institution: 'University of Finance and Economics',
     city: 'Darkhan',
-    track: 'Business',
+    track: 'Business & Economic Empowerment',
     cohort: 'Spring 2026 Finalist',
     stage: 'Running Pilot',
     conventionalApproach:
@@ -237,7 +290,7 @@ export const INITIAL_PROJECTS: TournamentProject[] = [
     founder: 'Chinguun Boldbaatar',
     institution: 'Orkhon Empathy School',
     city: 'Erdenet',
-    track: 'Social Impact',
+    track: 'Policy, Governance & Civic Engagement',
     cohort: 'Spring 2026 Finalist',
     stage: 'Active Organization',
     conventionalApproach:
@@ -260,7 +313,7 @@ export const INITIAL_PROJECTS: TournamentProject[] = [
     founder: 'Nomin-Erdene Purev',
     institution: 'National University of Mongolia',
     city: 'Ulaanbaatar',
-    track: 'Education',
+    track: 'Education & Youth Development',
     cohort: 'Autumn 2025 Alumni',
     stage: 'Running Pilot',
     conventionalApproach:
@@ -294,7 +347,7 @@ export const INITIAL_EVENTS: GerEvent[] = [
       'An unfiltered fireside conversation and live Q&A on starting modern learning studios, designing project-based Mongolian curricula, and balancing social mission with sustainable tuition.',
     capacity: 120,
     seatsTaken: 94,
-    track: 'Education',
+    track: 'Education & Youth Development',
   },
   {
     id: 'evt-comp-foundry-demo',
@@ -310,7 +363,7 @@ export const INITIAL_EVENTS: GerEvent[] = [
       'Watch ten student-led teams present five-minute live pitches across education, software, hardware, and social impact—competing for ₮24M in Winter cycle micro-grants.',
     capacity: 220,
     seatsTaken: 188,
-    track: 'Business',
+    track: 'Business & Economic Empowerment',
   },
   {
     id: 'evt-lab-solar-hardware',
@@ -326,7 +379,7 @@ export const INITIAL_EVENTS: GerEvent[] = [
       'Bring a laptop and build a working -30°C battery-managed environmental logger from schematic to PCB enclosure. All microcontrollers and sensor kits are provided free to youth attendees.',
     capacity: 40,
     seatsTaken: 31,
-    track: 'Engineering',
+    track: 'Environment & Sustainability',
   },
   {
     id: 'evt-speaker-software-export',
@@ -342,7 +395,7 @@ export const INITIAL_EVENTS: GerEvent[] = [
       'How Mongolian university engineers can contribute to international open-source ecosystems, architect resilient distributed software, and launch developer tools from Ulaanbaatar.',
     capacity: 110,
     seatsTaken: 78,
-    track: 'Software',
+    track: 'Technology & Innovation',
   },
   {
     id: 'evt-comp-civic-case',
@@ -358,7 +411,7 @@ export const INITIAL_EVENTS: GerEvent[] = [
       'One-day field research and solution sprint focused on rural youth STEM access, municipal water efficiency, and student-run community learning hubs.',
     capacity: 80,
     seatsTaken: 54,
-    track: 'Social Impact',
+    track: 'Policy, Governance & Civic Engagement',
   },
 ];
 
@@ -416,7 +469,7 @@ export const INITIAL_MINI_WORKSHOPS: MiniWorkshop[] = [
     deliverable: 'A ready-to-teach 45-minute Socratic discussion guide',
     capacity: 24,
     seatsTaken: 16,
-    track: 'Education',
+    track: 'Education & Youth Development',
   },
   {
     id: 'ws-pitch-teardown',
@@ -441,7 +494,7 @@ export const INITIAL_MINI_WORKSHOPS: MiniWorkshop[] = [
     deliverable: 'A sharp 5-slide pitch outline and simple break-even sheet',
     capacity: 30,
     seatsTaken: 21,
-    track: 'Business',
+    track: 'Business & Economic Empowerment',
   },
   {
     id: 'ws-arduino-sensor',
@@ -466,7 +519,7 @@ export const INITIAL_MINI_WORKSHOPS: MiniWorkshop[] = [
     deliverable: 'A calibrated breadboard PM2.5 sensor circuit and wiring notes',
     capacity: 20,
     seatsTaken: 14,
-    track: 'Engineering',
+    track: 'Technology & Innovation',
   },
   {
     id: 'ws-mongolian-webapp',
@@ -491,7 +544,7 @@ export const INITIAL_MINI_WORKSHOPS: MiniWorkshop[] = [
     deliverable: 'A live bilingual project website deployed on GitHub Pages',
     capacity: 35,
     seatsTaken: 24,
-    track: 'Software',
+    track: 'Technology & Innovation',
   },
 ];
 

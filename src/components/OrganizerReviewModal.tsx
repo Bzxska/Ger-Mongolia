@@ -98,7 +98,7 @@ export function OrganizerReviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="organizer-review-title"
@@ -106,15 +106,15 @@ export function OrganizerReviewModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white border border-slate-200 rounded-lg max-w-4xl w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
-        <div className="border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
+      <div className="bg-[#0a0a0f] border border-white/15 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-[0_32px_90px_rgba(0,0,0,0.9)] overflow-hidden">
+        <div className="border-b border-white/10 px-6 py-4 flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-blue-700">
+            <p className="text-xs font-semibold text-zinc-400">
               {t.organizer.eyebrow}
             </p>
             <h2
               id="organizer-review-title"
-              className="font-serif text-xl sm:text-2xl font-medium text-slate-950"
+              className="font-serif text-xl sm:text-2xl font-medium text-white"
             >
               {t.organizer.heading}
             </h2>
@@ -123,21 +123,21 @@ export function OrganizerReviewModal({
             type="button"
             onClick={onClose}
             aria-label={t.organizer.close}
-            className="w-9 h-9 inline-flex items-center justify-center rounded-md text-slate-500 hover:text-slate-950 hover:bg-slate-100 cursor-pointer"
+            className="w-9 h-9 inline-flex items-center justify-center rounded-md text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="px-6 pt-4 border-b border-slate-200 flex items-center gap-6 text-sm font-medium">
+        <div className="px-6 pt-4 border-b border-white/10 flex items-center gap-6 text-sm font-medium">
           <button
             type="button"
             onClick={() => setActiveTab('pitches')}
             className={`pb-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'pitches'
-                ? 'border-blue-700 text-blue-700 font-semibold'
-                : 'border-transparent text-slate-600 hover:text-slate-950'
+                ? 'border-white text-white font-semibold'
+                : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
             {t.organizer.tabPitches} ({pitches.length})
@@ -147,8 +147,8 @@ export function OrganizerReviewModal({
             onClick={() => setActiveTab('rsvps')}
             className={`pb-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'rsvps'
-                ? 'border-blue-700 text-blue-700 font-semibold'
-                : 'border-transparent text-slate-600 hover:text-slate-950'
+                ? 'border-white text-white font-semibold'
+                : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
             {t.organizer.tabRsvps} ({rsvps.length})
@@ -158,8 +158,8 @@ export function OrganizerReviewModal({
             onClick={() => setActiveTab('mentors')}
             className={`pb-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
               activeTab === 'mentors'
-                ? 'border-blue-700 text-blue-700 font-semibold'
-                : 'border-transparent text-slate-600 hover:text-slate-950'
+                ? 'border-white text-white font-semibold'
+                : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
             {t.organizer.tabMentors} ({mentors.length})
@@ -169,7 +169,7 @@ export function OrganizerReviewModal({
         <div className="p-6 overflow-y-auto flex-1 space-y-4">
           {activeTab === 'pitches' &&
             (pitches.length === 0 ? (
-              <p className="text-sm text-slate-500 py-8 text-center">
+              <p className="text-sm text-zinc-500 py-8 text-center">
                 {t.organizer.emptyPitches}
               </p>
             ) : (
@@ -185,40 +185,40 @@ export function OrganizerReviewModal({
                 return (
                   <article
                     key={pitch.id}
-                    className="border border-slate-200 rounded-lg p-5 space-y-4 bg-slate-50/50"
+                    className="obsidian-surface rounded-xl p-5 space-y-4"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-zinc-400">
                           {getTrackLabel(pitch.track, lang)} ·{' '}
                           {getStageLabel(pitch.stage, lang)} · {pitch.city}
                         </p>
-                        <h3 className="font-serif text-lg font-medium text-slate-950 mt-0.5">
+                        <h3 className="font-serif text-lg font-medium text-white mt-0.5">
                           {pitch.title}
                         </h3>
-                        <p className="text-xs text-slate-600">
+                        <p className="text-xs text-zinc-400">
                           {pitch.founder} · {pitch.institution}
                         </p>
                         {contact && (
-                          <p className="text-xs text-slate-700 mt-1 font-mono">
+                          <p className="text-xs text-zinc-300 mt-1 font-mono">
                             {t.organizer.applicantEmail} {contact.email}
                           </p>
                         )}
                       </div>
-                      <span className="text-xs font-mono text-slate-600 tabular-nums shrink-0">
+                      <span className="text-xs font-mono text-zinc-400 tabular-nums shrink-0">
                         {pitch.endorsements} {t.projects.endorse.toLowerCase()}
                       </span>
                     </div>
 
-                    <p className="text-sm text-slate-700 leading-relaxed">
+                    <p className="text-sm text-zinc-300 leading-relaxed">
                       {pitch.reimaginedApproach}
                     </p>
 
-                    <div className="pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                    <div className="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                       <div className="sm:col-span-4">
                         <label
                           htmlFor={`status-${pitch.id}`}
-                          className="block text-xs font-medium text-slate-700 mb-1"
+                          className="block text-xs font-medium text-zinc-300 mb-1"
                         >
                           {t.organizer.reviewStatus}
                         </label>
@@ -234,7 +234,7 @@ export function OrganizerReviewModal({
                               },
                             }))
                           }
-                          className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-md text-slate-900"
+                          className="w-full px-3 py-2 text-xs bg-[#0f0f16] border border-white/15 rounded-md text-zinc-100"
                         >
                           {REVIEW_STATUSES.map((status) => (
                             <option key={status} value={status}>
@@ -247,7 +247,7 @@ export function OrganizerReviewModal({
                       <div className="sm:col-span-5">
                         <label
                           htmlFor={`grant-${pitch.id}`}
-                          className="block text-xs font-medium text-slate-700 mb-1"
+                          className="block text-xs font-medium text-zinc-300 mb-1"
                         >
                           {t.organizer.grantLabel}
                         </label>
@@ -264,7 +264,7 @@ export function OrganizerReviewModal({
                               },
                             }))
                           }
-                          className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-md text-slate-900"
+                          className="w-full px-3 py-2 text-xs bg-[#0f0f16] border border-white/15 rounded-md text-zinc-100"
                         />
                       </div>
 
@@ -273,7 +273,7 @@ export function OrganizerReviewModal({
                           type="button"
                           disabled={isSaving}
                           onClick={() => void handleSavePitch(pitch)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-950 hover:bg-slate-800 disabled:opacity-60 rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 disabled:opacity-60 rounded-full transition-colors whitespace-nowrap cursor-pointer"
                         >
                           {isSaved && <Check className="w-3.5 h-3.5" />}
                           <span>
@@ -289,29 +289,29 @@ export function OrganizerReviewModal({
 
           {activeTab === 'rsvps' &&
             (rsvps.length === 0 ? (
-              <p className="text-sm text-slate-500 py-8 text-center">
+              <p className="text-sm text-zinc-500 py-8 text-center">
                 {t.organizer.emptyRsvps}
               </p>
             ) : (
-              <div className="border border-slate-200 rounded-lg divide-y divide-slate-200">
+              <div className="border border-white/10 rounded-xl divide-y divide-white/10 bg-white/[0.02]">
                 {rsvps.map((rsvp) => (
                   <div
                     key={rsvp.id}
                     className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm"
                   >
                     <div>
-                      <p className="font-medium text-slate-950">
+                      <p className="font-medium text-white">
                         {rsvp.fullName}{' '}
-                        <span className="text-xs font-normal text-slate-500">
+                        <span className="text-xs font-normal text-zinc-400">
                           · {t.rsvpRoles[rsvp.role]}
                         </span>
                       </p>
-                      <p className="text-xs text-slate-600">
+                      <p className="text-xs text-zinc-400">
                         {rsvp.schoolOrOrg} ·{' '}
                         <span className="font-mono">{rsvp.email}</span>
                       </p>
                     </div>
-                    <p className="text-xs font-medium text-blue-800">
+                    <p className="text-xs font-medium text-zinc-200">
                       {eventTitleMap.get(rsvp.eventId) ?? rsvp.eventId}
                     </p>
                   </div>
@@ -321,35 +321,35 @@ export function OrganizerReviewModal({
 
           {activeTab === 'mentors' &&
             (mentors.length === 0 ? (
-              <p className="text-sm text-slate-500 py-8 text-center">
+              <p className="text-sm text-zinc-500 py-8 text-center">
                 {t.organizer.emptyMentors}
               </p>
             ) : (
               mentors.map((mentor) => (
                 <article
                   key={mentor.id}
-                  className="border border-slate-200 rounded-lg p-5 space-y-3 bg-slate-50/50"
+                  className="obsidian-surface rounded-xl p-5 space-y-3"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-zinc-400">
                         {getTrackLabel(mentor.expertise, lang)} ·{' '}
                         {t.contributionTypes[mentor.contributionType]}
                       </p>
-                      <h3 className="font-serif text-lg font-medium text-slate-950">
+                      <h3 className="font-serif text-lg font-medium text-white">
                         {mentor.fullName}
                       </h3>
-                      <p className="text-xs text-slate-600">
+                      <p className="text-xs text-zinc-400">
                         {mentor.organization} ·{' '}
                         <span className="font-mono">{mentor.email}</span>
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-slate-700">
+                    <span className="text-xs font-semibold text-zinc-200">
                       {t.mentorStatuses[mentor.status]}
                     </span>
                   </div>
 
-                  <p className="text-sm text-slate-700 leading-relaxed">
+                  <p className="text-sm text-zinc-300 leading-relaxed">
                     {mentor.note}
                   </p>
 
@@ -359,7 +359,7 @@ export function OrganizerReviewModal({
                       onClick={() =>
                         void onUpdateMentorStatus(mentor.id, 'declined')
                       }
-                      className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:border-slate-900 rounded-md cursor-pointer"
+                      className="px-3.5 py-1.5 text-xs font-medium text-zinc-300 bg-white/[0.04] border border-white/15 hover:border-white/40 rounded-full cursor-pointer"
                     >
                       {t.organizer.decline}
                     </button>
@@ -368,7 +368,7 @@ export function OrganizerReviewModal({
                       onClick={() =>
                         void onUpdateMentorStatus(mentor.id, 'approved')
                       }
-                      className="px-3.5 py-1.5 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md cursor-pointer"
+                      className="px-4 py-1.5 text-xs font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full cursor-pointer"
                     >
                       {t.organizer.approve}
                     </button>

@@ -48,7 +48,14 @@ service cloud.firestore {
     }
 
     function isValidTrack(track) {
-      return track in ['Education', 'Business', 'Engineering', 'Software', 'Social Impact'];
+      return track in [
+        'Education & Youth Development',
+        'Business & Economic Empowerment',
+        'Policy, Governance & Civic Engagement',
+        'Technology & Innovation',
+        'Environment & Sustainability',
+        'Health & Community Well-being'
+      ];
     }
 
     function isValidStage(stage) {
