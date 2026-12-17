@@ -13,8 +13,6 @@ const TRACK_FILTERS: TrackFilter[] = [
   'Business & Economic Empowerment',
   'Policy, Governance & Civic Engagement',
   'Technology & Innovation',
-  'Environment & Sustainability',
-  'Health & Community Well-being',
 ];
 
 interface ProjectsSectionProps {
@@ -98,7 +96,7 @@ export function ProjectsSection({
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div
             role="group"
-            aria-label="Filter tournament projects by track"
+            aria-label="Filter student projects by track"
             className="flex flex-wrap items-center gap-1.5 p-1 bg-white/[0.04] border border-white/10 rounded-lg self-start"
           >
             {TRACK_FILTERS.map((track) => {

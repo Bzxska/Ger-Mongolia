@@ -12,8 +12,6 @@ export const TRACK_OPTIONS: Track[] = [
   'Business & Economic Empowerment',
   'Policy, Governance & Civic Engagement',
   'Technology & Innovation',
-  'Environment & Sustainability',
-  'Health & Community Well-being',
 ];
 
 export const STAGE_OPTIONS: ProjectStage[] = [
@@ -143,7 +141,7 @@ export function getAdminText(lang: Language) {
         tabs: {
           site: 'Сайт, Нүүр & Хөл',
           programs: 'Хөтөлбөр & Тулгуур',
-          tournament: 'Тэмцээн',
+          tournament: 'Арилжааны тэмцээн',
           projects: 'Төсөл & Өргөдөл',
           events: 'Эвент & Хуваарь',
           operations: 'Нөлөө & Захиргаа',
@@ -177,7 +175,7 @@ export function getAdminText(lang: Language) {
         tabs: {
           site: 'Site, Hero & Footer',
           programs: 'Programs & Pillars',
-          tournament: 'Tournament',
+          tournament: 'Trading Comp',
           projects: 'Projects & Pitches',
           events: 'Events & Schedule',
           operations: 'Impact & Admin Ops',

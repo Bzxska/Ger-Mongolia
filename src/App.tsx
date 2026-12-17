@@ -67,7 +67,6 @@ import {
 } from './utils/gerLogic';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header } from './components/Header';
-import { UtilityBar } from './components/UtilityBar';
 import { HeroSection } from './components/HeroSection';
 import { ProgramsSection } from './components/ProgramsSection';
 import { TournamentSection } from './components/TournamentSection';
@@ -367,16 +366,6 @@ export default function App() {
     [allEvents, selectedEventCategory]
   );
 
-  const featuredProject = useMemo(() => {
-    const targetId = activeSiteContent.tournament.featuredProjectId;
-    return (
-      allProjects.find((p) => p.id === targetId) ??
-      allProjects.find((p) => p.featured) ??
-      allProjects[0] ??
-      null
-    );
-  }, [allProjects, activeSiteContent.tournament.featuredProjectId]);
-
   const inspectedProject = useMemo(
     () => allProjects.find((p) => p.id === inspectedProjectId) ?? null,
     [allProjects, inspectedProjectId]
@@ -617,21 +606,17 @@ export default function App() {
           lang={lang}
           activePage={activePage}
           siteContent={activeSiteContent}
+          user={user}
+          authLoading={authLoading}
+          isAdmin={isAdmin}
+          onChangeLang={setLang}
           onNavigate={navigateToPage}
+          onSignIn={() => void handleSignIn()}
+          onSignOut={() => void handleSignOut()}
+          onOpenAdminPage={() => navigateToPage('admin')}
         />
 
         <main className="flex-1">
-          <UtilityBar
-            lang={lang}
-            activePage={activePage}
-            onChangeLang={setLang}
-            user={user}
-            authLoading={authLoading}
-            isAdmin={isAdmin}
-            onSignIn={() => void handleSignIn()}
-            onSignOut={() => void handleSignOut()}
-            onOpenAdminPage={() => navigateToPage('admin')}
-          />
 
           {statusNotice && (
             <div
@@ -679,9 +664,17 @@ export default function App() {
             <TournamentSection
               lang={lang}
               siteContent={activeSiteContent}
-              featuredProject={featuredProject}
+              tradingEvent={
+                allEvents.find((event) => event.id === 'evt-comp-trading') ??
+                null
+              }
+              isRegisteredForTrading={registeredEventIds.includes(
+                'evt-comp-trading'
+              )}
               totalProjectCount={allProjects.length}
-              onInspectProject={(project) => setInspectedProjectId(project.id)}
+              onStartRsvp={(event) => setActiveRsvpEvent(event)}
+              onCancelRsvp={(eventId) => void handleCancelRsvp(eventId)}
+              onOpenEventsPage={() => navigateToPage('events')}
               onOpenProjectsPage={() => navigateToPage('projects')}
             />
           )}

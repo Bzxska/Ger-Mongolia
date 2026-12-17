@@ -33,7 +33,7 @@ export const UI_COPY = {
     nav: {
       home: 'Home',
       programs: 'Programs',
-      tournament: 'Tournament',
+      tournament: 'Trading Comp',
       projects: 'Projects',
       events: 'Events',
       impact: 'Impact',
@@ -57,8 +57,6 @@ export const UI_COPY = {
       'Policy, Governance & Civic Engagement':
         'Policy, Governance & Civic Engagement',
       'Technology & Innovation': 'Technology & Innovation',
-      'Environment & Sustainability': 'Environment & Sustainability',
-      'Health & Community Well-being': 'Health & Community Well-being',
     } as Record<TrackFilter, string>,
     stages: {
       'Idea & Prototype': 'Idea & Prototype',
@@ -80,7 +78,7 @@ export const UI_COPY = {
     contributionTypes: {
       'Weekly Office Hours': 'Weekly Office Hours',
       'Speaker Series': 'Speaker Series',
-      'Tournament Judge': 'Tournament Judge',
+      'Tournament Judge': 'Competition Judge',
     } as Record<MentorApplicationInput['contributionType'], string>,
     reviewStatuses: {
       submitted: 'Submitted',
@@ -94,61 +92,61 @@ export const UI_COPY = {
       declined: 'Declined',
     } as Record<MentorStatus, string>,
     hero: {
-      eyebrow: 'Ulaanbaatar, Mongolia · Youth Education & Venture NGO',
+      eyebrow: 'Ulaanbaatar, Mongolia · Youth Education NGO',
       headline: 'Where Mongolia’s next generation builds ideas that last.',
-      body: 'Open speaker series, applied engineering labs, and our Y-Combinator-style student venture tournament where youth across Mongolia reimagine education, civic tools, and clean hardware from first principles.',
-      primaryCta: 'Explore Six Pillars',
+      body: 'Open speaker series, applied engineering labs, political science mock trials, and our flagship Mongolia Youth Trading Competition where high school and university students turn theory into disciplined real-world skill.',
+      primaryCta: 'Explore Four Pillars',
       secondaryCta: (count: number) => `Upcoming Events (${count})`,
       trajectoryCaption:
-        'Select any milestone along the Ger Mongolia cohort curve to enter directly.',
+        'Select any milestone along the Ger Mongolia program curve to enter directly.',
       photoCaption:
-        'Cohort 04 student founders preparing prototypes during weekly office hours at Ger Innovation Hall, Ulaanbaatar.',
+        'Ger Mongolia students preparing market strategy memos and applied prototypes at Ger Innovation Hall, Ulaanbaatar.',
       exploreEyebrow: 'Ger Innovation Hall',
-      exploreHeading: 'From first-principles classrooms to shipped community ventures.',
+      exploreHeading: 'From first-principles classrooms to live competitions and labs.',
       directorySummary: (projects: number, events: number) =>
-        `${projects} cohort projects · ${events} upcoming events`,
+        `${projects} student projects · ${events} upcoming events`,
       trajectoryNodes: [
         {
           id: 'programs' as PageId,
           index: '01.',
-          title: 'Six Pillars',
+          title: 'Four Pillars',
           summary:
-            'Open-admission tracks across education, business, civic policy, technology, environment, and health.',
+            'Open-admission tracks across education, business & trading, political science mock trials, and technology.',
         },
         {
           id: 'tournament' as PageId,
           index: '02.',
-          title: 'Tournament',
+          title: 'Trading Comp',
           summary:
-            '11-week Y-Combinator-style student cohort tackling everyday institutions from first principles.',
+            'Simulated equities, FX, and commodities trading competition for high school and university students.',
         },
         {
           id: 'projects' as PageId,
           index: '03.',
           title: 'Project Archive',
           summary:
-            'Inspect student-built prototypes and operating organizations across Mongolia and endorse finalists.',
+            'Inspect student-built prototypes and operating organizations across Mongolia and endorse teams.',
         },
         {
           id: 'events' as PageId,
           index: '04.',
           title: 'Speaker & Labs',
           summary:
-            'Free admission fireside talks, weekend hardware sprints, and Demo Day across Ulaanbaatar and Darkhan.',
+            'Free admission fireside talks, weekend hardware sprints, trading rounds, and mock trials across Ulaanbaatar and Darkhan.',
         },
         {
           id: 'impact' as PageId,
           index: '05.',
           title: 'Mentor Network',
           summary:
-            'Concrete founder outcomes and open speaker, judge, and office-hour applications.',
+            'Concrete student outcomes and open speaker, competition judge, and office-hour applications.',
         },
       ],
     },
     programs: {
       eyebrow: 'Educational Pillars · Open Admission Programs',
-      heading: 'Six essential pillars built around practical work, not passive lectures.',
-      body: 'Every Ger Mongolia workshop, speaker series, and weekend lab pairs students with practicing engineers, founders, policy fellows, and educators so theory turns into shipped community outcomes.',
+      heading: 'Four essential pillars built around practical work, not passive lectures.',
+      body: 'Every Ger Mongolia workshop, speaker series, trading competition, mock trial, and weekend lab pairs students with practicing engineers, founders, policy fellows, and educators so theory turns into real-world skill.',
       focusLabel: 'Focus',
       bestForLabel: 'Best for',
       initiativesLabel: 'Key initiatives',
@@ -157,10 +155,10 @@ export const UI_COPY = {
           caption: '01 · Small-group seminars & youth mentorship studios',
         },
         {
-          caption: '02 · Open founder forums & civic policy dialogues',
+          caption: '02 · Student trading rounds & political science mock trials',
         },
         {
-          caption: '03 · Applied engineering, clean tech & community build labs',
+          caption: '03 · Applied engineering, software & community build labs',
         },
       ],
       seeProjectsByTrack: {
@@ -168,8 +166,6 @@ export const UI_COPY = {
         'Business & Economic Empowerment': 'See Business Projects',
         'Policy, Governance & Civic Engagement': 'See Policy Projects',
         'Technology & Innovation': 'See Tech Projects',
-        'Environment & Sustainability': 'See Environment Projects',
-        'Health & Community Well-being': 'See Health Projects',
       } as Record<Track, string>,
       miniWorkshops: {
         eyebrow: 'Mini Workshops · Live Practical Sessions · Seat Registration',
@@ -190,26 +186,50 @@ export const UI_COPY = {
       Intermediate: 'Intermediate',
     } as Record<WorkshopLevel, string>,
     tournament: {
-      eyebrow: 'Flagship Venture Tournament · Y-Combinator-Style Student Cohorts',
+      eyebrow: 'Flagship Competition · High School & University Divisions',
       heading:
-        'Student Venture Tournament: Pitch an existing problem, reimagined from first principles.',
-      body: 'Students do not need to invent an unfamiliar industry to enter. Some of our strongest finalists take an everyday institution—like an education center, rural supply co-op, or civic tool—and completely rethink its content, teaching style, or delivery economics.',
-      cta: 'Browse Cohort Projects',
-      featuredLabel: 'Featured Tournament Case Study',
-      foundedBy: 'Founded by',
-      conventionalLabel: 'The Conventional Education Center',
-      reimaginedLabel: 'The Reimagined Approach',
-      readBrief: 'Read Full Case Brief',
+        'Mongolia Youth Trading Competition: Manage real-time risk across global & regional markets.',
+      body: 'Open to high school and university students across Mongolia with no prior brokerage experience required. Teams compete in separate High School and University divisions across simulated equities, foreign exchange, and commodities—evaluated on risk-adjusted return, disciplined position sizing, and live strategy defense.',
+      cta: 'Reserve Competition Seat',
+      featuredLabel: 'Competition Structure & Divisions',
+      foundedBy: 'Hosted by',
+      conventionalLabel: 'High School Division (Grades 9–12)',
+      reimaginedLabel: 'University Division (Undergrad & Grad)',
+      readBrief: 'Reserve Your Seat',
       exploreAll: (count: number) =>
-        `Explore all ${count} cohort finalists and live student projects`,
+        `Explore all ${count} student projects, labs & upcoming events`,
       exploreAllSub:
-        'Filter across all six program pillars and endorse student-led teams.',
+        'View our full calendar including Political Science Mock Trial, weekend labs, and student showcase projects.',
       openDirectory: 'Open Project Directory',
+      viewSchedule: 'View Full Event Schedule',
+      divisionsEyebrow: 'Two Separate Competitive Brackets · Free Entry',
+      divisionsHeading: 'Built for first-time learners and experienced student analysts alike.',
+      divisionsSubline: 'Ger Mongolia Business & Finance Desk · Ulaanbaatar & Nationwide Online Rounds',
+      highSchoolSummary:
+        'Teams of 1–3 high-school students trade simulated global equities, ETFs, and introductory macro catalysts with guided weekly risk clinics and analyst mentorship.',
+      universitySummary:
+        'Teams of 1–4 university students manage multi-asset portfolios across global equities, FX pairs, and Mongolian & regional commodities—defending quantitative hedging memos live.',
+      rubricHeading: 'Judging & Scoring Breakdown',
+      rubricItems: [
+        { value: '45%', label: 'Risk-Adjusted Return (Sharpe)' },
+        { value: '30%', label: 'Drawdown & Risk Discipline' },
+        { value: '25%', label: 'Strategy Memo & Analyst Q&A' },
+      ],
+      specsItems: [
+        { label: 'Paper Capital', value: '$100,000 Virtual Desk' },
+        { label: 'Asset Classes', value: 'Equities · FX · Commodities' },
+        { label: 'Entry Fee', value: 'Free for All Students' },
+      ],
+      liveEventLabel: 'Finals Day & Live Case Session',
+      seatReserved: 'Seat Reserved',
+      cancelReservation: 'Cancel reservation',
+      waitlistFull: 'Waitlist Full',
+      seatsLeft: (n: number) => `${n} seats left`,
     },
     projects: {
-      eyebrow: 'Student Cohort Archive · 2025–2026',
-      heading: 'Cohort Project Directory',
-      body: 'Review student ventures and community initiatives across Mongolia—each explaining how its content, engineering, or delivery style improves on the conventional model.',
+      eyebrow: 'Student Project Archive · 2025–2026',
+      heading: 'Student Project Directory',
+      body: 'Review student initiatives and community organizations across Mongolia—each explaining how its content, engineering, or delivery style improves on the conventional model.',
       showingPrefix: 'Showing',
       of: 'of',
       studentPitches: 'student projects',
@@ -244,15 +264,15 @@ export const UI_COPY = {
       outcomeLabel: 'Outcome:',
       mentorEyebrow: 'Join the Mentor & Speaker Network',
       mentorHeading:
-        'Speak at a session, judge Demo Day, or advise a student cohort.',
+        'Speak at a session, judge Trading & Mock Trial finals, or mentor students.',
       mentorBody:
-        'Ger Mongolia is an independent non-profit supported by local engineers, university alumni, and diaspora professionals. We ask mentors for concrete, practical time: one speaker talk, a Saturday lab, or one hour a week of cohort office hours.',
+        'Ger Mongolia is an independent non-profit supported by local engineers, finance practitioners, policy scholars, university alumni, and diaspora professionals. We ask mentors for concrete, practical time: one speaker talk, a Saturday lab, or one hour a week of student office hours.',
       activeMentors: 'Active Mentors',
       partnerAimags: 'Partner Aimags',
       recordedLabel: 'Mentor interest recorded',
       thankYou: (name: string) => `Thank you, ${name}.`,
       recordedBody:
-        'Our Ulaanbaatar program coordinators have logged your details and will match you with the upcoming Winter 2026 Speaker Series or Cohort 05 office hours schedule.',
+        'Our Ulaanbaatar program coordinators have logged your details and will match you with the upcoming Winter 2026–2027 Speaker Series, Trading Competition, or Mock Trial judging panel.',
       submitAnother: 'Submit Another Nomination',
       fullName: 'Full Name',
       fullNamePlaceholder: 'e.g. Batbayar Enkhbold',
@@ -279,11 +299,11 @@ export const UI_COPY = {
       endorseProject: 'Endorse Project',
       endorsed: 'Endorsed',
       done: 'Done',
-      pitchEyebrow: 'Venture Tournament · Cohort 05 Application',
-      pitchHeading: 'Submit Your Student Pitch',
+      pitchEyebrow: 'Student Project Archive · Submission',
+      pitchHeading: 'Submit Your Student Project',
       pitchIntro:
         'Tell us about your project or student organization—especially how your content, pedagogy, engineering, or delivery style breaks away from the conventional approach.',
-      projectTitle: 'Project or Venture Name',
+      projectTitle: 'Project or Initiative Name',
       projectTitlePlaceholder: 'e.g. Steppe Socratic Math Center',
       founder: 'Founder or Team Lead',
       founderPlaceholder: 'e.g. Temuulen Batbold',
@@ -291,7 +311,7 @@ export const UI_COPY = {
       institutionPlaceholder: 'e.g. National University of Mongolia',
       city: 'City or Aimag',
       cityPlaceholder: 'Ulaanbaatar, Darkhan, Erdenet...',
-      track: 'Tournament Track',
+      track: 'Program Track',
       stage: 'Current Stage',
       contactEmail: 'Contact Email',
       contactEmailPlaceholder: 'you@school.edu.mn',
@@ -361,8 +381,8 @@ export const UI_COPY = {
       pages: [
         { id: 'home' as PageId, label: 'Home Overview' },
         { id: 'programs' as PageId, label: 'Educational Pillars' },
-        { id: 'tournament' as PageId, label: 'Venture Tournament' },
-        { id: 'projects' as PageId, label: 'Cohort Project Directory' },
+        { id: 'tournament' as PageId, label: 'Trading Competition' },
+        { id: 'projects' as PageId, label: 'Student Project Directory' },
         { id: 'events' as PageId, label: 'Speaker Series & Labs' },
         { id: 'impact' as PageId, label: 'Community Impact & Mentors' },
       ],
@@ -385,7 +405,7 @@ export const UI_COPY = {
     nav: {
       home: 'Нүүр',
       programs: 'Хөтөлбөр',
-      tournament: 'Тэмцээн',
+      tournament: 'Арилжааны тэмцээн',
       projects: 'Төслүүд',
       events: 'Эвент',
       impact: 'Нөлөөлөл',
@@ -410,8 +430,6 @@ export const UI_COPY = {
       'Policy, Governance & Civic Engagement':
         'Бодлого, засаглал ба иргэний оролцоо',
       'Technology & Innovation': 'Технологи ба инновац',
-      'Environment & Sustainability': 'Байгаль орчин ба тогтвортой хөгжил',
-      'Health & Community Well-being': 'Эрүүл мэнд ба олон нийтийн сайн сайхан',
     } as Record<TrackFilter, string>,
     stages: {
       'Idea & Prototype': 'Санаа ба туршилтын загвар',
@@ -447,33 +465,33 @@ export const UI_COPY = {
       declined: 'Татгалзсан',
     } as Record<MentorStatus, string>,
     hero: {
-      eyebrow: 'Улаанбаатар, Монгол · Залуучуудын боловсрол, санаачилгын ТББ',
+      eyebrow: 'Улаанбаатар, Монгол · Залуучуудын боловсролын ТББ',
       headline: 'Монголын шинэ үе удаан орших санаагаа энд бүтээнэ.',
-      body: 'Нээлттэй илтгэлийн цуврал, хэрэглээний инженерчлэлийн лаб болон Y-Combinator загварын оюутны тэмцээнээр дамжуулан Монголын оюутан сурагчид боловсрол, иргэний шийдэл, цэвэр технологийг үндсээс нь шинээр бүтээдэг.',
-      primaryCta: 'Зургаан чиглэлтэй танилцах',
+      body: 'Нээлттэй илтгэлийн цуврал, хэрэглээний инженерчлэлийн лаб, улс төрийн шинжлэх ухааны Mock Trial болон ахлах анги, их сургуулийн оюутнуудын Монголын Залуучуудын Арилжааны Тэмцээнээр онолыг бодит чадвар болгодог.',
+      primaryCta: 'Дөрвөн чиглэлтэй танилцах',
       secondaryCta: (count: number) => `Удахгүй болох эвент (${count})`,
       trajectoryCaption:
         'Хөтөлбөрийн давалгааны аль ч зангилааг дарж тухайн хэсэг рүү шууд орно уу.',
       photoCaption:
-        '4-р ээлжийн оюутан багууд Улаанбаатарын Гэр Инновацын Танхимд долоо хоногийн ментор уулзалтын үеэр туршилтын загвараа бэлдэж буй нь.',
+        'Гэр Монголын оюутнууд Улаанбаатарын Гэр Инновацын Танхимд зах зээлийн стратеги болон туршилтын загвараа бэлдэж буй нь.',
       exploreEyebrow: 'Гэр Инновацын Танхим',
-      exploreHeading: 'Анхдагч санаанаас бодит олон нийтийн бүтээл хүртэл.',
+      exploreHeading: 'Анхдагч санаанаас бодит тэмцээн, олон нийтийн бүтээл хүртэл.',
       directorySummary: (projects: number, events: number) =>
         `Нийт ${projects} оюутны төсөл · Нээлттэй ${events} эвент`,
       trajectoryNodes: [
         {
           id: 'programs' as PageId,
           index: '01.',
-          title: 'Зургаан чиглэл',
+          title: 'Дөрвөн чиглэл',
           summary:
-            'Боловсрол, бизнес, иргэний бодлого, технологи, байгаль орчин, эрүүл мэндийн нээлттэй хөтөлбөр.',
+            'Боловсрол, бизнес ба арилжааны тэмцээн, улс төр ба шүүхийн дуурайх хурал, технологийн хөтөлбөр.',
         },
         {
           id: 'tournament' as PageId,
           index: '02.',
-          title: 'Тэмцээн',
+          title: 'Арилжааны тэмцээн',
           summary:
-            'Энгийн асуудлыг үндсээс нь шинээр шийдэх Y-Combinator загварын 11 долоо хоногийн хурдасгуур.',
+            'Ахлах анги ба их сургуулийн оюутнуудад зориулсан хувьцаа, валют, түүхий эдийн симуляци арилжааны тэмцээн.',
         },
         {
           id: 'projects' as PageId,
@@ -487,21 +505,21 @@ export const UI_COPY = {
           index: '04.',
           title: 'Илтгэл ба лаб',
           summary:
-            'Улаанбаатар, Дарханд болох нээлттэй уулзалт, амралтын өдрийн лаб, Demo Day.',
+            'Улаанбаатар, Дарханд болох нээлттэй уулзалт, амралтын өдрийн лаб, арилжаа ба Mock Trial тэмцээн.',
         },
         {
           id: 'impact' as PageId,
           index: '05.',
           title: 'Ментор сүлжээ',
           summary:
-            'Бодит үр дүн ба илтгэгч, шүүгч, зөвлөх ментороор нэгдэх бүртгэл.',
+            'Бодит үр дүн ба илтгэгч, тэмцээний шүүгч, зөвлөх ментороор нэгдэх бүртгэл.',
         },
       ],
     },
     programs: {
       eyebrow: 'Боловсролын чиглэлүүд · Нээлттэй элсэлт',
-      heading: 'Бодит ажил, хэрэгжүүлэлт дээр суурилсан зургаан гол чиглэл.',
-      body: 'Гэр Монголын сургалт, илтгэл, амралтын өдрийн лаб бүр оюутан сурагчдыг салбартаа ажиллаж буй инженер, үүсгэн байгуулагч, бодлогын судлаач, багш нартай холбож онолыг бодит бүтээл болгодог.',
+      heading: 'Бодит ажил, хэрэгжүүлэлт дээр суурилсан дөрвөн гол чиглэл.',
+      body: 'Гэр Монголын сургалт, илтгэл, арилжааны тэмцээн, шүүхийн дуурайх хурал болон амралтын өдрийн лаб бүр оюутан сурагчдыг салбартаа ажиллаж буй инженер, үүсгэн байгуулагч, бодлогын судлаач, багш нартай холбож онолыг бодит чадвар болгодог.',
       focusLabel: 'Гол чиглэл',
       bestForLabel: 'Тохиромжтой хүрээ',
       initiativesLabel: 'Гол үйл ажиллагаа',
@@ -510,10 +528,10 @@ export const UI_COPY = {
           caption: '01 · Жижиг бүлгийн семинар ба залуучуудын менторшип студи',
         },
         {
-          caption: '02 · Нээлттэй илтгэлийн форум ба бодлогын хэлэлцүүлэг',
+          caption: '02 · Оюутны арилжааны тэмцээн ба улс төрийн шүүх хуралдаан',
         },
         {
-          caption: '03 · Инженерчлэл, ногоон технологи ба практик лаб',
+          caption: '03 · Инженерчлэл, программ хангамж ба практик лаб',
         },
       ],
       seeProjectsByTrack: {
@@ -521,8 +539,6 @@ export const UI_COPY = {
         'Business & Economic Empowerment': 'Бизнесийн төслүүд үзэх',
         'Policy, Governance & Civic Engagement': 'Бодлогын төслүүд үзэх',
         'Technology & Innovation': 'Технологийн төслүүд үзэх',
-        'Environment & Sustainability': 'Байгаль орчны төслүүд үзэх',
-        'Health & Community Well-being': 'Эрүүл мэндийн төслүүд үзэх',
       } as Record<Track, string>,
       miniWorkshops: {
         eyebrow: 'Богино воркшопууд · Биечлэн оролцох дадлага · Суудлын бүртгэл',
@@ -543,25 +559,49 @@ export const UI_COPY = {
       Intermediate: 'Дунд шат',
     } as Record<WorkshopLevel, string>,
     tournament: {
-      eyebrow: 'Гол тэмцээн · Y-Combinator загварын оюутны хурдасгуур',
+      eyebrow: 'Гол тэмцээн · Ахлах анги ба Их сургуулийн ангилал',
       heading:
-        'Оюутны Тэмцээн: Байгаа асуудлыг үндсээс нь өөр арга барилаар шийд.',
-      body: 'Оролцохын тулд цоо шинэ салбар зохиох албагүй. Бидний шилдэг финалистууд сургалтын төв, хөдөөгийн хоршоо эсвэл иргэний үйлчилгээ зэрэг энгийн салбарыг агуулга, заах хэв маяг, хүргэлтийн бүтцээр нь шинэчилдэг.',
-      cta: 'Төслүүдтэй танилцах',
-      featuredLabel: 'Онцлох тэмцээний жишээ',
-      foundedBy: 'Үүсгэн байгуулагч:',
-      conventionalLabel: 'Уламжлалт сургалтын төвийн загвар',
-      reimaginedLabel: 'Шинэчилсэн арга барил',
-      readBrief: 'Төслийн дэлгэрэнгүй унших',
+        'Монголын Залуучуудын Арилжааны Тэмцээн: Дэлхий ба бүсийн зах зээлийн эрсдэлийг удирд.',
+      body: 'Монгол даяарх ахлах анги болон их сургуулийн оюутнуудад үнэ төлбөргүй нээлттэй—өмнөх брокерын туршлага шаардахгүй. Багууд ахлах анги болон их сургуулийн тусдаа ангилалд хувьцаа, валют, түүхий эдийн симуляци арилжаанд өрсөлдөж, эрсдэлд тохируулсан өгөөж, сахилга бат болон стратегийн хамгаалалтаараа үнэлэгдэнэ.',
+      cta: 'Тэмцээний суудал захиалах',
+      featuredLabel: 'Тэмцээний бүтэц ба ангилал',
+      foundedBy: 'Зохион байгуулагч:',
+      conventionalLabel: 'Ахлах ангийн ангилал (9–12-р анги)',
+      reimaginedLabel: 'Их сургуулийн ангилал (Бакалавр ба Магистр)',
+      readBrief: 'Суудал захиалах',
       exploreAll: (count: number) =>
-        `Нийт ${count} финалист болон шинэ оюутны төсөлтэй танилцах`,
+        `Нийт ${count} оюутны төсөл болон удахгүй болох эвентүүдтэй танилцах`,
       exploreAllSub:
-        'Зургаан үндсэн хөтөлбөрийн чиглэлээр шүүж, оюутны багуудыг дэмжээрэй.',
+        'Улс төрийн шинжлэх ухааны Mock Trial, амралтын өдрийн лаб болон оюутны төслүүдийн санг үзээрэй.',
       openDirectory: 'Төслийн сан нээх',
+      viewSchedule: 'Эвентийн бүрэн хуваарь',
+      divisionsEyebrow: 'Хоёр тусдаа өрсөлдөөний ангилал · Үнэ төлбөргүй',
+      divisionsHeading: 'Анхлан суралцагч болон туршлагатай оюутан шинжээчдэд зориулав.',
+      divisionsSubline: 'Гэр Монгол Бизнес, Санхүүгийн Баг · Улаанбаатар ба орон даяар онлайн үе шатууд',
+      highSchoolSummary:
+        '1–3 хүнтэй ахлах ангийн багууд олон улсын хувьцаа, ETF болон макро эдийн засгийн мэдээнд суурилсан симуляци арилжаа хийж, долоо хоног бүр шинжээч менторуудаас зөвлөгөө авна.',
+      universitySummary:
+        '1–4 хүнтэй их сургуулийн багууд хувьцаа, валют болон Монгол, бүсийн түүхий эдийн олон төрлийн багц удирдаж, эрсдэл бууруулах (hedging) стратегиа шүүгчдийн өмнө хамгаална.',
+      rubricHeading: 'Шүүлт ба онооны хуваарилалт',
+      rubricItems: [
+        { value: '45%', label: 'Эрсдэлд тохируулсан өгөөж (Sharpe)' },
+        { value: '30%', label: 'Уналт ба эрсдэлийн сахилга бат' },
+        { value: '25%', label: 'Стратегийн мемо ба шинжээчийн Q&A' },
+      ],
+      specsItems: [
+        { label: 'Симуляци хөрөнгө', value: '$100,000 виртуал данс' },
+        { label: 'Хөрөнгийн төрөл', value: 'Хувьцаа · Валют · Түүхий эд' },
+        { label: 'Оролцох хураамж', value: 'Оюутан, сурагчдад үнэгүй' },
+      ],
+      liveEventLabel: 'Шигшээ өдөр ба амьд кейсийн шат',
+      seatReserved: 'Суудал баталгаажсан',
+      cancelReservation: 'Захиалга цуцлах',
+      waitlistFull: 'Суудал дүүрсэн',
+      seatsLeft: (n: number) => `${n} суудал үлдсэн`,
     },
     projects: {
       eyebrow: 'Оюутны төслийн архив · 2025–2026',
-      heading: 'Тэмцээний төслийн сан',
+      heading: 'Оюутны төслийн сан',
       body: 'Монгол даяарх оюутнуудын санаачилга, төслүүдийг судалж, уламжлалт загвараас агуулга, инженерчлэл эсвэл заах арга барилаараа хэрхэн ялгарч буйг харьцуулж үзээрэй.',
       showingPrefix: 'Нийт',
       of: '-аас',
@@ -597,15 +637,15 @@ export const UI_COPY = {
       outcomeLabel: 'Үр дүн:',
       mentorEyebrow: 'Ментор ба илтгэгчийн сүлжээнд нэгдэх',
       mentorHeading:
-        'Илтгэл тавих, Demo Day шүүх эсвэл оюутны багт зөвлөгөө өгөх.',
+        'Илтгэл тавих, Арилжаа ба Mock Trial шүүх эсвэл оюутны багт зөвлөгөө өгөх.',
       mentorBody:
-        'Гэр Монгол нь дотоодын инженерүүд, их сургуулийн төгсөгчид, гадаадад ажиллаж буй монгол мэргэжилтнүүдийн дэмжлэгтэй бие даасан ТББ юм. Нэг илтгэл, бямба гарагийн лаб эсвэл долоо хоногт нэг цагийн ментор уулзалт хийх боломжтой.',
+        'Гэр Монгол нь дотоодын инженерүүд, санхүүгийн шинжээчид, бодлогын судлаачид, их сургуулийн төгсөгчид болон гадаадад ажиллаж буй монгол мэргэжилтнүүдийн дэмжлэгтэй бие даасан ТББ юм. Нэг илтгэл, бямба гарагийн лаб эсвэл долоо хоногт нэг цагийн ментор уулзалт хийх боломжтой.',
       activeMentors: 'Идэвхтэй ментор',
       partnerAimags: 'Хамтрагч аймаг',
       recordedLabel: 'Менторын хүсэлт бүртгэгдлээ',
       thankYou: (name: string) => `Баярлалаа, ${name}.`,
       recordedBody:
-        'Улаанбаатар дахь хөтөлбөрийн зохицуулагчид таны мэдээллийг хүлээн авсан бөгөөд 2026 оны өвлийн илтгэлийн цуврал эсвэл 5-р ээлжийн ментор цагийн хуваарьтай холбох болно.',
+        'Улаанбаатар дахь хөтөлбөрийн зохицуулагчид таны мэдээллийг хүлээн авсан бөгөөд удахгүй болох илтгэлийн цуврал, арилжааны тэмцээн эсвэл Mock Trial шүүгчийн багтай холбох болно.',
       submitAnother: 'Өөр хүсэлт илгээх',
       fullName: 'Овог нэр',
       fullNamePlaceholder: 'ж.нь: Энхболдын Батбаяр',
@@ -633,7 +673,7 @@ export const UI_COPY = {
       endorseProject: 'Төслийг дэмжих',
       endorsed: 'Дэмжсэн',
       done: 'Хаах',
-      pitchEyebrow: 'Оюутны тэмцээн · 5-р ээлжийн бүртгэл',
+      pitchEyebrow: 'Оюутны төслийн сан · Бүртгэл',
       pitchHeading: 'Оюутны төслөө илгээх',
       pitchIntro:
         'Өөрийн төсөл эсвэл сурагчдын байгууллагын талаар танилцуулна уу—ялангуяа агуулга, заах арга барил, инженерчлэл эсвэл хүргэлт нь уламжлалт загвараас юугаараа өөр болохыг онцлоорой.',
@@ -645,7 +685,7 @@ export const UI_COPY = {
       institutionPlaceholder: 'ж.нь: Монгол Улсын Их Сургууль',
       city: 'Хот эсвэл аймаг',
       cityPlaceholder: 'Улаанбаатар, Дархан, Эрдэнэт...',
-      track: 'Тэмцээний чиглэл',
+      track: 'Хөтөлбөрийн чиглэл',
       stage: 'Одоогийн шат',
       contactEmail: 'Холбоо барих и-мэйл',
       contactEmailPlaceholder: 'you@school.edu.mn',
@@ -716,8 +756,8 @@ export const UI_COPY = {
       pages: [
         { id: 'home' as PageId, label: 'Нүүр хуудас' },
         { id: 'programs' as PageId, label: 'Боловсролын чиглэлүүд' },
-        { id: 'tournament' as PageId, label: 'Оюутны тэмцээн' },
-        { id: 'projects' as PageId, label: 'Оролцогч төслийн сан' },
+        { id: 'tournament' as PageId, label: 'Арилжааны тэмцээн' },
+        { id: 'projects' as PageId, label: 'Оюутны төслийн сан' },
         { id: 'events' as PageId, label: 'Илтгэл ба практик лаб' },
         { id: 'impact' as PageId, label: 'Нөлөөлөл ба менторууд' },
       ],
@@ -758,7 +798,7 @@ export function getLocalizedMetrics(lang: Language) {
     {
       value: '14',
       label: 'Ажиллаж буй оюутны санаачилга',
-      context: 'Оюутны тэмцээний ээлжүүдээс төрөн гарсан',
+      context: 'Гэр Монголын хөтөлбөр, лабаас төрөн гарсан',
     },
   ];
 }
@@ -786,81 +826,50 @@ export function getLocalizedPillars(lang: Language): ProgramPillar[] {
       ...PROGRAM_PILLARS[1],
       title: 'Бизнес ба эдийн засгийн чадавхжуулалт',
       focus:
-        'Бизнес эрхлэлтийн сургалт, санхүүгийн мэдлэг, бичил тэтгэлэг, ажил мэргэжлийн бэлтгэл ба стартап хурдасгуур.',
+        'Ахлах анги ба их сургуулийн оюутнуудад зориулсан арилжааны (Trading) тэмцээн, бизнес эрхлэлтийн сургалт, санхүүгийн мэдлэг, бичил тэтгэлэг ба стартап хурдасгуур.',
       bestFor:
-        'Хувь хүмүүст тогтвортой амьжиргаа бүтээх эсвэл орон нутгийн жижиг бизнесийг дэмжихэд тохиромжтой.',
+        'Зах зээлийн арилжааны уралдаанд өрсөлдөх, стартап эхлүүлэх болон санхүүгийн мэдлэгээ хөгжүүлэх оюутан сурагчдад тохиромжтой.',
       summary:
-        'Тогтвортой амьжиргааг бүтээхэд туслах бизнес эрхлэлтийн сургалт, санхүүгийн мэдлэг, бичил тэтгэлэг, ажил мэргэжлийн бэлтгэл ба стартап хурдасгуур.',
+        'Ахлах анги болон их сургуулийн оюутны арилжааны тэмцээн, бизнес эрхлэлтийн сургалт, санхүүгийн мэдлэг, бичил тэтгэлэг ба стартап хурдасгуур.',
       deliverables: [
+        'Ахлах анги ба их сургуулийн оюутны арилжааны (Trading) тэмцээн',
         'Стартап хурдасгуур ба венчур питчийн клиникүүд',
-        'Нэгжийн эдийн засаг ба санхүүгийн боловсролын воркшоп',
+        'Нэгжийн эдийн засаг, эрсдэлийн удирдлага ба санхүүгийн боловсрол',
         'Залуу үүсгэн байгуулагчдад зориулсан хувьцаа шаардахгүй бичил тэтгэлэг',
       ],
-      annualCadence: 'Жилд 12 инкубаци · Шинэ бизнес эрхлэгчдэд нээлттэй',
+      annualCadence: 'Жилд 12 инкубаци ба арилжааны тэмцээн · Ахлах анги ба их сургуулийн оюутнуудад нээлттэй',
     },
     {
       ...PROGRAM_PILLARS[2],
       title: 'Бодлого, засаглал ба иргэний оролцоо',
       focus:
-        'Улс төрийн шинжлэх ухааны судалгаа, төрийн бодлогын өмгөөлөл, иргэний боловсрол, хууль эрх зүйн туслалцаа ба төрийн засаглал дахь залуучуудын манлайлал.',
+        'Улс төрийн шинжлэх ухааны шүүх хуралдааны дуурайх тэмцээн (Mock Trial), бодлогын судалгаа, иргэний боловсрол, хууль эрх зүйн туслалцаа ба залуучуудын манлайлал.',
       bestFor:
-        'Системийн өөрчлөлт хийх, сонгогчдыг чадавхжуулах эсвэл ирээдүйн бодлого тодорхойлогчдыг бэлтгэхэд тохиромжтой.',
+        'Улс төр, эрх зүйн шүүх хуралдааны мэтгэлцээн өрнүүлэх, бодлого боловсруулах ирээдүйн манлайлагчдад тохиромжтой.',
       summary:
-        'Улс төрийн шинжлэх ухааны судалгаа, төрийн бодлогын өмгөөлөл, иргэний боловсрол, хууль эрх зүйн туслалцаа болон төрийн ба олон нийтийн засаглал дахь залуучуудын манлайлал.',
+        'Улс төрийн шинжлэх ухааны Mock Trial шүүхийн дуурайх тэмцээн, төрийн бодлогын өмгөөлөл, иргэний боловсрол ба олон нийтийн засаглал дахь залуучуудын оролцоо.',
       deliverables: [
+        'Ахлах анги ба их сургуулийн улс төрийн шинжлэх ухааны Mock Trial тэмцээн',
         'Орон нутгийн бодлогын судалгаа ба оюутны ажлын хэсгүүд',
-        'Иргэний боловсрол ба сонгогчдын мэдлэгийг дээшлүүлэх аян',
-        'Хууль тогтоох мэтгэлцээн ба залуучуудын нөлөөллийн чуулган',
+        'Иргэний боловсрол, эрх зүйн мэтгэлцээн ба нөлөөллийн чуулган',
       ],
-      annualCadence: 'Жилд 8 бодлогын уулзалт · Иргэний феллоушип',
+      annualCadence: 'Mock Trial улирал + жилд 8 бодлогын уулзалт · Иргэний феллоушип',
     },
     {
       ...PROGRAM_PILLARS[3],
       title: 'Технологи ба инновац',
       focus:
-        'Дижитал бичиг үсэг, кодчлолын бүүткэмп, хиймэл оюун ухааны боловсрол ба технологид суурилсан нийгмийн шийдлүүд.',
+        'Дижитал бичиг үсэг, кодчлолын бүүткэмп, хиймэл оюун ухааны боловсрол, мэдрэгч техник хангамж ба технологид суурилсан нийгмийн шийдлүүд.',
       bestFor:
         'Дижитал ялгааг арилгах, олон нийтийн мэдээллийн хүртээмжийг шинэчлэхэд тохиромжтой.',
       summary:
         'Дижитал бичиг үсэг, код бичих сургалт, хиймэл оюун ухааны боловсрол болон мэдээллийн хүртээмжийг сайжруулах технологийн шийдлүүд.',
       deliverables: [
         'Full-stack вэб хөгжүүлэлт ба хиймэл оюун ухааны лаб',
-        '48 цагийн иргэний программ хангамж ба хакатоны спринт',
+        '48 цагийн иргэний программ хангамж ба техник хангамжийн хакатон',
         'Нээлттэй эх сурвалжтай монгол хэлний технологийн сан',
       ],
       annualCadence: 'Жилд 10 техникийн лаб · Анхан шатнаас бүтээгч хүртэл',
-    },
-    {
-      ...PROGRAM_PILLARS[4],
-      title: 'Байгаль орчин ба тогтвортой хөгжил',
-      focus:
-        'Уур амьсгалын эсрэг арга хэмжээ, байгаль хамгааллын төслүүд, тогтвортой хөдөө аж ахуй ба эко мэдлэгийн аян.',
-      bestFor:
-        'Олон нийтийн цэвэрлэгээ, ногоон эрчим хүчний сурталчилгаа эсвэл экологийн боловсролд тохиромжтой.',
-      summary:
-        'Уур амьсгалын өөрчлөлтийн эсрэг арга хэмжээ, байгаль хамгаалал, тогтвортой хөдөө аж ахуй, экологийн мэдлэг олгох болон ногоон эрчим хүчний сурталчилгааны аян.',
-      deliverables: [
-        'Хүйтэн цаг агаарын агаарын чанарын мэдрэгч угсрах лаб',
-        'Гэр хорооллын дулаалга, эрчим хүчний үр ашгийн спринт',
-        'Орон нутгийн байгаль хамгаалал ба мод тарих санаачилга',
-      ],
-      annualCadence: 'Жилд 8 бүтээлийн спринт · Тоног төхөөрөмжийн тэтгэлэгтэй',
-    },
-    {
-      ...PROGRAM_PILLARS[5],
-      title: 'Эрүүл мэнд ба олон нийтийн сайн сайхан',
-      focus:
-        'Сэтгэцийн эрүүл мэндийн мэдлэг, нийгмийн эрүүл мэндийн аян, шим тэжээл ба анхан шатны тусламжийн хүртээмж.',
-      bestFor:
-        'Олон нийтэд шууд дэмжлэг үзүүлэх болон урьдчилан сэргийлэх эрүүл мэндийн боловсролд тохиромжтой.',
-      summary:
-        'Сэтгэцийн эрүүл мэндийн мэдлэг, нийгмийн эрүүл мэндийн аян, зөв хооллолт болон анхан шатны тусламж үйлчилгээний хүртээмжийг нэмэгдүүлэх шууд дэмжлэг.',
-      deliverables: [
-        'Залуучуудын сэтгэцийн эрүүл мэндийн үе тэнгийн дэмжлэгийн сүлжээ',
-        'Олон нийтийн эрүүл мэнд ба урьдчилан сэргийлэх сургалтууд',
-        'Зөв хооллолт ба эрүүл амьдралын хэв маягийн аян',
-      ],
-      annualCadence: 'Жилийн турш · Олон нийтийн түншлэлийн сүлжээ',
     },
   ];
 }
@@ -870,24 +879,24 @@ export function getLocalizedTournamentStages(lang: Language) {
   return [
     {
       step: 'Үе шат 01',
-      title: 'Асуудлын товчлол ба шалгаруулалт',
+      title: 'Бүртгэл ба Зах зээлийн бэлтгэл сургалт',
       timeline: '1–2 дахь долоо хоног',
       description:
-        'Ганцаараа эсвэл 4 хүртэлх хүнтэй оюутны баг санаа эсвэл ажиллаж буй төслөө илгээнэ—одоогийн салбар хэрхэн ажилладаг, харин өөрсдөө агуулга, бүтэц, хүргэлтийг юугаар өөрчилж байгаагаа тайлбарлана.',
+        'Ахлах ангийн (1–3 сурагч) болон их сургуулийн (1–4 оюутан) багууд өөрийн ангилалд бүртгүүлж, виртуал арилжааны данс авч хувьцаа, валют, түүхий эд, эрсдэлийн удирдлагын сургалтад хамрагдана.',
     },
     {
       step: 'Үе шат 02',
-      title: 'Найман долоо хоногийн ээлжийн спринт',
-      timeline: '3–10 дахь долоо хоног',
+      title: 'Олон хөрөнгийн симуляци арилжаа',
+      timeline: '3–6 дахь долоо хоног',
       description:
-        'Шалгарсан багууд Монголын инженер, багш, үүсгэн байгуулагчидтай долоо хоног бүр Y-Combinator загварын зөвлөх уулзалтад орж, 7 хоног тутам бодит хэрэглэгч дээр туршин ахицаа тайлагнана.',
+        'Багууд макро эдийн засгийн мэдээ, тайлан болон бүсийн түүхий эдийн хөдөлгөөнд хариу үзүүлэх оноотой 4 арилжааны үед өрсөлдөнө. Эрсдэлд тохируулсан өгөөж, уналтын хязгаарыг сайн барьсан багууд тэргүүлнэ.',
     },
     {
       step: 'Үе шат 03',
-      title: 'Улаанбаатарын Demo Day',
-      timeline: '11 дэх долоо хоног',
+      title: 'Амьд шигшээ ба Стратегийн хамгаалалт',
+      timeline: '2027.01.16',
       description:
-        'Финалистууд шүүгчид, их сургуулийн деканууд, хандивлагчдын өмнө 5 минутын шууд танилцуулга, 3 минутын асуулт хариулт хийж хувьцаа шаардахгүй ₮4–₮10 саяын хэрэгжүүлэлтийн тэтгэлгийн төлөө өрсөлдөнө.',
+        'Шилдэг ахлах анги ба их сургуулийн финалистууд Гэр Инновацын Танхимд хугацаатай амьд кейс дээр арилжаа хийж, хөрөнгө оруулалтын шинжээчид, санхүүгийн багш нарын өмнө стратегиа хамгаалж тэтгэлгийн төлөө өрсөлдөнө.',
     },
   ];
 }
@@ -1060,16 +1069,27 @@ const MN_EVENT_OVERRIDES: Record<
     description:
       'Орчин үеийн сургалтын студи эхлүүлэх, төсөлд суурилсан монгол хөтөлбөр зохиох, нийгмийн зорилгоо санхүүгийн тогтвортой байдалтай тэнцвэржүүлэх тухай нээлттэй ярилцлага.',
   },
-  'evt-comp-foundry-demo': {
-    title: 'Өвлийн Demo Day ба Тэтгэлгийн шигшээ шат',
-    dateLabel: '2026.12.19',
-    timeLabel: '14:00 – 18:30 УБ',
-    venue: 'МУИС-ийн Төв номын сангийн хурлын танхим',
+  'evt-comp-trading': {
+    title: 'Монголын Залуучуудын Арилжааны Тэмцээн (Ахлах анги ба Их сургууль)',
+    dateLabel: '2027.01.16',
+    timeLabel: '10:00 – 17:00 УБ',
+    venue: 'Гэр Инновацын Танхим ба Зах зээлийн лаб',
     city: 'Улаанбаатар',
-    speaker: '5-р ээлжийн шигшээ 10 оюутны баг',
-    speakerRole: 'Монголын үүсгэн байгуулагчид, инженерүүд ба ТББ-ын түншүүд шүүнэ',
+    speaker: 'Гэр Монгол Бизнес, Санхүүгийн Баг',
+    speakerRole: 'Ахлах анги болон их сургуулийн тусдаа ангилалтай',
     description:
-      'Боловсрол, программ хангамж, техник инженерчлэл, нийгмийн нөлөөллийн чиглэлээр 10 оюутны баг ₮24 саяын өвлийн бичил тэтгэлгийн төлөө 5 минутын шууд танилцуулга хийнэ.',
+      'Ахлах анги болон их сургуулийн оюутнуудад зориулсан хувьцаа, валют, түүхий эдийн симуляци арилжааны тэмцээн. Оролцогчид багцын эрсдэл удирдаж, зах зээлийн кейс дээр стратегиа хамгаална.',
+  },
+  'evt-comp-mock-trial': {
+    title: 'Улс төрийн шинжлэх ухаан ба Иргэний Mock Trial тэмцээн',
+    dateLabel: '2027.01.30',
+    timeLabel: '09:30 – 17:30 УБ',
+    venue: 'МУИС-ийн Шүүх хуралдааны дуурайх танхим, 2-р байр',
+    city: 'Улаанбаатар',
+    speaker: 'Гэр Монгол Бодлого, Эрх зүйн Феллоу нар',
+    speakerRole: 'Үндсэн хуулийн судлаачид ба бодлогын мэргэжилтнүүд шүүнэ',
+    description:
+      'Оюутан сурагчид яллагч, өмгөөлөгч, бодлогын гэрчийн дүрээр Үндсэн хууль ба төрийн засаглалын бодит кейсийг бичгийн нотолгоо болон амьд байцаалтаар шүүн хэлэлцэх бүтэн өдрийн Mock Trial тэмцээн.',
   },
   'evt-lab-solar-hardware': {
     title: 'Хүйтэн уур амьсгалын мэдрэгч ба нарны загварчлалын лаб',
@@ -1124,7 +1144,7 @@ export function getLocalizedTestimonials(lang: Language): Testimonial[] {
     {
       id: 'test-1',
       quote:
-        'Гэр Монголын тэмцээнээс өмнө Номад Студио ердөө түрээсийн өрөөний зургаан эвхдэг сандал, сурагчид томьёо цээжлэх дургүй гэсэн таамаг төдий байлаа. Найман долоо хоногийн долоо хоног тутмын шүүмж зөвлөгөө бидэнд Сократ хөтөлбөрөө цэгцэлж, үр дүнгээ хэмжин, сургалтын чанараа алдалгүй 142 сурагчтай болоход тусалсан.',
+        'Гэр Монголын менторшип хөтөлбөрт нэгдэхээс өмнө Номад Студио ердөө түрээсийн өрөөний зургаан эвхдэг сандал, сурагчид томьёо цээжлэх дургүй гэсэн таамаг төдий байлаа. Долоо хоног тутмын шүүмж зөвлөгөө бидэнд Сократ хөтөлбөрөө цэгцэлж, үр дүнгээ хэмжин, сургалтын чанараа алдалгүй 142 сурагчтай болоход тусалсан.',
       name: 'Бат-Эрдэнийн Тэнүүн',
       role: 'Үүсгэн байгуулагч, Номад Студио Сургалтын Лаб',
       organization: '4-р ээлжийн тэтгэлэгт',
@@ -1142,11 +1162,11 @@ export function getLocalizedTestimonials(lang: Language): Testimonial[] {
     {
       id: 'test-3',
       quote:
-        'Илтгэлийн цуврал ба тэмцээний ментор цагт оролцох нь Улаанбаатарын шинэ үеийн инженерүүдэд хөрөнгө оруулах хамгийн үр өгөөжтэй зам байлаа. Эдгээр оюутнууд өрөвдүүлэх биш, харин бодитой шүүмж ба шударга тайз хүсэж байна.',
+        'Илтгэлийн цуврал ба оюутны ментор цагт оролцох нь Улаанбаатарын шинэ үеийн авьяастнуудад хөрөнгө оруулах хамгийн үр өгөөжтэй зам байлаа. Эдгээр оюутнууд өрөвдүүлэх биш, харин бодитой шүүмж ба шударга тайз хүсэж байна.',
       name: 'Цогтбаатарын Дэлгэрмаа',
       role: 'Хамтран үүсгэн байгуулагч',
       organization: 'Steppe EdTech Collective',
-      outcome: 'Дараалсан 3 ээлжид 9 оюутны багт менторлосон',
+      outcome: 'Дараалсан 3 улиралд 9 оюутны багт менторлосон',
     },
   ];
 }
@@ -1226,7 +1246,7 @@ const MN_MINI_WORKSHOP_OVERRIDES: Record<
     speakerPhotoAlt:
       'Доржийн Саран-Гуа Гэр Инновацын Танхимд оюутнуудад нэгж эдийн засгийн тооцоо тайлбарлаж буй зураг',
     description:
-      'Оюутны санаагаа зардал, ашгийн бодит тооцоонд тулгуурласан 5 минутын цэгцтэй Demo Day танилцуулга болгоно. Түүхий санаагаа авчирч бусад оролцогчидтой шууд туршаарай.',
+      'Оюутны бизнес эсвэл арилжааны санаагаа зардал, эрсдэл, ашгийн бодит тооцоонд тулгуурласан 5 минутын цэгцтэй танилцуулга болгоно. Түүхий санаагаа авчирч бусад оролцогчидтой шууд туршаарай.',
     deliverable: '5 слайдын танилцуулгын бүтэц ба энгийн ашиг-зардлын хүснэгт',
   },
   'ws-arduino-sensor': {

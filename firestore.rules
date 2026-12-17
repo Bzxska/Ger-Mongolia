@@ -52,9 +52,7 @@ service cloud.firestore {
         'Education & Youth Development',
         'Business & Economic Empowerment',
         'Policy, Governance & Civic Engagement',
-        'Technology & Innovation',
-        'Environment & Sustainability',
-        'Health & Community Well-being'
+        'Technology & Innovation'
       ];
     }
 
@@ -64,7 +62,8 @@ service cloud.firestore {
 
     function isAllowedInitialEventStat(eventId, capacity, seatsTaken) {
       return (eventId == 'evt-speaker-edtech' && capacity == 120 && seatsTaken == 95)
-        || (eventId == 'evt-comp-foundry-demo' && capacity == 220 && seatsTaken == 189)
+        || (eventId == 'evt-comp-trading' && capacity == 150 && seatsTaken == 87)
+        || (eventId == 'evt-comp-mock-trial' && capacity == 100 && seatsTaken == 63)
         || (eventId == 'evt-lab-solar-hardware' && capacity == 40 && seatsTaken == 32)
         || (eventId == 'evt-speaker-software-export' && capacity == 110 && seatsTaken == 79)
         || (eventId == 'evt-comp-civic-case' && capacity == 80 && seatsTaken == 55)

@@ -113,3 +113,155 @@
     transparent 100%
   );
 }
+
+@keyframes google-prism-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes google-sheen-sweep {
+  0%,
+  58% {
+    transform: translateX(-160%) skewX(-24deg);
+  }
+  78%,
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+  }
+}
+
+@keyframes google-aura-pulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.03);
+  }
+}
+
+.google-prism-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5px;
+  border-radius: 9999px;
+  isolation: isolate;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+}
+
+.google-prism-btn:hover:not(:disabled) {
+  transform: translateY(-1.5px) scale(1.02);
+}
+
+.google-prism-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.google-prism-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    #4285f4,
+    #34a853,
+    #fbbc05,
+    #ea4335,
+    #4285f4
+  );
+  filter: blur(11px);
+  z-index: -1;
+  pointer-events: none;
+  animation: google-aura-pulse 3.2s ease-in-out infinite;
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+
+.google-prism-btn:hover:not(:disabled) .google-prism-glow {
+  opacity: 0.92;
+  filter: blur(14px);
+}
+
+.google-prism-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.google-prism-ring::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    #4285f4 0deg,
+    #ffffff 42deg,
+    #34a853 95deg,
+    #fbbc05 185deg,
+    #ffffff 230deg,
+    #ea4335 280deg,
+    #4285f4 360deg
+  );
+  animation: google-prism-spin 3.8s linear infinite;
+}
+
+.google-prism-btn:hover:not(:disabled) .google-prism-ring::before {
+  animation-duration: 1.9s;
+}
+
+.google-prism-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #151722 0%, #090a10 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  transition: background 220ms ease;
+}
+
+.google-prism-btn:hover:not(:disabled) .google-prism-inner {
+  background: linear-gradient(180deg, #1b1e2e 0%, #0c0e17 100%);
+}
+
+.google-prism-sheen {
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: google-sheen-sweep 4.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .google-prism-glow,
+  .google-prism-ring::before,
+  .google-prism-sheen {
+    animation: none;
+  }
+}
+

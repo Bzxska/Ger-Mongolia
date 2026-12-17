@@ -13,9 +13,7 @@ export type Track =
   | 'Education & Youth Development'
   | 'Business & Economic Empowerment'
   | 'Policy, Governance & Civic Engagement'
-  | 'Technology & Innovation'
-  | 'Environment & Sustainability'
-  | 'Health & Community Well-being';
+  | 'Technology & Innovation';
 
 export type TrackFilter = 'All' | Track;
 

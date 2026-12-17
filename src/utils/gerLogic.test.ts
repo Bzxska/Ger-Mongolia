@@ -60,7 +60,10 @@ test('parseStoredLanguage returns mn for mn and defaults all other values to en'
 
 test('bilingual seed content preserves exact item counts and IDs across EN and MN', () => {
   assert.equal(getLocalizedMetrics('mn').length, getLocalizedMetrics('en').length);
-  assert.equal(getLocalizedPillars('mn').length, getLocalizedPillars('en').length);
+  const enPillars = getLocalizedPillars('en');
+  const mnPillars = getLocalizedPillars('mn');
+  assert.equal(enPillars.length, 4);
+  assert.equal(mnPillars.length, enPillars.length);
   assert.equal(
     getLocalizedTournamentStages('mn').length,
     getLocalizedTournamentStages('en').length
@@ -87,6 +90,8 @@ test('bilingual seed content preserves exact item counts and IDs across EN and M
     enEvents.map((e) => e.id)
   );
   assert.notEqual(mnEvents[0].title, enEvents[0].title);
+  assert.ok(enEvents.some((e) => e.id === 'evt-comp-trading'));
+  assert.ok(enEvents.some((e) => e.id === 'evt-comp-mock-trial'));
 });
 
 test('filterProjects narrows by track and search keyword across conventional/reimagined approaches', () => {
@@ -341,6 +346,20 @@ test('mergeSiteContent and formatCountTemplate preserve defaults while applying 
 
   assert.equal(formatCountTemplate('Upcoming Events ({count})', 7), 'Upcoming Events (7)');
   assert.equal(formatCountTemplate('Events', 4), 'Events (4)');
+
+  // Legacy YC tournament / removed tracks CMS snapshot upgrades cleanly
+  const upgraded = mergeSiteContent('en', {
+    nav: {
+      ...defaults.nav,
+      tournament: 'Tournament',
+    },
+    tournament: {
+      ...defaults.tournament,
+      eyebrow: 'Flagship Venture Tournament · Y-Combinator-Style Student Cohorts',
+    },
+  });
+  assert.equal(upgraded.nav.tournament, 'Trading Comp');
+  assert.equal(upgraded.tournament.eyebrow, defaults.tournament.eyebrow);
 });
 
 

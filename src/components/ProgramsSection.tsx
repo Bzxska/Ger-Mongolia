@@ -34,8 +34,6 @@ const WORKSHOP_TRACK_FILTERS: TrackFilter[] = [
   'Business & Economic Empowerment',
   'Policy, Governance & Civic Engagement',
   'Technology & Innovation',
-  'Environment & Sustainability',
-  'Health & Community Well-being',
 ];
 
 const TRIPTYCH_IMAGES = [
@@ -139,8 +137,8 @@ export function ProgramsSection({
           })}
         </div>
 
-        {/* Interactive 6-Pillar Observatory Rail */}
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        {/* Interactive 4-Pillar Observatory Rail */}
+        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-2.5">
           {pillars.map((pillar, index) => {
             const isActive = activePillarIndex === index;
             return (
@@ -175,7 +173,7 @@ export function ProgramsSection({
           })}
         </div>
 
-        {/* Ruled Obsidian Specular Ledger for all 6 Pillars */}
+        {/* Ruled Obsidian Specular Ledger for all 4 Pillars */}
         <div className="mt-6 border-t border-b border-white/15 divide-y divide-white/[0.08]">
           {pillars.map((pillar, index) => {
             const isHighlighted = activePillarIndex === index;

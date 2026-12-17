@@ -84,12 +84,12 @@ export function AdminTournamentTab({
       <section className={ADMIN_CARD_CLASS}>
         <div>
           <h2 className="font-serif text-xl font-medium text-white">
-            {mn ? 'Тэмцээний хэсгийн мэдээлэл' : 'Tournament Overview & Spotlight'}
+            {mn ? 'Арилжааны тэмцээний мэдээлэл' : 'Trading Competition Overview'}
           </h2>
           <p className="text-xs text-zinc-400 mt-1">
             {mn
-              ? 'Тэмцээний гарчиг, тайлбар болон онцлох жишээ төслийг сонгоно уу.'
-              : 'Configure Tournament copy, button labels, and the Featured Case Study project.'}
+              ? 'Ахлах анги ба их сургуулийн арилжааны тэмцээний гарчиг, тайлбар болон ангиллын нэрийг засна.'
+              : 'Configure Trading Competition copy, button labels, and High School / University division headings.'}
           </p>
         </div>
 
@@ -190,7 +190,7 @@ export function AdminTournamentTab({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className={ADMIN_LABEL_CLASS}>
-              {mn ? 'Уламжлалт загвар гарчиг' : 'Conventional Label'}
+              {mn ? 'Ахлах ангийн ангилал гарчиг' : 'High School Division Label'}
             </label>
             <input
               type="text"
@@ -203,7 +203,7 @@ export function AdminTournamentTab({
           </div>
           <div>
             <label className={ADMIN_LABEL_CLASS}>
-              {mn ? 'Шинэчилсэн загвар гарчиг' : 'Reimagined Label'}
+              {mn ? 'Их сургуулийн ангилал гарчиг' : 'University Division Label'}
             </label>
             <input
               type="text"
@@ -236,13 +236,13 @@ export function AdminTournamentTab({
           <div>
             <h2 className="font-serif text-xl font-medium text-white">
               {mn
-                ? `Тэмцээний үе шатууд (${draft.tournamentStages.length})`
-                : `Tournament Stages (${draft.tournamentStages.length})`}
+                ? `Арилжааны тэмцээний үе шатууд (${draft.tournamentStages.length})`
+                : `Trading Competition Rounds (${draft.tournamentStages.length})`}
             </h2>
             <p className="text-xs text-zinc-400 mt-1">
               {mn
-                ? 'Тэмцээний алхам, хугацаа болон тайлбарыг нэмж, засна.'
-                : 'Add, reorder, edit, or delete steps on the Tournament timeline.'}
+                ? 'Арилжааны тэмцээний үе шат, хугацаа болон тайлбарыг нэмж, засна.'
+                : 'Add, reorder, edit, or delete rounds on the Trading Competition timeline.'}
             </p>
           </div>
           <button

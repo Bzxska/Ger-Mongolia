@@ -1,6 +1,6 @@
 {
   "name": "Ger Mongolia",
-  "description": "Youth education NGO and student venture tournament in Ulaanbaatar advancing business, engineering, software, and social impact leadership.",
+  "description": "Youth education NGO in Ulaanbaatar hosting student trading competitions, political science mock trials, speaker series, and engineering labs.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -24,8 +24,6 @@ const TRACK_OPTIONS: Track[] = [
   'Business & Economic Empowerment',
   'Policy, Governance & Civic Engagement',
   'Technology & Innovation',
-  'Environment & Sustainability',
-  'Health & Community Well-being',
 ];
 
 const CONTRIBUTION_OPTIONS: MentorApplicationInput['contributionType'][] = [

@@ -40,8 +40,8 @@ export const IMPACT_METRICS = [
   },
   {
     value: '14',
-    label: 'Student ventures operating',
-    context: 'Launched through student tournament cohorts',
+    label: 'Student projects operating',
+    context: 'Built through Ger Mongolia programs & labs',
   },
 ];
 
@@ -72,17 +72,18 @@ export const PROGRAM_PILLARS: ProgramPillar[] = [
     track: 'Business & Economic Empowerment',
     title: 'Business & Economic Empowerment',
     focus:
-      'Entrepreneurship training, financial literacy, micro-grants, career readiness, and startup incubation.',
+      'Student trading competitions for high school and university students, entrepreneurship training, financial literacy, micro-grants, and startup incubation.',
     bestFor:
-      'Helping individuals build sustainable livelihoods or supporting local small businesses.',
+      'Students competing in live trading simulations, building ventures, or developing financial literacy.',
     summary:
-      'Entrepreneurship training, financial literacy, micro-grants, career readiness, and startup incubation helping individuals build sustainable livelihoods.',
+      'Student trading competitions for high school and university students alongside entrepreneurship training, financial literacy, micro-grants, and startup incubation.',
     deliverables: [
+      'High-school & university student trading competition',
       'Startup incubation and venture pitch clinics',
-      'Unit economics & financial literacy workshops',
+      'Unit economics, market risk & financial literacy workshops',
       'Equity-free micro-grants for youth founders',
     ],
-    annualCadence: '12 incubations / year · Open to aspiring founders',
+    annualCadence: '12 incubations & trading rounds / year · Open to high school & university students',
     image: ASSET_PATHS.speakerHall,
     imageAlt:
       'A Mongolian founder speaking on stage during a Ger Mongolia youth economic seminar while attendees take notes',
@@ -93,17 +94,17 @@ export const PROGRAM_PILLARS: ProgramPillar[] = [
     track: 'Policy, Governance & Civic Engagement',
     title: 'Policy, Governance & Civic Engagement',
     focus:
-      'Political science research, public policy advocacy, civic education, legal aid, and youth leadership in government.',
+      'Political science mock trials, policy research, public policy advocacy, civic education, legal aid, and youth leadership in governance.',
     bestFor:
-      'Influencing systemic change, educating voters, or training future policymakers.',
+      'High school and university students debating mock trials, influencing systemic change, or training as future policymakers.',
     summary:
-      'Political science research, public policy advocacy, civic education, legal aid, and youth leadership in government and community governance.',
+      'Political science mock trials, public policy advocacy, civic education, legal aid, and youth leadership in government and civic institutions.',
     deliverables: [
+      'High-school & university Political Science Mock Trial tournament',
       'Municipal policy research & student working groups',
-      'Civic education and voter literacy campaigns',
-      'Legislative debate and youth advocacy summits',
+      'Civic education, legal advocacy & legislative debate summits',
     ],
-    annualCadence: '8 policy roundtables / year · Civic fellows',
+    annualCadence: 'Mock trial season + 8 policy roundtables / year · Civic fellows',
   },
   {
     id: 'pillar-technology',
@@ -111,14 +112,14 @@ export const PROGRAM_PILLARS: ProgramPillar[] = [
     track: 'Technology & Innovation',
     title: 'Technology & Innovation',
     focus:
-      'Digital literacy, coding bootcamps, AI education, and tech-driven social solutions.',
+      'Digital literacy, coding bootcamps, AI education, sensor hardware labs, and tech-driven social solutions.',
     bestFor:
-      'Bridging the digital divide and modernizing how communities access information.',
+      'Bridging the digital divide and modernizing how communities build tools and access information.',
     summary:
       'Digital literacy, coding bootcamps, AI education, and tech-driven social solutions bridging the digital divide and modernizing community information access.',
     deliverables: [
       'Full-stack web development and AI literacy labs',
-      '48-hour civic software and hackathon sprints',
+      '48-hour civic software and hardware hackathon sprints',
       'Open-source Mongolian language tool repositories',
     ],
     annualCadence: '10 technical labs / year · Beginners to builders',
@@ -126,64 +127,29 @@ export const PROGRAM_PILLARS: ProgramPillar[] = [
     imageAlt:
       'Young Mongolian software engineers collaborating on digital technology solutions in a modern tech studio',
   },
-  {
-    id: 'pillar-environment',
-    index: '05',
-    track: 'Environment & Sustainability',
-    title: 'Environment & Sustainability',
-    focus:
-      'Climate action, conservation projects, sustainable agriculture, and eco-awareness campaigns.',
-    bestFor:
-      'Community cleanups, green energy advocacy, or environmental education.',
-    summary:
-      'Climate action, conservation projects, sustainable agriculture, and eco-awareness campaigns supporting community cleanups and green energy advocacy.',
-    deliverables: [
-      'Cold-climate particulate air sensor build labs',
-      'Peri-urban ger district thermal efficiency sprints',
-      'Regional conservation and school tree-planting initiatives',
-    ],
-    annualCadence: '8 build sprints / year · Hardware stipends included',
-  },
-  {
-    id: 'pillar-health',
-    index: '06',
-    track: 'Health & Community Well-being',
-    title: 'Health & Community Well-being',
-    focus:
-      'Mental health awareness, public health campaigns, nutrition, and access to basic care.',
-    bestFor: 'Direct community support and preventative health education.',
-    summary:
-      'Mental health awareness, public health campaigns, nutrition, and access to basic care providing direct community support and preventative health education.',
-    deliverables: [
-      'Youth mental health peer support networks',
-      'Community wellness and preventative care seminars',
-      'Nutrition and public health awareness campaigns',
-    ],
-    annualCadence: 'Year-round outreach · Community partner network',
-  },
 ];
 
 export const TOURNAMENT_STAGES = [
   {
-    step: 'Stage 01',
-    title: 'Problem Brief & Selection',
+    step: 'Round 01',
+    title: 'Registration & Market Bootcamp',
     timeline: 'Weeks 1–2',
     description:
-      'Student solo founders or teams of up to four submit a working idea or active project—explaining both how the field currently operates and what they are changing in content, structure, or delivery.',
+      'High school teams (1–3 students) and university teams (1–4 students) enroll in their division, receive virtual trading accounts, and join pre-competition workshops on equities, FX, commodities, and position sizing.',
   },
   {
-    step: 'Stage 02',
-    title: 'Eight-Week Cohort Sprint',
-    timeline: 'Weeks 3–10',
+    step: 'Round 02',
+    title: 'Simulated Multi-Asset Trading',
+    timeline: 'Weeks 3–6',
     description:
-      'Selected cohorts join weekly Y-Combinator-style office hours with Mongolian engineers, educators, and founders. Teams test prototypes with real users every seven days and present concise weekly progress logs.',
+      'Teams trade across four scored market sessions responding to real-time macro releases, earnings catalysts, and regional commodity swings. Rankings reward risk-adjusted returns and drawdown discipline over reckless leverage.',
   },
   {
-    step: 'Stage 03',
-    title: 'Ulaanbaatar Demo Day',
-    timeline: 'Week 11',
+    step: 'Round 03',
+    title: 'Live Finals & Strategy Defense',
+    timeline: 'Jan 16, 2027',
     description:
-      'Finalists deliver a five-minute live pitch and three-minute Q&A before community judges, university deans, and philanthropic partners competing for equity-free ₮4M–₮10M execution grants.',
+      'Top high-school and university finalists compete in a live timed trading case at Ger Innovation Hall and defend their portfolio thesis and risk memo before practicing analysts and finance faculty for scholarships and awards.',
   },
 ];
 
@@ -221,7 +187,7 @@ export const INITIAL_PROJECTS: TournamentProject[] = [
     founder: 'Anujin Ganzorig & Bilguun T.',
     institution: 'Mongolian University of Science & Technology',
     city: 'Ulaanbaatar',
-    track: 'Environment & Sustainability',
+    track: 'Technology & Innovation',
     cohort: 'Spring 2026 Finalist',
     stage: 'Running Pilot',
     conventionalApproach:
@@ -350,20 +316,36 @@ export const INITIAL_EVENTS: GerEvent[] = [
     track: 'Education & Youth Development',
   },
   {
-    id: 'evt-comp-foundry-demo',
-    title: 'Winter Demo Day & Seed Grant Pitch Finals',
+    id: 'evt-comp-trading',
+    title: 'Mongolia Youth Trading Competition (High School & University)',
     category: 'Competitions',
-    dateLabel: 'Dec 19, 2026',
-    timeLabel: '14:00 – 18:30 ULAT',
-    venue: 'NUM Central Library Auditorium',
+    dateLabel: 'Jan 16, 2027',
+    timeLabel: '10:00 – 17:00 ULAT',
+    venue: 'Ger Innovation Hall & Market Lab',
     city: 'Ulaanbaatar',
-    speaker: 'Cohort 05 Finalist Teams (10 Pitches)',
-    speakerRole: 'Judged by Mongolian Founders, Engineers & NGO Partners',
+    speaker: 'Ger Mongolia Business & Finance Desk',
+    speakerRole: 'Separate High-School & University Divisions',
     description:
-      'Watch ten student-led teams present five-minute live pitches across education, software, hardware, and social impact—competing for ₮24M in Winter cycle micro-grants.',
-    capacity: 220,
-    seatsTaken: 188,
+      'A multi-round simulated equities, FX, and commodities trading competition for high school and university students. Teams manage portfolio risk, execute live market cases, and defend strategy memos before practicing analysts.',
+    capacity: 150,
+    seatsTaken: 86,
     track: 'Business & Economic Empowerment',
+  },
+  {
+    id: 'evt-comp-mock-trial',
+    title: 'Political Science & Civic Mock Trial Tournament',
+    category: 'Competitions',
+    dateLabel: 'Jan 30, 2027',
+    timeLabel: '09:30 – 17:30 ULAT',
+    venue: 'NUM Moot Courtroom, Building II',
+    city: 'Ulaanbaatar',
+    speaker: 'Ger Mongolia Policy & Law Fellows',
+    speakerRole: 'Judged by Constitutional Scholars & Policy Practitioners',
+    description:
+      'Students step into the roles of prosecutors, defense counsel, and policy witnesses in a full-day political science mock trial—arguing constitutional and public-governance cases with written briefs and live cross-examination.',
+    capacity: 100,
+    seatsTaken: 62,
+    track: 'Policy, Governance & Civic Engagement',
   },
   {
     id: 'evt-lab-solar-hardware',
@@ -376,10 +358,10 @@ export const INITIAL_EVENTS: GerEvent[] = [
     speaker: 'Bat-Ochir Namsrai',
     speakerRole: 'Lead Hardware Engineer, Gobi CleanTech',
     description:
-      'Bring a laptop and build a working -30°C battery-managed environmental logger from schematic to PCB enclosure. All microcontrollers and sensor kits are provided free to youth attendees.',
+      'Bring a laptop and build a working -30°C battery-managed sensor logger from schematic to PCB enclosure. All microcontrollers and sensor kits are provided free to youth attendees.',
     capacity: 40,
     seatsTaken: 31,
-    track: 'Environment & Sustainability',
+    track: 'Technology & Innovation',
   },
   {
     id: 'evt-speaker-software-export',
@@ -408,7 +390,7 @@ export const INITIAL_EVENTS: GerEvent[] = [
     speaker: 'Ger Mongolia Regional Fellows',
     speakerRole: 'Open to High-School & University Teams of 3–4',
     description:
-      'One-day field research and solution sprint focused on rural youth STEM access, municipal water efficiency, and student-run community learning hubs.',
+      'One-day field research and solution sprint focused on rural youth STEM access, municipal governance efficiency, and student-run community learning hubs.',
     capacity: 80,
     seatsTaken: 54,
     track: 'Policy, Governance & Civic Engagement',
@@ -419,7 +401,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'test-1',
     quote:
-      'Before joining the Ger Mongolia tournament, Nomad Studio was just six folding chairs in a rented room and a hunch that students hated memorizing formulas. Eight weeks of weekly critiques helped us structure our Socratic curriculum, publish clear outcomes, and grow to 142 students without losing our teaching intimacy.',
+      'Before joining Ger Mongolia’s mentorship circles, Nomad Studio was just six folding chairs in a rented room and a hunch that students hated memorizing formulas. Weekly mentor critiques helped us structure our Socratic curriculum, publish clear outcomes, and grow to 142 students without losing our teaching intimacy.',
     name: 'Tenuun Bat-Erdene',
     role: 'Founder, Nomad Studio Learning Lab',
     organization: 'Cohort 04 Grant Recipient',
@@ -437,11 +419,11 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'test-3',
     quote:
-      'Mentoring through the speaker series and tournament office hours has been the highest-leverage way to invest in Ulaanbaatar’s technical talent. These students are not asking for charity—they are asking for rigorous feedback and an honest stage.',
+      'Mentoring through the speaker series and student office hours has been the highest-leverage way to invest in Ulaanbaatar’s talent. These students are not asking for charity—they are asking for rigorous feedback and an honest stage.',
     name: 'Delgermaa Tsogtbaatar',
     role: 'Co-Founder',
     organization: 'Steppe EdTech Collective',
-    outcome: 'Mentored 9 student teams across 3 consecutive cohorts',
+    outcome: 'Mentored 9 student teams across 3 consecutive cycles',
   },
 ];
 
@@ -490,7 +472,7 @@ export const INITIAL_MINI_WORKSHOPS: MiniWorkshop[] = [
     speakerPhotoAlt:
       'Saran-Gua Dorj walking students through unit economics charts on a flipchart at Ger Innovation Hall',
     description:
-      'Distill your student idea into a crisp five-minute Demo Day narrative backed by real cost and margin numbers. Bring a rough concept and test it live with peer founders.',
+      'Distill your student business or trading thesis into a crisp five-minute presentation backed by real cost, risk, and margin numbers. Bring a rough concept and test it live with peers.',
     deliverable: 'A sharp 5-slide pitch outline and simple break-even sheet',
     capacity: 30,
     seatsTaken: 21,
