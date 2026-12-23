@@ -76,6 +76,7 @@ import { ImpactSection } from './components/ImpactSection';
 import { AdminPage } from './components/AdminPage';
 import { EventRsvpModal, ProjectDetailModal } from './components/PitchModals';
 import { Footer } from './components/Footer';
+import { YouthBackdrop } from './components/YouthBackdrop';
 
 const STORAGE_KEYS = {
   lang: 'ger_mongolia_lang_v1',
@@ -104,6 +105,7 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageId>(() =>
     parsePageFromHash(window.location.hash)
   );
+  const [pageTransitionKey, setPageTransitionKey] = useState<number>(0);
 
   // Firebase Auth state
   const [user, setUser] = useState<AuthUserSummary | null>(null);
@@ -203,7 +205,13 @@ export default function App() {
 
   useEffect(() => {
     function handleHashChange() {
-      setActivePage(parsePageFromHash(window.location.hash));
+      const next = parsePageFromHash(window.location.hash);
+      setActivePage((prev) => {
+        if (prev !== next) {
+          setPageTransitionKey((count) => count + 1);
+        }
+        return next;
+      });
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
     window.addEventListener('hashchange', handleHashChange);
@@ -373,6 +381,7 @@ export default function App() {
 
   function navigateToPage(page: PageId) {
     setActivePage(page);
+    setPageTransitionKey((count) => count + 1);
     const nextHash = getHashForPage(page);
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
@@ -598,10 +607,18 @@ export default function App() {
   return (
     <ErrorBoundary lang={lang}>
       <div
-        className="min-h-screen bg-[#050507] text-zinc-100 flex flex-col"
+        className="relative min-h-screen text-zinc-100 flex flex-col"
         data-active-page={activePage}
         data-lang={lang}
       >
+        <YouthBackdrop activePage={activePage} />
+        {pageTransitionKey > 0 && (
+          <div
+            key={`sweep-${pageTransitionKey}`}
+            aria-hidden="true"
+            className="page-sweep-bar"
+          />
+        )}
         <Header
           lang={lang}
           activePage={activePage}
@@ -616,7 +633,7 @@ export default function App() {
           onOpenAdminPage={() => navigateToPage('admin')}
         />
 
-        <main className="flex-1">
+        <main className="relative z-10 flex-1">
 
           {statusNotice && (
             <div
@@ -638,117 +655,122 @@ export default function App() {
             </div>
           )}
 
-          {activePage === 'home' && (
-            <HeroSection
-              lang={lang}
-              siteContent={activeSiteContent}
-              projectCount={allProjects.length}
-              eventCount={allEvents.length}
-              onNavigate={navigateToPage}
-            />
-          )}
+          <div
+            key={`${activePage}-${pageTransitionKey}`}
+            className={`page-enter-${activePage}`}
+          >
+            {activePage === 'home' && (
+              <HeroSection
+                lang={lang}
+                siteContent={activeSiteContent}
+                projectCount={allProjects.length}
+                eventCount={allEvents.length}
+                onNavigate={navigateToPage}
+              />
+            )}
 
-          {activePage === 'programs' && (
-            <ProgramsSection
-              lang={lang}
-              siteContent={activeSiteContent}
-              miniWorkshops={allMiniWorkshops}
-              registeredEventIds={registeredEventIds}
-              onSelectTrackProjects={handleSelectTrackFromPrograms}
-              onStartRsvp={(event) => setActiveRsvpEvent(event)}
-              onCancelRsvp={(eventId) => void handleCancelRsvp(eventId)}
-            />
-          )}
+            {activePage === 'programs' && (
+              <ProgramsSection
+                lang={lang}
+                siteContent={activeSiteContent}
+                miniWorkshops={allMiniWorkshops}
+                registeredEventIds={registeredEventIds}
+                onSelectTrackProjects={handleSelectTrackFromPrograms}
+                onStartRsvp={(event) => setActiveRsvpEvent(event)}
+                onCancelRsvp={(eventId) => void handleCancelRsvp(eventId)}
+              />
+            )}
 
-          {activePage === 'tournament' && (
-            <TournamentSection
-              lang={lang}
-              siteContent={activeSiteContent}
-              tradingEvent={
-                allEvents.find((event) => event.id === 'evt-comp-trading') ??
-                null
-              }
-              isRegisteredForTrading={registeredEventIds.includes(
-                'evt-comp-trading'
-              )}
-              totalProjectCount={allProjects.length}
-              onStartRsvp={(event) => setActiveRsvpEvent(event)}
-              onCancelRsvp={(eventId) => void handleCancelRsvp(eventId)}
-              onOpenEventsPage={() => navigateToPage('events')}
-              onOpenProjectsPage={() => navigateToPage('projects')}
-            />
-          )}
+            {activePage === 'tournament' && (
+              <TournamentSection
+                lang={lang}
+                siteContent={activeSiteContent}
+                tradingEvent={
+                  allEvents.find((event) => event.id === 'evt-comp-trading') ??
+                  null
+                }
+                isRegisteredForTrading={registeredEventIds.includes(
+                  'evt-comp-trading'
+                )}
+                totalProjectCount={allProjects.length}
+                onStartRsvp={(event) => setActiveRsvpEvent(event)}
+                onCancelRsvp={(eventId) => void handleCancelRsvp(eventId)}
+                onOpenEventsPage={() => navigateToPage('events')}
+                onOpenProjectsPage={() => navigateToPage('projects')}
+              />
+            )}
 
-          {activePage === 'projects' && (
-            <ProjectsSection
-              lang={lang}
-              siteContent={activeSiteContent}
-              projects={allProjects}
-              filteredProjects={filteredProjects}
-              selectedTrack={selectedTrack}
-              searchQuery={searchQuery}
-              endorsedIds={allEndorsedIds}
-              onSelectTrack={setSelectedTrack}
-              onSearchChange={setSearchQuery}
-              onInspectProject={(project) => setInspectedProjectId(project.id)}
-              onToggleEndorse={(project) => void handleToggleEndorse(project)}
-            />
-          )}
+            {activePage === 'projects' && (
+              <ProjectsSection
+                lang={lang}
+                siteContent={activeSiteContent}
+                projects={allProjects}
+                filteredProjects={filteredProjects}
+                selectedTrack={selectedTrack}
+                searchQuery={searchQuery}
+                endorsedIds={allEndorsedIds}
+                onSelectTrack={setSelectedTrack}
+                onSearchChange={setSearchQuery}
+                onInspectProject={(project) => setInspectedProjectId(project.id)}
+                onToggleEndorse={(project) => void handleToggleEndorse(project)}
+              />
+            )}
 
-          {activePage === 'events' && (
-            <EventsSection
-              lang={lang}
-              siteContent={activeSiteContent}
-              events={filteredEvents}
-              selectedCategory={selectedEventCategory}
-              registeredEventIds={registeredEventIds}
-              onSelectCategory={setSelectedEventCategory}
-              onStartRsvp={(event) => setActiveRsvpEvent(event)}
-              onCancelRsvp={(eventId) => void handleCancelRsvp(eventId)}
-              onOpenMiniWorkshops={handleOpenMiniWorkshops}
-            />
-          )}
+            {activePage === 'events' && (
+              <EventsSection
+                lang={lang}
+                siteContent={activeSiteContent}
+                events={filteredEvents}
+                selectedCategory={selectedEventCategory}
+                registeredEventIds={registeredEventIds}
+                onSelectCategory={setSelectedEventCategory}
+                onStartRsvp={(event) => setActiveRsvpEvent(event)}
+                onCancelRsvp={(eventId) => void handleCancelRsvp(eventId)}
+                onOpenMiniWorkshops={handleOpenMiniWorkshops}
+              />
+            )}
 
-          {activePage === 'impact' && (
-            <ImpactSection
-              lang={lang}
-              siteContent={activeSiteContent}
-              user={user}
-              mentorSubmissionCount={mentorSubmissionCount}
-              onSignIn={handleSignIn}
-              onMentorSubmitted={handleMentorSubmitted}
-            />
-          )}
+            {activePage === 'impact' && (
+              <ImpactSection
+                lang={lang}
+                siteContent={activeSiteContent}
+                user={user}
+                mentorSubmissionCount={mentorSubmissionCount}
+                onSignIn={handleSignIn}
+                onMentorSubmitted={handleMentorSubmitted}
+              />
+            )}
 
-          {activePage === 'admin' && (
-            <AdminPage
-              uiLang={lang}
-              user={user}
-              authLoading={authLoading}
-              isAdmin={isAdmin}
-              isBootstrapAdmin={isBootstrapAdmin}
-              siteContentByLang={siteContentByLang}
-              cmsSyncMode={cmsSyncMode}
-              adminPitches={adminPitches}
-              contacts={adminContacts}
-              rsvps={adminRsvps}
-              events={allReservableEvents}
-              mentors={adminMentors}
-              adminsRoster={adminsRoster}
-              onSignIn={handleSignIn}
-              onNavigate={navigateToPage}
-              onSaveSiteContent={handleSaveSiteContent}
-              onResetSiteContent={handleResetSiteContent}
-              onUpdateFullPitch={handleUpdateFullPitch}
-              onDeletePitch={handleDeletePitch}
-              onSyncEventStat={handleSyncEventStat}
-              onDeleteRsvp={handleDeleteRsvp}
-              onUpdateMentorStatus={handleUpdateMentorStatus}
-              onDeleteMentorApplication={handleDeleteMentorApplication}
-              onAddOrganizerAdmin={handleAddOrganizerAdmin}
-              onRemoveOrganizerAdmin={handleRemoveOrganizerAdmin}
-            />
-          )}
+            {activePage === 'admin' && (
+              <AdminPage
+                uiLang={lang}
+                user={user}
+                authLoading={authLoading}
+                isAdmin={isAdmin}
+                isBootstrapAdmin={isBootstrapAdmin}
+                siteContentByLang={siteContentByLang}
+                cmsSyncMode={cmsSyncMode}
+                adminPitches={adminPitches}
+                contacts={adminContacts}
+                rsvps={adminRsvps}
+                events={allReservableEvents}
+                mentors={adminMentors}
+                adminsRoster={adminsRoster}
+                onSignIn={handleSignIn}
+                onNavigate={navigateToPage}
+                onSaveSiteContent={handleSaveSiteContent}
+                onResetSiteContent={handleResetSiteContent}
+                onUpdateFullPitch={handleUpdateFullPitch}
+                onDeletePitch={handleDeletePitch}
+                onSyncEventStat={handleSyncEventStat}
+                onDeleteRsvp={handleDeleteRsvp}
+                onUpdateMentorStatus={handleUpdateMentorStatus}
+                onDeleteMentorApplication={handleDeleteMentorApplication}
+                onAddOrganizerAdmin={handleAddOrganizerAdmin}
+                onRemoveOrganizerAdmin={handleRemoveOrganizerAdmin}
+              />
+            )}
+          </div>
         </main>
 
         <Footer

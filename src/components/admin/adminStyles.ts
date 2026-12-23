@@ -145,6 +145,7 @@ export function getAdminText(lang: Language) {
           projects: 'Төсөл & Өргөдөл',
           events: 'Эвент & Хуваарь',
           operations: 'Нөлөө & Захиргаа',
+          assets: 'Дизайн & Эх файл',
         },
         gateSignInTitle: 'Админ удирдлагын хэсэгт нэвтрэх',
         gateSignInBody:
@@ -179,6 +180,7 @@ export function getAdminText(lang: Language) {
           projects: 'Projects & Pitches',
           events: 'Events & Schedule',
           operations: 'Impact & Admin Ops',
+          assets: 'Assets & Brand Kit',
         },
         gateSignInTitle: 'Sign in to access Admin Console',
         gateSignInBody:

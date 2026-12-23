@@ -6,6 +6,7 @@ import {
   Check,
   Download,
   FolderKanban,
+  ImageDown,
   Layers,
   Layout,
   LogIn,
@@ -44,6 +45,7 @@ import { AdminTournamentTab } from './admin/AdminTournamentTab';
 import { AdminProjectsTab } from './admin/AdminProjectsTab';
 import { AdminEventsTab } from './admin/AdminEventsTab';
 import { AdminOperationsTab } from './admin/AdminOperationsTab';
+import { AdminAssetsTab } from './admin/AdminAssetsTab';
 
 export type AdminTabId =
   | 'site'
@@ -51,7 +53,8 @@ export type AdminTabId =
   | 'tournament'
   | 'projects'
   | 'events'
-  | 'operations';
+  | 'operations'
+  | 'assets';
 
 interface AdminPageProps {
   uiLang: Language;
@@ -267,6 +270,7 @@ export function AdminPage({
     { id: 'projects', label: copy.tabs.projects, icon: FolderKanban },
     { id: 'events', label: copy.tabs.events, icon: Calendar },
     { id: 'operations', label: copy.tabs.operations, icon: Users },
+    { id: 'assets', label: copy.tabs.assets, icon: ImageDown },
   ];
 
   return (
@@ -524,6 +528,15 @@ export function AdminPage({
             onDeleteMentorApplication={onDeleteMentorApplication}
             onAddOrganizerAdmin={onAddOrganizerAdmin}
             onRemoveOrganizerAdmin={onRemoveOrganizerAdmin}
+          />
+        )}
+
+        {activeTab === 'assets' && (
+          <AdminAssetsTab
+            editLang={editLang}
+            draft={draft}
+            events={events}
+            projects={adminPitches}
           />
         )}
       </div>

@@ -206,7 +206,7 @@ export function Header({
     (user?.displayName || user?.email || '').split(' ')[0] || 'Account';
 
   return (
-    <header className="sticky top-0 z-40 bg-[#050507]/85 backdrop-blur-xl border-b border-white/[0.08]">
+    <header className="sticky top-0 z-40 bg-[#050506]/78 backdrop-blur-xl border-b border-white/[0.1]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-6">
         {/* Zone 1: Brand wordmark returning to Home */}
         <a
@@ -216,7 +216,7 @@ export function Header({
             handleNavClick('home');
           }}
           aria-current={activePage === 'home' ? 'page' : undefined}
-          className="font-serif text-xl font-semibold tracking-tight text-white hover:text-zinc-300 transition-colors whitespace-nowrap shrink-0"
+          className="font-serif text-xl font-semibold tracking-tight text-white hover:text-zinc-300 transition-all duration-150 active:scale-[0.97] whitespace-nowrap shrink-0"
         >
           {siteContent.brand}
         </a>
@@ -237,13 +237,25 @@ export function Header({
                   handleNavClick(pageId);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b ${
+                className={`inline-flex items-center gap-1.5 transition-all duration-150 active:scale-[0.96] whitespace-nowrap shrink-0 py-1 border-b ${
                   isActive
                     ? 'text-white border-white font-semibold'
-                    : 'text-zinc-400 border-transparent hover:text-white hover:border-white/30'
+                    : 'text-zinc-400 border-transparent hover:text-white hover:border-white/35'
                 }`}
               >
-                {siteContent.nav[pageId]}
+                {isActive && (
+                  <svg
+                    viewBox="0 0 12 12"
+                    aria-hidden="true"
+                    className="w-2.5 h-2.5 text-white shrink-0"
+                  >
+                    <path
+                      d="M6 0 Q6 6 12 6 Q6 6 6 12 Q6 6 0 6 Q6 6 6 0 Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                )}
+                <span>{siteContent.nav[pageId]}</span>
               </a>
             );
           })}
@@ -281,7 +293,7 @@ export function Header({
               <div
                 role="listbox"
                 aria-label={t.utility.languageLabel}
-                className="absolute right-0 mt-2 w-48 rounded-xl bg-[#0c0c12]/95 backdrop-blur-xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-1.5 z-50"
+                className="absolute right-0 mt-2 w-48 rounded-xl bg-[#0a0a0c]/95 backdrop-blur-xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-1.5 z-50"
               >
                 {LANGUAGE_OPTIONS.map((option) => {
                   const isSelected = option.code === lang;
@@ -389,7 +401,7 @@ export function Header({
                   {accountMenuOpen && (
                     <div
                       role="menu"
-                      className="absolute right-0 mt-2 w-60 rounded-xl bg-[#0c0c12]/95 backdrop-blur-xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-1.5 z-50"
+                      className="absolute right-0 mt-2 w-60 rounded-xl bg-[#0a0a0c]/95 backdrop-blur-xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-1.5 z-50"
                     >
                       <div className="px-2.5 py-2 border-b border-white/10">
                         <p className="text-xs font-semibold text-white truncate">

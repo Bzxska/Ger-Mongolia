@@ -67,8 +67,8 @@ export function HeroSection({
     hero.trajectoryNodes[focusedIndex] ?? hero.trajectoryNodes[0];
 
   return (
-    <section id="top" className="relative overflow-hidden bg-[#050507]">
-      {/* Organic flowing silver-smoke ribbons matching obsidian atmospheric lighting */}
+    <section id="top" className="relative overflow-hidden">
+      {/* Monochrome liquid-silver ribbons complementing the starry Y2K backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -79,38 +79,30 @@ export function HeroSection({
           className="absolute inset-0 w-full h-full opacity-90"
         >
           <defs>
-            <radialGradient id="smoke-glow-left" cx="14%" cy="32%" r="48%">
-              <stop offset="0%" stopColor="rgba(255,255,255,0.22)" />
-              <stop offset="45%" stopColor="rgba(212,212,216,0.08)" />
-              <stop offset="100%" stopColor="rgba(5,5,7,0)" />
-            </radialGradient>
-            <radialGradient id="smoke-glow-right" cx="86%" cy="54%" r="46%">
-              <stop offset="0%" stopColor="rgba(244,244,245,0.18)" />
-              <stop offset="50%" stopColor="rgba(161,161,170,0.06)" />
-              <stop offset="100%" stopColor="rgba(5,5,7,0)" />
-            </radialGradient>
-            <linearGradient id="silk-ribbon-a" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="rgba(255,255,255,0.16)" />
-              <stop offset="45%" stopColor="rgba(212,212,216,0.05)" />
+            <linearGradient id="mono-ribbon-left" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.14)" />
+              <stop offset="48%" stopColor="rgba(212,212,216,0.06)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+            </linearGradient>
+            <linearGradient id="mono-ribbon-right" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="rgba(228,228,231,0.12)" />
+              <stop offset="52%" stopColor="rgba(161,161,170,0.05)" />
               <stop offset="100%" stopColor="rgba(255,255,255,0)" />
             </linearGradient>
             <filter id="smoke-blur-heavy" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="44" />
+              <feGaussianBlur stdDeviation="46" />
             </filter>
           </defs>
 
-          <rect width="1440" height="760" fill="url(#smoke-glow-left)" />
-          <rect width="1440" height="760" fill="url(#smoke-glow-right)" />
-
-          {/* Sweeping monochrome liquid silk bands */}
+          {/* Sweeping monochrome silver-mist bands */}
           <path
             d="M -120 180 C 120 60, 290 120, 310 310 C 330 480, 620 560, 860 720 L 610 790 C 340 600, 120 480, -80 280 Z"
-            fill="url(#silk-ribbon-a)"
+            fill="url(#mono-ribbon-left)"
             filter="url(#smoke-blur-heavy)"
           />
           <path
             d="M 1520 80 C 1260 220, 1080 340, 1020 500 C 960 660, 1180 740, 1480 780 Z"
-            fill="url(#silk-ribbon-a)"
+            fill="url(#mono-ribbon-right)"
             filter="url(#smoke-blur-heavy)"
           />
         </svg>
@@ -119,9 +111,9 @@ export function HeroSection({
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 pt-9 pb-16 lg:pt-12 lg:pb-20">
         {/* Centered obsidian Hero Stage */}
         <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-xs font-medium text-zinc-200">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/25 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_0_24px_rgba(255,255,255,0.1)] text-xs font-medium text-zinc-100">
             <Sparkles
-              className="w-3.5 h-3.5 text-zinc-300 shrink-0"
+              className="w-3.5 h-3.5 text-white shrink-0"
               aria-hidden="true"
             />
             <span>{hero.eyebrow}</span>
@@ -131,7 +123,7 @@ export function HeroSection({
             {hero.headline}
           </h1>
 
-          <p className="mt-5 text-sm sm:text-base leading-relaxed text-zinc-400 max-w-2xl">
+          <p className="mt-5 text-sm sm:text-base leading-relaxed text-zinc-300 max-w-2xl">
             {hero.body}
           </p>
 
@@ -139,7 +131,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={() => onNavigate('programs')}
-              className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-zinc-950 bg-white hover:bg-zinc-200 rounded-full transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_32px_rgba(255,255,255,0.2)]"
+              className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-zinc-950 bg-gradient-to-b from-white via-zinc-100 to-zinc-200 hover:from-white hover:to-white rounded-full transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-[0_0_30px_rgba(255,255,255,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]"
             >
               <span>{hero.primaryCta}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -179,9 +171,9 @@ export function HeroSection({
                     y2="0%"
                   >
                     <stop offset="0%" stopColor="rgba(255,255,255,0)" />
-                    <stop offset="12%" stopColor="rgba(255,255,255,0.55)" />
-                    <stop offset="50%" stopColor="rgba(255,255,255,0.94)" />
-                    <stop offset="88%" stopColor="rgba(255,255,255,0.55)" />
+                    <stop offset="16%" stopColor="rgba(212,212,216,0.78)" />
+                    <stop offset="48%" stopColor="rgba(255,255,255,0.98)" />
+                    <stop offset="82%" stopColor="rgba(212,212,216,0.78)" />
                     <stop offset="100%" stopColor="rgba(255,255,255,0)" />
                   </linearGradient>
                   <linearGradient

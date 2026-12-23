@@ -20,7 +20,7 @@ export function Footer({
   const t = UI_COPY[lang];
 
   return (
-    <footer className="obsidian-smoke text-zinc-300 border-t border-white/10">
+    <footer className="relative z-10 bg-[#050506]/80 backdrop-blur-md text-zinc-300 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-8 border-b border-white/10">
           <div className="md:col-span-5 space-y-3">
